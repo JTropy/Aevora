@@ -1,0 +1,44 @@
+{
+  "北宋": {
+    "period": "960–1127 年",
+    "capital": "东京开封府",
+    "note": "汴河横穿开封，向东南通往淮河。江淮的粮船沿汴河溯流而上，为京城百姓和驻军运来口粮。",
+    "url": "https://kf.hnzx.gov.cn/2022/07-06/4282455.html",
+    "source": "开封市政协"
+  },
+  "辽": {
+    "period": "916–1125 年",
+    "capital": "上京临潢府",
+    "note": "辽在长城南北设有五京。上京地处契丹故地，中京扼守南北通道，南京和西京则分据燕云要地。",
+    "url": "https://www.blzq.gov.cn/zjzq/lswh/202504/t20250408_2571766.html",
+    "source": "巴林左旗人民政府"
+  },
+  "西夏": {
+    "period": "1038–1227 年",
+    "capital": "兴庆府",
+    "note": "从兴庆府向西，西夏的控制区沿河西走廊展开。甘州是河西重镇，驻此的监军司统管甘、凉、肃三州防务。",
+    "url": "https://www.zhangye.gov.cn/szb/dzdt/gjzy/202510/t20251031_1471736.html",
+    "source": "张掖市史志办"
+  },
+  "大理": {
+    "period": "937–1253 年",
+    "capital": "羊苴咩城",
+    "note": "大理以洱海西岸为中心，山路向北通往蜀地。北宋使者曾沿途来买马，在驿站见到刻有各地里程的石碑。",
+    "url": "https://www.ynxc.gov.cn/html/2026/whxdfocus_0319/3032908.html",
+    "source": "云南日报"
+  },
+  "高丽": {
+    "period": "918–1392 年",
+    "capital": "开京",
+    "note": "高丽都城开京借碧澜渡通向海上商路。商船从这里运出青瓷、纸张和人参，销往北宋、日本等地。",
+    "url": "https://whc.unesco.org/document/152243#page=4",
+    "source": "国际古迹遗址理事会"
+  },
+  "日本": {
+    "period": "平安时代 794–1185 年",
+    "capital": "平安京",
+    "note": "白河天皇让位后，以院政继续执掌朝政。他在平安京南面营建鸟羽离宫，离宫东临鸭川，西接桂川。",
+    "url": "https://www.city.kyoto.lg.jp/bunshi/cmsfiles/contents/0000120/120267/14.pdf#page=2",
+    "source": "京都市"
+  }
+}

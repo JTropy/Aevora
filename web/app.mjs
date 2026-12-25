@@ -1,0 +1,496 @@
+import {east,eastYears,mapKey,phase,labelAt,years,fmt,short,period,yearValue,fc,bytes,identity,lang,hit,distance,clamp,containsYear,lonWrap} from './core.mjs'
+import {createMap,snapshot,pack,scriptUrl,showCells,setMode,elevation} from './map.mjs'
+import {tech,places,labelRenderer} from './labels.mjs'
+import {cell,hex,tier} from './grid.mjs'
+import {icon,compass,landscape} from './art.mjs'
+import {domain} from './domain.mjs'
+import points from './data/point-history.json' with {type:'json'}
+import courts from './data/courts.json' with {type:'json'}
+
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const decode=id=>new TextDecoder().decode(bytes(pack(id)))
+const catalog=JSON.parse(decode('catalog'))
+const start=[114.35,34.8]
+const s={east:true,year:1100,point:start,city:places.find(p=>p.name==='东京开封府'),tech:null,mode:'country',
+  opts:{regions:true,cities:true,water:true,sea:true,tech:false,district:true,dem:false},snap:null,tab:'main',base:null,category:'全部'}
+let map,draw,pick,selected=null,request=0,compareId=0,playing=false,speed=1,timer,worker,job=0,results=[]
+let axis=eastYears(),targetMap=null
+const posOf=y=>axis.findLastIndex(v=>v<=y)
+const small=()=>innerWidth<740
+const shownYear=()=>s.snap.era?s.year:s.snap.year
+function setScope(eastOn) {
+  if(s.east===eastOn)return
+  s.east=eastOn
+  axis=s.east?eastYears():years
+  worker?.terminate();worker=null;history=null
+  comparison(null)
+  setupTime()
+}
+async function scope(eastOn,reset=true){
+  stop()
+  setScope(eastOn)
+  if(reset){
+    if(eastOn){s.point=start;s.tech=null}
+    map.easeTo({...(eastOn?initialView():{center:[10,18],zoom:Math.max(.5,Math.log2(innerWidth/512)-.10)}),duration:640})
+    panel(eastOn&&!small())
+  }
+  if(eastOn&&!phase(s.year)){
+    note('中国分期覆盖前 403 年至 1948 年，已回到 1100 年')
+    await changeYear(1100)
+  }else await changeYear(s.year)
+}
+
+function initialView(){
+  const w=innerWidth,h=innerHeight
+  const z=clamp(Math.min(Math.log2(w/(small()?72:84)),Math.log2((h-154)/45)),2.65,5.3)
+  return {center:[small()?113:111.5-137*360/(512*2**z),34.35],zoom:z}
+}
+function coords([x,y]){
+  return Math.abs(lonWrap(x)).toFixed(2)+'° '+(lonWrap(x)>=0?'E':'W')+'　'+Math.abs(y).toFixed(2)+'° '+(y>=0?'N':'S')
+}
+let hintId
+function note(t,delay=3200){clearTimeout(hintId);$('hint').textContent=t;$('hint').hidden=false;hintId=setTimeout(()=>$('hint').hidden=true,delay)}
+function error(e,heights=false){
+  if(heights){
+    s.opts.dem=false
+    document.querySelector('[data-layer="dem"]').checked=false
+    note(e.message,5000);return
+  }
+  console.error(e)
+  const msg=e?.message||String(e)
+  if(!$('boot').hidden)$('boot').querySelector('em').textContent='载入异常，建议用 Chrome 打开。'+msg
+  else note('地图载入异常　'+msg,8000)
+}
+function updateScale(){
+  const res=40075.017*Math.cos(map.getCenter().lat*Math.PI/180)/(512*2**map.getZoom())
+  const km=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000].filter(x=>x/res<=108).at(-1)??.1
+  $('scale').textContent=km>=1?km+' 千米':km*1000+' 米'
+  $('scale').style.width=km/res+'px'
+}
+function highlighted(id) {
+  if(selected!==null)map.setFeatureState({source:'now',id:selected},{selected:false})
+  selected=id??null
+  if(selected!==null)map.setFeatureState({source:'now',id:selected},{selected:true})
+}
+const link=(url,name)=>`<a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(name)}</a>`
+const switcher=(inside=false)=>`<div class="tabs"><button role="tab" data-tab="main" aria-selected="${s.tab==='main'}">概览</button>${inside?`<button role="tab" data-tab="domain" aria-selected="${s.tab==='domain'}">境内</button>`:''}<button role="tab" data-tab="past" aria-selected="${s.tab==='past'}">此地沿革</button></div>`
+const techRow=(t,brief=false)=>`<button class="story" data-tech="${t.id}"><i>${icon(t.category)}</i><span><strong>${esc(t.name)}</strong>${brief?'':'<small>'+esc(t.place)+'</small>'}</span><em>${short(t.year)} 年</em></button>`
+const close=`<button class="close" data-action="close" title="收起面板" aria-label="收起面板">${icon('x')}</button>`
+function localTech(){
+  return tech.filter(t=>t.year<=s.year&&distance(t.at,s.point)<1300)
+    .sort((a,b)=>distance(a.at,s.point)-distance(b.at,s.point)||b.year-a.year).slice(0,3)
+}
+function domainPanel(area) {
+  const {span,cities,districts,records}=area
+  const part=(name,items,markup)=>items.length?`<h3>${name}　${items.length}</h3><div class="names">${items.map(markup).join('')}</div>`:''
+  const dates=span?.count>1?`<p class="caption">${short(span.from)}–${short(span.to)} 年的连续 ${span.count} 期图中有同名区域。</p>`:''
+  return `<div class="summary contents">${dates}
+    ${records.length?`<h3>境内技术记录</h3>${records.map(t=>techRow(t,true)).join('')}`:''}
+    ${part('已标城邑',cities,p=>`<button data-place="${places.indexOf(p)}">${esc(p.name)}</button>`)}
+    ${part('一级政区',districts,d=>`<button data-district="${d.id}">${esc(d.label)}</button>`)}
+    ${cities.length+districts.length+records.length?'':'<p class="caption">本期还没有标出境内的城邑、政区或技术。</p>'}
+    <p class="caption">按图中位置筛选。政区取区内代表点。技术地点在记录当年和所选年都落在同名区域内。</p>
+    </div>`
+}
+function oldPlace(){
+  const old=s.reference
+  if(!old||s.base===null)return ''
+  const city=labelAt(s.point,s.base)?.label||places.find(p=>containsYear(p,s.base)&&distance(p.at,s.point)<1.2)?.name
+  const f=hit(old.data,s.point).at(-1)
+  const name=f?identity(f.properties,old.year).label:'暂无记录'
+  const region=hit(old.districts,s.point).at(-1)?.properties.NAME
+  return `<section class="oldPlace"><b>${fmt(s.base)}的同一地点</b><p>${esc([name,region,city].filter(Boolean).join('　'))}</p></section>`
+}
+function details(f,info,area) {
+  const title=info.label
+  const court=shownYear()===1100&&Object.hasOwn(courts,title)?courts[title]:null
+  const point=labelAt(s.point,s.year), district=hit(s.snap.districts,s.point).at(-1)
+  const p=f?.properties, owner=p?.SUBJECTO&&p.SUBJECTO!==p.NAME?lang(p.SUBJECTO):''
+  const same=area?.records.length
+  const nearby=same?area.records.slice(0,3):localTech()
+  const facts=[['城邑',point?.label||s.city?.name],['政区',district?.properties.NAME],['都城',court?.capital!==s.city?.name?court?.capital:''],
+    ['上级政权',!info.warning&&owner!==title?owner:''],['分布类型',info.kind==='文化与族群'?info.kind:''],
+    ['地图年代',!court&&!s.snap.era?fmt(s.snap.year):''],['边界精度',!court&&!s.snap.era&&p?['未说明','概略示意','大致范围','来源标注较高'][p?.BORDERPRECISION??0]:'']].filter(a=>a[1])
+  const multiple=s.hits.length>1?`<p class="caption">同一地点另有记录　${s.hits.filter(a=>a!==f).map(a=>esc(identity(a.properties,s.snap.year).label)).join('、')}</p>`:''
+  return `<div class="summary">
+    ${facts.map(([k,v])=>`<div class="fact"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}
+    ${oldPlace()}
+    ${court?`<p class="intro">${esc(court.note)}</p><div class="source">${link(court.url,court.source)}</div>`:''}
+    ${point&&!court?`<p class="caption">此地记载　${esc(point.polity)}　${link(point.url,point.source)}</p>`:''}
+    ${s.city?.note&&!point&&(!court||s.city.name!==court.capital)?`<p class="caption">${esc(s.city.note)}</p>`:''}
+    ${info.warning?`<p class="caution">${esc(info.warning)}</p>`:''}${multiple}
+    ${!f?'<p class="caption">本期底图未在这里记录区域。可查看此地其他年代，或选择附近的城邑。</p>':''}
+    ${nearby.length?`<h3>${same?'境内技术记录':'附近的技术记录'}</h3>${nearby.map(t=>techRow(t,true)).join('')}`:''}
+    </div>`
+}
+function mast(title,line,paint=false) {
+  return `<div class="mast ${paint?'paint':''}">${paint?landscape():''}${close}<div><h2 class="${title.length>6?'long':''}">${esc(title)}</h2><p>${esc(line)}</p></div></div>`
+}
+function foot(){
+  return `<button class="locator" title="定位所选地点" data-action="locate">${icon('cross')}${coords(s.point)}</button>`
+}
+function techPanel(){
+  const t=s.tech,eligible=tech.filter(v=>v.year<=s.year)
+  const filtered=eligible.filter(v=>s.category==='全部'||s.category===v.category).reverse()
+  const detail=t?`<section class="record"><strong>${icon('pin')}${esc(t.place)}</strong><p>${esc(t.text)}</p>
+    <div class="source">出处　${link(t.url,t.source)}</div>
+    <button class="plain" data-action="techYear">查看${fmt(t.year)}的地图</button></section>`:''
+  return mast(t?t.name:'技术史',t?t.date:fmt(s.year)+'及以前　'+eligible.length+' 条记录')+`<div class="body">${detail}
+    <div class="filter">${['全部','农耕','冶金','工程','交通','传播','科学'].map(c=>`<button data-category="${c}" aria-pressed="${c===s.category}">${c}</button>`).join('')}</div>
+    <div class="stories">${filtered.map(t=>techRow(t)).join('')||'<p class="caption">本期以前尚无这类记录。</p>'}</div></div>`+(t?foot():'')
+}
+function gridPanel(info){
+  const c=cell(hex(s.point,tier(map.getZoom())))
+  return mast('地块 '+c.r+' 级',info.label)+switcher()+`<div class="body" id="body">
+    <div class="summary">
+    <div class="fact"><span>地块面积</span><b>${c.km.toLocaleString('zh-CN',{maximumFractionDigits:2})} km²</b></div>
+    <div class="fact"><span>相邻地块</span><b>${c.neighbors.length} 块</b></div>
+    <div class="fact"><span>网格编号</span><code>${c.id}</code></div>
+    <p class="caption">金色为选中地块，浅色为相邻地块。放大地图查看更细的网格。</p>
+    <h3>相邻地块</h3>
+    <div class="neighbors">${c.neighbors.map(id=>{const near=cell(id);const a=Math.round(Math.atan2(lonWrap(near.at[0]-c.at[0])*Math.cos(c.at[1]*Math.PI/180),near.at[1]-c.at[1])*8/Math.PI);return `<button data-cell="${id}" title="${id}">${['北','北偏东','东北','东偏北','东','东偏南','东南','南偏东','南','南偏西','西南','西偏南','西','西偏北','西北','北偏西'][(a+16)%16]}<span>${Math.round(distance(near.at,c.at))} km</span></button>`}).join('')}</div></div></div>`+foot()
+}
+function renderPanel(){
+  if(!s.snap)return
+  s.hits=hit(s.snap.data,s.point)
+  const f=s.hits.at(-1),info=f?identity(f.properties,s.snap.year):{label:s.city?.name||'未标注区域',kind:'无记录'}
+  const point=labelAt(s.point,s.year)
+  if(point&&!info.code)info.label=point.polity
+  highlighted(info.code?f?.id:null)
+  const el=$('panel')
+  if(el.hidden)return
+  if(s.mode==='tech')el.innerHTML=techPanel()
+  else {
+    const when=shownYear()===1100&&Object.hasOwn(courts,info.label)?courts[info.label].period:
+      (s.snap.era?'地图分期　'+(s.snap.era.from===s.snap.era.to?'':short(s.snap.era.from)+'–')+fmt(s.snap.era.to):info.kind==='文化与族群'?info.kind:fmt(s.snap.year)+'疆域图')
+    const painted=shownYear()===1100&&Object.hasOwn(courts,info.label)
+    const source=s.snap.era?'east':'world'
+    const area=info.code&&s.mode!=='grid'&&s.tab!=='past'?domain(s.snap,info.label,s.year,catalog[source][info.label]?.dates,catalog.origin[source],tech,places):null
+    if(!area&&s.tab==='domain')s.tab='main'
+    el.innerHTML=s.mode==='grid'?gridPanel(info):mast(info.label,when,painted)+switcher(!!info.code)+
+      '<div class="body" id="body">'+(s.tab==='past'?'':s.tab==='domain'?domainPanel(area):details(f,info,area))+'</div>'+foot()
+    if(s.tab==='past')historyView()
+  }
+}
+let priorPoint,history
+function historyView(){
+  const k=JSON.stringify([s.east,...s.point])
+  const body=$('body')
+  function list(rows) {
+    const i=rows.findLastIndex(r=>r.year<=s.year)
+    body.innerHTML=`<p class="caption introText">同一坐标在各期地图中的记录。相同条目合并显示，年份为地图采样点。</p><div class="history">${rows.map((r,n)=>`<button data-year="${r.year}" class="${i===n?'now':''}"><em>${r.year===r.last?short(r.year):short(r.year)+'–'+short(r.last)}</em><span>${esc(r.name)}</span></button>`).join('')}</div>`
+    const cur=body.querySelector('.now')
+    if(cur)body.scrollTop=Math.max(0,cur.offsetTop-body.offsetTop-body.clientHeight*.43)
+  }
+  if(priorPoint===k&&history){list(history);return}
+  const id=++job, first=!worker
+  body.innerHTML='<p class="caption introText">正在查询各期地图…</p>'
+  if(first)worker=new Worker(scriptUrl('past'))
+  worker.onerror=(e)=>{console.error('worker',e.message,e.lineno);body.innerHTML='<p class="caption introText">沿革查询未能载入</p>'}
+  worker.onmessage=({data:d})=>{
+    if(!body.isConnected)return
+    if(d.progress)body.querySelector('p').textContent='正在查询各期地图　'+d.progress+' / '+d.total
+    if(d.error){body.textContent='查询失败';error(d.error)}
+    if(d.id===id&&d.rows){history=d.rows;priorPoint=k;list(history)}
+  }
+  const keys=s.east?[...new Set(east.map(e=>e.file))]:years
+  worker.postMessage({id,pt:s.point,china:s.east,packs:first?Object.fromEntries(keys.map(y=>[y,pack(y)])):null})
+}
+function panel(on){
+  $('panel').hidden=!on
+  $('restore').hidden=on
+  if(on)renderPanel()
+  draw()
+}
+function focus(pt,z=map.getZoom()){
+  const dx=!small()&&!$('panel').hidden?145:0
+  map.easeTo({center:pt,offset:[dx,small()&&!$('panel').hidden?-innerHeight*.22:0],zoom:z,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:650})
+}
+function changeMode(mode,update=true) {
+  s.mode=mode;s.tab='main'
+  if(mode!=='tech'){s.tech=null;s.category='全部'}
+  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===mode)
+  setMode(map,mode,s.opts)
+  if(mode==='grid')syncGrid()
+  if(update)panel(true)
+}
+function choose(pt,city=null,move=false){
+  s.point=pt;s.city=city;s.tech=null;s.tab='main'
+  if(s.mode==='tech')changeMode('country',false)
+  if(s.mode==='grid')syncGrid()
+  panel(true)
+  if(move)focus(pt)
+}
+const focusInAsia=([x,y])=>x>73&&x<145&&y>12&&y<57
+function chooseTech(t){
+  s.point=t.at;s.city=null;s.tech=t
+  if(s.category!==t.category)s.category='全部'
+  if(s.east&&!focusInAsia(t.at)){setScope(false);changeYear(s.year)}
+  changeMode('tech')
+  focus(t.at,clamp(map.getZoom(),4.25,7.5))
+}
+function syncGrid() {
+  if(s.mode!=='grid')return
+  showCells(map,s.point).catch(error)
+}
+function renderTime(){
+  $('date').innerHTML=`<span>${s.year<0?'公元前':'公元'}</span><strong>${Math.abs(s.year)}</strong><span>年</span>`
+  for(const b of document.querySelectorAll('[data-scope]'))b.setAttribute('aria-pressed',b.dataset.scope===(s.east?'east':'world'))
+  const idx=posOf(s.year)
+  $('range').value=idx
+  $('range').setAttribute('aria-valuetext',fmt(s.year))
+  $('ticks').style.setProperty('--p',100*idx/(axis.length-1)+'%')
+  $('prev').disabled=s.year===axis[0]
+  $('next').disabled=s.year===axis.at(-1)
+  const part=phase(s.year)
+  const stamp=s.east?'分期 '+(part.from===part.to?'':short(part.from)+'–')+short(part.to)+' 年　江山时序':s.year!==period(s.year)?'疆域取自'+fmt(period(s.year)):'疆域示意'
+  $('credit').textContent=stamp+(small()?'':'　Natural Earth / Ourednik')
+  $('credit').classList.toggle('note',!s.east&&s.year!==period(s.year))
+}
+async function changeYear(y) {
+  if(!yearValue(y))return
+  if(s.east&&!phase(y)){setScope(false);note('该年份使用全球图')}
+  const seq=++request,base=mapKey(y,s.east)
+  s.year=y;renderTime()
+  $('atlas').classList.add('working')
+  try {
+    const snap=await snapshot(base)
+    if(seq!==request)return
+    if(s.snap?.key!==base||targetMap!==base){
+      targetMap=base
+      $('tooltip').hidden=true;hovered=null;selected=null;map.removeFeatureState({source:'now'})
+      await Promise.all([map.getSource('now').setData(snap.data),map.getSource('district').setData(snap.districts)])
+      if(seq!==request)return
+      s.snap=snap
+    }
+    s.city=places.find(p=>containsYear(p,y)&&distance(p.at,s.point)<1.2)||null
+    const known=labelAt(s.point,s.year)
+    if(known) s.city={name:known.label,at:known.at,rank:1,from:y,to:y}
+    if(s.tech&&s.tech.year>y)s.tech=null
+    $('loc').textContent=coords(s.point)
+    renderPanel();draw()
+  }catch(e){stop();error(e)}
+  finally{if(seq===request)$('atlas').classList.remove('working')}
+}
+async function comparison(y) {
+  s.base=y
+  $('compareBar').hidden=y===null
+  $('compare').setAttribute('aria-pressed',y!==null)
+  const id=++compareId
+  if(y!==null)$('baseYear').value=y
+  const old=y===null?null:await snapshot(mapKey(y,s.east))
+  if(compareId!==id)return
+  s.reference=old
+  await map.getSource('past').setData(old?.data||fc())
+  if(compareId===id&&s.tab==='main'&&s.mode==='country'){renderPanel();draw()}
+}
+function stop(){
+  clearTimeout(timer);playing=false
+  $('play').innerHTML=icon('play');$('play').setAttribute('aria-label','播放')
+}
+function next(d){
+  const i=posOf(s.year)
+  return changeYear(axis[clamp(d<0&&s.year!==axis[i]?i:i+d,0,axis.length-1)])
+}
+function play(){
+  if(playing){stop();return}
+  playing=true
+  $('play').innerHTML=icon('pause');$('play').setAttribute('aria-label','暂停')
+  const advance=async()=>{
+    if(!playing)return
+    if(s.year===axis.at(-1))await changeYear(axis[0]);else await next(1)
+    if(s.year===axis.at(-1)){stop();return}
+    if(playing)timer=setTimeout(advance,1750/speed)
+  }
+  advance()
+}
+function setupTime(){
+  $('range').max=axis.length-1
+  const count=Math.max(2,Math.floor($('ticks').clientWidth/(small()?62:68)))
+  const ticks=Array.from({length:count+1},(_,i)=>axis[Math.round(i*(axis.length-1)/count)])
+  $('ticks').innerHTML=axis.map((y,i)=>`<i class="${ticks.includes(y)?'major':''}" style="left:${i*100/(axis.length-1)}%">${ticks.includes(y)?'<b>'+short(y)+'</b>':''}</i>`).join('')
+  $('baseYear').innerHTML=axis.map(y=>`<option value="${y}">${fmt(y)}</option>`).join('')
+  $('range').oninput=e=>{stop();changeYear(axis[Number(e.target.value)])}
+  $('range').onpointermove=e=>{
+    const rect=e.target.getBoundingClientRect(),i=clamp(Math.round((e.clientX-rect.x-9)/(rect.width-18)*(axis.length-1)),0,axis.length-1)
+    $('bubble').hidden=false;$('bubble').textContent=fmt(axis[i]);$('bubble').style.left=100*i/(axis.length-1)+'%'
+  }
+  $('range').onpointerleave=()=>$('bubble').hidden=true
+  $('prev').onclick=()=>{stop();next(-1)}
+  $('next').onclick=()=>{stop();next(1)}
+  $('play').onclick=play
+  $('speed').onclick=()=>{speed=speed===2?.5:speed*2;$('speed').textContent=speed+'×'}
+  $('compare').onclick=()=>{
+    const earlier=axis.findLast(y=>y<=s.year-100)??axis.findLast(y=>y<s.year&&mapKey(y,s.east)!==mapKey(s.year,s.east))
+    comparison(s.base===null?earlier??axis.find(y=>mapKey(y,s.east)!==s.snap.key):null)
+  }
+  $('baseYear').onchange=e=>comparison(Number(e.target.value))
+  $('yearForm').onsubmit=e=>{
+    e.preventDefault();const y=yearValue($('yearValue').value)
+    if(!y){note('请输入前 3000 年至 2012 年之间的年份，纪年无零年');return}
+    dismiss();stop();changeYear(y)
+  }
+}
+
+function dismiss(){
+  for(const el of document.querySelectorAll('.popup'))el.hidden=true
+  $('about').close()
+}
+function toggle(id) {
+  const show=$(id).hidden
+  dismiss()
+  if(show){$(id).hidden=false;stop()}
+  return show
+}
+function find(query) {
+  const text=query.toLowerCase().trim(), has=t=>t.toLowerCase().includes(text)
+  const items=[]
+  if(text){
+    for(const source of s.east?['east','world']:['world','east'])for(const [name,{raw,dates}] of Object.entries(catalog[source])){
+      if(!has(name)&&!has(raw))continue
+      const live=source==='east'?phase(s.year)?.from:period(s.year)
+      const year=Object.hasOwn(dates,live)?s.year:Object.keys(dates).map(Number).sort((a,b)=>Math.abs(s.year-a)-Math.abs(s.year-b))[0]
+      if(!items.some(v=>v.name===name))items.push({name,year,at:dates[year]||dates[live],category:source==='east'?'中国政区':'区域',source})
+    }
+    for(const p of points)if(p.name===text&&p.year===s.year)items.push({name:p.name+'（'+p.label+'）',year:p.year,category:'城邑',at:p.at,exact:true})
+    for(const p of places)if(has(p.name))items.push({...p,year:clamp(s.year,p.from,p.to),category:'城邑',p})
+    for(const t of tech)if(has(t.name)||has(t.place))items.push({...t,category:'科技',t})
+  }else for(const [name,year,pt] of [['东京开封府',1100,start],['长安',800,[108.94,34.26]],['罗马',100,[12.49,41.89]],['君士坦丁堡',1100,[28.98,41.01]],['特诺奇蒂特兰',1500,[-99.13,19.43]],['乌鲁克',-3000,[45.64,31.32]]])items.push({name,year,at:pt,category:'城邑'})
+  results=items.sort((a,b)=>text?Number(!!b.exact)-Number(!!a.exact)||Number(b.name===text)-Number(a.name===text)||Math.abs(s.year-a.year)-Math.abs(s.year-b.year):0).slice(0,40)
+  $('list').innerHTML=(!text?'<h3>快速定位</h3>':'')+results.map((r,i)=>`<button data-result="${i}">${icon(r.t?'atom':r.category==='城邑'?'city':'flag')}<b>${esc(r.name)}</b><span>${fmt(r.year)}</span></button>`).join('')||'<p class="caption introText">未找到匹配项</p>'
+}
+async function openResult(i){
+  const r=results[i]
+  if(!r)return
+  dismiss()
+  setScope(r.source?r.source==='east':!!phase(r.year)&&focusInAsia(r.at))
+  await changeYear(r.year)
+  if(r.t)chooseTech(r.t)
+  else{
+    if(s.mode!=='country')changeMode('country',false)
+    const pt=labelAt(r.at,r.year)
+    const p=r.p||(pt?{name:pt.label,at:pt.at,rank:1,from:r.year,to:r.year}:places.find(p=>containsYear(p,r.year)&&distance(p.at,r.at)<5))
+    choose(p?.at||r.at,p)
+    focus(s.point,r.category==='城邑'?5:4.3)
+  }
+}
+const riverNames={'Huang':'黄河','Yangtze':'长江','Chang Jiang':'长江','Jinsha':'金沙江','Yalong':'雅砻江','Jialing':'嘉陵江','Huai':'淮河','Xiang':'湘江','Gan':'赣江','Han':'汉江','Dadu':'大渡河','Fen':'汾河','Fuchun':'富春江','Liao':'辽河','Xiliao':'西辽河','Lancang':'澜沧江','Yarlung':'雅鲁藏布江','Yalu':'鸭绿江','Yongding':'永定河','Mekong':'湄公河','Brahmaputra':'布拉马普特拉河','Ganges':'恒河','Danube':'多瑙河','Donau':'多瑙河','Nile':'尼罗河','Mississippi':'密西西比河','Amazonas':'亚马孙河','Congo':'刚果河','Euphrates':'幼发拉底河','Tigris':'底格里斯河','Volga':'伏尔加河','Rhine':'莱茵河'}
+let hovered=null
+function interfaces(){
+  $('compass').innerHTML=compass()
+  for(const el of document.querySelectorAll('[data-icon]'))el.innerHTML=icon(el.dataset.icon)
+  $('info').innerHTML=`<p>${years.length} 期全球疆域图，${east.length} 个中国历史阶段，${places.length} 条地名时段，${tech.length} 处技术记录。离线地图从公元前 3000 年延伸至 2012 年。</p>`
+  $('licenses').textContent=decode('licenses')
+  $('find').onclick=()=>{if(toggle('results')){$('query').value='';find('');$('query').focus()}}
+  $('query').oninput=e=>find(e.target.value)
+  $('query').onkeydown=e=>{if(e.key==='Enter')openResult(0)}
+  $('layers').onclick=()=>toggle('options')
+  $('help').onclick=$('credit').onclick=()=>{stop();dismiss();$('about').showModal()}
+  $('date').onclick=()=>{if(toggle('yearForm')){$('yearValue').value=String(s.year);$('yearValue').select()}}
+  for(const input of document.querySelectorAll('[data-layer]')){
+    input.onchange=e=>{
+      s.opts[e.target.dataset.layer]=e.target.checked
+      if(e.target.dataset.layer==='dem'){
+        elevation(map,s.opts.dem)
+        if(s.opts.dem && map.getZoom()<5.5)focus(s.point,6.6)
+      }
+      setMode(map,s.mode,s.opts);draw()
+    }
+  }
+  $('world').onclick=()=>scope(false)
+  $('home').onclick=()=>{s.tab='main';scope(true)}
+  $('plus').onclick=()=>map.zoomIn()
+  $('minus').onclick=()=>map.zoomOut()
+  $('restore').onclick=()=>panel(true)
+  $('about').addEventListener('click',e=>{if(e.target===$('about')&& !e.target.matches(':hover'))dismiss()})
+  document.addEventListener('pointerdown',e=>{
+    if(!e.target.closest('.popup,#find,#layers,#date,dialog, #help, #credit')&&!$('about').open)dismiss()
+  })
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button')
+    if(!b)return
+    const d=b.dataset
+    if(d.scope){scope(d.scope==='east');return}
+    if(d.mode){changeMode(d.mode);return}
+    if(d.action==='close')panel(false)
+    if(d.action==='dismiss')dismiss()
+    if(d.action==='endCompare')comparison(null)
+    if(d.action==='locate')focus(s.point,Math.max(4.6,map.getZoom()))
+    if(d.action==='techYear'&&s.tech){stop();const year=s.tech.year;changeMode('country',false);changeYear(year)}
+    if(d.tab){s.tab=d.tab;renderPanel()}
+    if(d.category){s.category=d.category;if(s.tech&&d.category!=='全部'&&d.category!==s.tech.category)s.tech=null;renderPanel();draw()}
+    if(d.tech){stop();chooseTech(tech.find(t=>t.id===d.tech))}
+    if(d.place){
+      const p=places[+d.place]
+      choose(p.at,p);focus(p.at,Math.max(5.4,map.getZoom()))
+    }
+    if(d.district){
+      const p=s.snap.districtLabels.find(p=>p.id===+d.district)
+      if(p){choose(p.center);focus(p.center,Math.max(5.6,map.getZoom()))}
+    }
+    if(d.year){dismiss();stop();changeYear(+d.year)}
+    if(d.cell){choose(cell(d.cell).at,null,true)}
+    if('result' in d)openResult(+d.result)
+  })
+  document.addEventListener('keydown',e=>{
+    if($('about').open||e.altKey||e.ctrlKey||e.metaKey)return
+    if(e.key==='Escape'){if(document.querySelector('.popup:not([hidden])'))dismiss();else panel(false);return}
+    if(e.target.matches('input:not([type=range]),select,textarea'))return
+    if(e.key==='/'){e.preventDefault();$('find').click()}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();stop();next(e.key==='ArrowLeft'?-1:1)
+    }
+    if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();play()}
+  })
+  map.on('click',e=>{
+    const target=pick(e.point)
+    if(target?.type==='tech')return chooseTech(target.data)
+    if(target?.type==='city'&&s.mode!=='grid')return choose(target.data.at,target.data)
+    choose([lonWrap(e.lngLat.lng),e.lngLat.lat])
+  })
+  const tip=$('tooltip')
+  function unhover(){
+    if(hovered!==null)map.setFeatureState({source:'now',id:hovered},{hover:false})
+    hovered=null;tip.hidden=true
+  }
+  map.on('mousemove',e=>{
+    $('loc').textContent=coords([e.lngLat.lng,e.lngLat.lat])
+    const target=pick(e.point),f=map.queryRenderedFeatures(e.point,{layers:['region']})[0]
+    const {x,y}=e.point
+    const water=s.opts.water&&map.getZoom()>3&&!map.isMoving()?map.queryRenderedFeatures([[x-3,y-3],[x+3,y+3]],{layers:['rivers','waters']}).find(w=>w.properties.name):null
+    const cursor=target||f||water||s.mode==='grid'
+    map.getCanvas().style.cursor=cursor?'pointer':''
+    if(map.isMoving()||!cursor){unhover();return}
+    if((f?.id??null)!==hovered){
+      unhover()
+      if(f){hovered=f.id;map.setFeatureState({source:'now',id:hovered},{hover:true})}
+    }
+    const district=s.opts.district&&s.mode!=='terrain'?map.queryRenderedFeatures(e.point,{layers:['district-hit']})[0]:null
+    const region=f?identity(f.properties,s.snap.year).label+(district?'　'+district.properties.NAME:''):''
+    const name=water?.properties.name
+    const hydro=water?(riverNames[name]||name)+'（今）':''
+    tip.textContent=target?.data.name||[region,hydro].filter(Boolean).join('　')||(s.mode==='grid'?'选取地块':'')
+    tip.hidden=!tip.textContent
+    tip.style.left=clamp(e.point.x+15,6,innerWidth-tip.offsetWidth-10)+'px'
+    tip.style.top=Math.max(65,e.point.y-47)+'px'
+  })
+  map.getCanvas().addEventListener('mouseleave',unhover)
+  map.on('movestart',unhover)
+  map.on('move',()=>{draw();updateScale()})
+  map.on('moveend',()=>{if(s.mode==='grid'){syncGrid();renderPanel()}})
+  map.on('resize',()=>{updateScale();setupTime();renderTime();draw();if(s.base!==null)$('baseYear').value=s.base})
+  setupTime()
+}
+async function init(){
+  const {center,zoom}=initialView()
+  map=await createMap(center,zoom,error)
+  ;({draw,pick}=labelRenderer(map,$('labels'),s))
+  interfaces();updateScale()
+  await changeYear(1100)
+  if(!s.snap)return
+  panel(!small());draw()
+  $('boot').hidden=true
+  $('atlas').dataset.ready='true'
+}
+init().catch(error)

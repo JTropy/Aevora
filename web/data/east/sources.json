@@ -1,0 +1,2107 @@
+{
+  "credit": "基于江山时序 Jiangshan Atlas 的独立转换，并非官方产品。© 2026 DeanChensj。",
+  "repository": "https://github.com/DeanChensj/jiangshan-map",
+  "revision": "42da477e41883c320f02c636edbacbed5597b651",
+  "license": "GPL-3.0",
+  "sources": "政权层源自 https://github.com/aourednik/historical-basemaps ，一级区划由江山时序依史籍绘制。只含这两类示意边界，不含郡州府级图层。",
+  "changes": "2026-12-26 依据原分期展开引用，精简属性、转换环顺序及压缩为 GeoJSON 包。",
+  "snapshots": [
+    {
+      "file": "s_zhanguo_a",
+      "path": "data/atlas/zhanguo/s_zhanguo_a.geojson",
+      "blob": "7d4620ec72b9ef103df57cf8a484a642745af87e",
+      "bytes": 42873,
+      "polities": 36,
+      "regions": 3,
+      "geojsonSHA256": "cbfce48c6c5ba4bb296f42c2b7a3fca84486692af004362608c65a552581b4a9"
+    },
+    {
+      "file": "s_zhanguo_a1",
+      "path": "data/atlas/zhanguo/s_zhanguo_a1.geojson",
+      "blob": "2854d86cbc61de120eebf7f9d653628d6cf33387",
+      "bytes": 42787,
+      "polities": 35,
+      "regions": 3,
+      "geojsonSHA256": "a7d083a20598d58e567d90464178188165454362ed7fed1f2551b7f69299e616"
+    },
+    {
+      "file": "s_zhanguo_a2",
+      "path": "data/atlas/zhanguo/s_zhanguo_a2.geojson",
+      "blob": "29de7ec80657d00e3b544c05eb5d516b57982a78",
+      "bytes": 45316,
+      "polities": 36,
+      "regions": 3,
+      "geojsonSHA256": "e253b1359ad7ec21a4afa640a8f6815cb7fedc2c39c91d034ba77081a0994e0e"
+    },
+    {
+      "file": "s_zhanguo_b0",
+      "path": "data/atlas/zhanguo/s_zhanguo_b0.geojson",
+      "blob": "3064b42c4bbc91a694e84fb7dad22511ba7391b9",
+      "bytes": 48943,
+      "polities": 36,
+      "regions": 6,
+      "geojsonSHA256": "37e71eb94888ad8c47f864854f3ea4e07e4cf58d3eeb2ac8fe2210854cffeb41"
+    },
+    {
+      "file": "s_zhanguo_b1",
+      "path": "data/atlas/zhanguo/s_zhanguo_b1.geojson",
+      "blob": "4085f9cf5bd0d1ec10948a2ee578633217e067f8",
+      "bytes": 48794,
+      "polities": 35,
+      "regions": 6,
+      "geojsonSHA256": "78c636d150dbee01e5b14cbb51043de6a4578e2974cdd3a0ccdb15947e8cc794"
+    },
+    {
+      "file": "s_zhanguo_b",
+      "path": "data/atlas/zhanguo/s_zhanguo_b.geojson",
+      "blob": "c8bda59189c46e0887bdf6c9f5ec6a032bf68b77",
+      "bytes": 52056,
+      "polities": 35,
+      "regions": 11,
+      "geojsonSHA256": "ad2d7e791c412a75df612f3bee8b09b47d6b2de161e9e43902061f9de7a1377f"
+    },
+    {
+      "file": "s_zhanguo_b2a",
+      "path": "data/atlas/zhanguo/s_zhanguo_b2a.geojson",
+      "blob": "7e8a34653b46cd975a478357374ecc033e11ddfd",
+      "bytes": 51871,
+      "polities": 34,
+      "regions": 11,
+      "geojsonSHA256": "7ead54768a85eda3d64f107135e235cca86f3ed5ce8290c09c6ce66d26b7552f"
+    },
+    {
+      "file": "s_zhanguo_b2",
+      "path": "data/atlas/zhanguo/s_zhanguo_b2.geojson",
+      "blob": "61e01792236dc4ac4d1d24cbe2f7722d3df6ea9b",
+      "bytes": 52122,
+      "polities": 33,
+      "regions": 12,
+      "geojsonSHA256": "978f981aaae33e5b9518b26bcc763533f0a36dce6103f3543744187b4b4c004e"
+    },
+    {
+      "file": "s_zhanguo_c",
+      "path": "data/atlas/zhanguo/s_zhanguo_c.geojson",
+      "blob": "bf189322113841bd691a3146855e68e8ba8c40be",
+      "bytes": 55322,
+      "polities": 32,
+      "regions": 17,
+      "geojsonSHA256": "1d3ff34982b0815c7e32a5df4ef316dd005f18346f8400c32ebf4f5ed22b99a1"
+    },
+    {
+      "file": "s_zhanguo_c2",
+      "path": "data/atlas/zhanguo/s_zhanguo_c2.geojson",
+      "blob": "505c21a3e9625deac7bd4fa71a8fd56a614c2375",
+      "bytes": 55788,
+      "polities": 30,
+      "regions": 18,
+      "geojsonSHA256": "e7b57cc368370443b6abc3ac567ab847316cbb91660a5b0ea651471b19dedb2f"
+    },
+    {
+      "file": "s_zhanguo_c3",
+      "path": "data/atlas/zhanguo/s_zhanguo_c3.geojson",
+      "blob": "6985e465d88262fa950f53aa16db52c8924b71ef",
+      "bytes": 56119,
+      "polities": 30,
+      "regions": 19,
+      "geojsonSHA256": "aa740c945f1b91c339321659783b5ee44441f75cf939ebbd5b2691ad01e1a069"
+    },
+    {
+      "file": "s_zhanguo_d",
+      "path": "data/atlas/zhanguo/s_zhanguo_d.geojson",
+      "blob": "529715102eb43f39e0faaf128516edc597167a18",
+      "bytes": 56558,
+      "polities": 30,
+      "regions": 20,
+      "geojsonSHA256": "a7d090cd3ad7fc2ba21c1c936cd7ae7de16627acb91759f9f7acf49f6488bfb3"
+    },
+    {
+      "file": "s_zhanguo_e1",
+      "path": "data/atlas/zhanguo/s_zhanguo_e1.geojson",
+      "blob": "bc0fb64782027e1c4a725a730f646d255291caaf",
+      "bytes": 56806,
+      "polities": 29,
+      "regions": 21,
+      "geojsonSHA256": "7506ea7ac8401d61a641d70837343ec284f961145a8584f634f7d3e9dfe998e6"
+    },
+    {
+      "file": "s_zhanguo_e2",
+      "path": "data/atlas/zhanguo/s_zhanguo_e2.geojson",
+      "blob": "d821f1a14a096cf304cfff262387cf902e504a98",
+      "bytes": 57545,
+      "polities": 29,
+      "regions": 23,
+      "geojsonSHA256": "81426d1a2447d756e9d36b84e068281b90654e648fcbe3bb2d2483a857eb834f"
+    },
+    {
+      "file": "s_zhanguo_e3",
+      "path": "data/atlas/zhanguo/s_zhanguo_e3.geojson",
+      "blob": "dfacebb2719af83d0b2e47e39b22bde5dc14c9fc",
+      "bytes": 57517,
+      "polities": 29,
+      "regions": 23,
+      "geojsonSHA256": "d2dd196b9c1c3925f835aa9b39553f546574faefdb5c011913aa907f37b78a4e"
+    },
+    {
+      "file": "s_zhanguo_e4",
+      "path": "data/atlas/zhanguo/s_zhanguo_e4.geojson",
+      "blob": "09d249f728b982b5d359817f9d222882ab21777d",
+      "bytes": 58076,
+      "polities": 28,
+      "regions": 24,
+      "geojsonSHA256": "9c00e0bb3ed531435a3cf623e1a3ebecd10331d0106e09b5eeedd3ddfed6a4d2"
+    },
+    {
+      "file": "s_zhanguo_e5",
+      "path": "data/atlas/zhanguo/s_zhanguo_e5.geojson",
+      "blob": "f84eeab3961b5656799d35be322a354ea5762491",
+      "bytes": 62272,
+      "polities": 27,
+      "regions": 31,
+      "geojsonSHA256": "423f086c9b367dd1935a2029ae9065e821bdd1393f2266ee9903dc0658af2e42"
+    },
+    {
+      "file": "s_zhanguo_e6",
+      "path": "data/atlas/zhanguo/s_zhanguo_e6.geojson",
+      "blob": "2e5cb30b80e3ba7664b8484be63e773c8599d388",
+      "bytes": 61843,
+      "polities": 25,
+      "regions": 31,
+      "geojsonSHA256": "85ee41ed787c21f7a809b8652d8c025dc022be2bd816d291e69f829460705ce8"
+    },
+    {
+      "file": "s_qin_a",
+      "path": "data/atlas/qin/s_qin_a.geojson",
+      "blob": "6bde05fb05a0bd8e4129f0c7ac4094007d73626b",
+      "bytes": 63439,
+      "polities": 24,
+      "regions": 36,
+      "geojsonSHA256": "83f2bf3835f857d0befe40cf1f4a0ebf1a5db77f082be05771fa3bf015cd28df"
+    },
+    {
+      "file": "s_qin_b",
+      "path": "data/atlas/qin/s_qin_b.geojson",
+      "blob": "b43eaaf8776d5737b22c32aa40b8e0811b387380",
+      "bytes": 64207,
+      "polities": 24,
+      "regions": 37,
+      "geojsonSHA256": "82f15ba9cef49922f021bff4fca962df770c6cd9065457f2a43dd57a3db755b4"
+    },
+    {
+      "file": "s_qin",
+      "path": "data/atlas/qin/s_qin.geojson",
+      "blob": "1249bb0699872dc422c7ca0560b1f66a46e783e0",
+      "bytes": 66979,
+      "polities": 22,
+      "regions": 41,
+      "geojsonSHA256": "19b451bd379ad5d8a1ed5837fe2760d19c7b571ff6b7432d5172d61b8f0ae5a4"
+    },
+    {
+      "file": "s_qin_c",
+      "path": "data/atlas/qin/s_qin_c.geojson",
+      "blob": "404c668f130e1f7c008045523cc6fe8ba87c6ddf",
+      "bytes": 76269,
+      "polities": 26,
+      "regions": 40,
+      "geojsonSHA256": "67cc127bd116cee97d1d34ba006f7cff805c4f29ed7636d3a57192611cf7b6c8"
+    },
+    {
+      "file": "s_qin_d",
+      "path": "data/atlas/qin/s_qin_d.geojson",
+      "blob": "6556e22c9c278a11f514f9d95b21f0a494de0723",
+      "bytes": 76157,
+      "polities": 27,
+      "regions": 40,
+      "geojsonSHA256": "de562df6b50c70299812c31178e6e8809436a3ebda568c12c6d3060be6e2a841"
+    },
+    {
+      "file": "s_qin_206",
+      "path": "data/atlas/qin/s_qin_206.geojson",
+      "blob": "55b1e5aad420ec824197187b2c10b8beb56b194b",
+      "bytes": 79025,
+      "polities": 29,
+      "regions": 40,
+      "geojsonSHA256": "a5c157157d8b05f1f620e4823eea8039396d95979b791b19f242e5f965933249"
+    },
+    {
+      "file": "s_qin_chuhan",
+      "path": "data/atlas/qin/s_qin_chuhan.geojson",
+      "blob": "cd9fe6b66dc46235966264ea91209cce0642664f",
+      "bytes": 75985,
+      "polities": 27,
+      "regions": 40,
+      "geojsonSHA256": "eec5f9b8b0ffac9de184c4ecb7dae6f41bdbca8c3026bedbf7def3d3755fa6d4"
+    },
+    {
+      "file": "s_xihan_a",
+      "path": "data/atlas/xihan/s_xihan_a.geojson",
+      "blob": "eb3d05e4c054b44e6c2086acc2d7c06a8134fe58",
+      "bytes": 64558,
+      "polities": 25,
+      "regions": 12,
+      "geojsonSHA256": "916e3f2af2e465150a7f43744b7c41327787950e26bec60325dfbd4f0ed1e2e5"
+    },
+    {
+      "file": "s_xihan_a2",
+      "path": "data/atlas/xihan/s_xihan_a2.geojson",
+      "blob": "da760e59666996266eb3d6fd594747ecfad471dd",
+      "bytes": 67564,
+      "polities": 26,
+      "regions": 12,
+      "geojsonSHA256": "9ccdd083f581b47c7ef01c32c0786d96a60600aaa53a94fab9ff722164106519"
+    },
+    {
+      "file": "s_xihan_b1",
+      "path": "data/atlas/xihan/s_xihan_b1.geojson",
+      "blob": "2f19524b1a03d550ba000a8805352bec511d8a17",
+      "bytes": 63915,
+      "polities": 26,
+      "regions": 12,
+      "geojsonSHA256": "2de19c47bf6440e601395c4f2e69b4ac5d9ac0ce3847c7e34e1cec9e3fa8100f"
+    },
+    {
+      "file": "s_xihan_b2",
+      "path": "data/atlas/xihan/s_xihan_b2.geojson",
+      "blob": "e8eead1520eb2a05d5b97c180ac724d3659a53d0",
+      "bytes": 65872,
+      "polities": 26,
+      "regions": 12,
+      "geojsonSHA256": "7cbf0adb9ea448aee6866af35f34f9f6d15872964add9043ce950d2912068d1e"
+    },
+    {
+      "file": "s_xihan_b3a",
+      "path": "data/atlas/xihan/s_xihan_b3a.geojson",
+      "blob": "644543db6ae60593d96f91744a9b4b3b19dcc40b",
+      "bytes": 51204,
+      "polities": 18,
+      "regions": 13,
+      "geojsonSHA256": "aa04ff207887b6f3296e418f37e0f348bf4d5de28a2caf6a6ad0426444ecf961"
+    },
+    {
+      "file": "s_xihan_b3b",
+      "path": "data/atlas/xihan/s_xihan_b3b.geojson",
+      "blob": "337107091fa7ffbeee0f1cd394341a5d59a48f4d",
+      "bytes": 52577,
+      "polities": 17,
+      "regions": 13,
+      "geojsonSHA256": "40f71132caa885fa259be18ca1a59d97bb0a66fe2f5242a17e99f02553a0f2a2"
+    },
+    {
+      "file": "s_xihan_b3",
+      "path": "data/atlas/xihan/s_xihan_b3.geojson",
+      "blob": "6b7947320467a3cb4f372cf7f6301b4476782137",
+      "bytes": 50700,
+      "polities": 16,
+      "regions": 13,
+      "geojsonSHA256": "9725a6c65b9342ceeea683b58b4e90ef90ea9c8155125166b22d2c69a704d05b"
+    },
+    {
+      "file": "s_xihan_b",
+      "path": "data/atlas/xihan/s_xihan_b.geojson",
+      "blob": "6093e82ad1537aba235428ce5e02cfd57de68128",
+      "bytes": 52175,
+      "polities": 16,
+      "regions": 13,
+      "geojsonSHA256": "e64a78a29b625d896a8dc088cd96e421aeaa2eddcd339c1ca797b6ba292057d0"
+    },
+    {
+      "file": "s_xihan_c",
+      "path": "data/atlas/xihan/s_xihan_c.geojson",
+      "blob": "f34ad87854ac41f706a37cf70ea952f77e86f227",
+      "bytes": 52268,
+      "polities": 16,
+      "regions": 13,
+      "geojsonSHA256": "e57989c1052872f96decbd9c47f8a0c7d962ecc9a74570d5b8f1532522d92c59"
+    },
+    {
+      "file": "s_xihan_d",
+      "path": "data/atlas/xihan/s_xihan_d.geojson",
+      "blob": "1cec50ecdcb0ed1b817c20927bd04ec3d4ee5dea",
+      "bytes": 51964,
+      "polities": 16,
+      "regions": 13,
+      "geojsonSHA256": "50a8d46ad00f2451a32831dda986c1042f048b3234db5d9c7baced483fe2a9c7"
+    },
+    {
+      "file": "s_xihan_d2",
+      "path": "data/atlas/xihan/s_xihan_d2.geojson",
+      "blob": "b9032afada32a4497a8480fe080f51c620479513",
+      "bytes": 51226,
+      "polities": 18,
+      "regions": 13,
+      "geojsonSHA256": "77e49876f1aa5e12300049a1431cbf9be501e5c79711c2d4bd68f09c880b5ebd"
+    },
+    {
+      "file": "s_xihan_e",
+      "path": "data/atlas/xihan/s_xihan_e.geojson",
+      "blob": "1f401b2975725836c710e2c88009c8e2f7fed9e9",
+      "bytes": 57566,
+      "polities": 21,
+      "regions": 13,
+      "geojsonSHA256": "57b68d43a0818b5325f151f6c1accdf6e6f8266c5cb03784c61594be6d865f04"
+    },
+    {
+      "file": "s_donghan_a0",
+      "path": "data/atlas/donghan/s_donghan_a0.geojson",
+      "blob": "6d24d2396f5a886efb69ca37b4521d0ce8910d11",
+      "bytes": 61686,
+      "polities": 25,
+      "regions": 13,
+      "geojsonSHA256": "dd7e064c93b84bfdac49158b7affeb8125082cbb6ce92d1875ecc45c1dcec94b"
+    },
+    {
+      "file": "s_donghan_a",
+      "path": "data/atlas/donghan/s_donghan_a.geojson",
+      "blob": "600cdb690bc77a37769e40dbfff79a375a4c9130",
+      "bytes": 61554,
+      "polities": 23,
+      "regions": 13,
+      "geojsonSHA256": "07b6883f3100487208052be744b11f39d790a551a3ae886ff3b3b974372f3b76"
+    },
+    {
+      "file": "s_donghan_b0",
+      "path": "data/atlas/donghan/s_donghan_b0.geojson",
+      "blob": "e4f2e6f8149c39831b8b4e5fd850395017091f94",
+      "bytes": 59757,
+      "polities": 22,
+      "regions": 13,
+      "geojsonSHA256": "ff843daaced205bd8ae372b527f9e30d84eef286ab2acaf95637600f8022188f"
+    },
+    {
+      "file": "s_donghan_b",
+      "path": "data/atlas/donghan/s_donghan_b.geojson",
+      "blob": "63cbe386d6626416f5b3f07ed23ff95441f6ce10",
+      "bytes": 59535,
+      "polities": 21,
+      "regions": 13,
+      "geojsonSHA256": "1d1e0038776ab0ce7c42dae8be82a0768af847c04fc9025466ecc5b8d9b183b0"
+    },
+    {
+      "file": "s_donghan_b2",
+      "path": "data/atlas/donghan/s_donghan_b2.geojson",
+      "blob": "16e8f1ef169b9c23c54a04307c6d2bef9c9e15ed",
+      "bytes": 60453,
+      "polities": 22,
+      "regions": 13,
+      "geojsonSHA256": "4d1283b95fffbbe6ea1bdb025a0c38d43191a115ac1daf77a2865bbd6dc7af4a"
+    },
+    {
+      "file": "s_donghan_c",
+      "path": "data/atlas/donghan/s_donghan_c.geojson",
+      "blob": "96e6f974bca66e119108767d0a0ddc6fd6b4704b",
+      "bytes": 62452,
+      "polities": 23,
+      "regions": 13,
+      "geojsonSHA256": "45163da12009e08b63655df6179f496f244459ea3b132fe33a3d1b7abd51b7c8"
+    },
+    {
+      "file": "s_donghan",
+      "path": "data/atlas/donghan/s_donghan.geojson",
+      "blob": "0f30fd513448e404c04acf477d05c66be7771ee6",
+      "bytes": 57383,
+      "polities": 21,
+      "regions": 13,
+      "geojsonSHA256": "b8c8969a602cd9cf4058d47c0ff2b8259f33f33d620274e6e23a7529edfd4397"
+    },
+    {
+      "file": "s_donghan_107",
+      "path": "data/atlas/donghan/s_donghan_107.geojson",
+      "blob": "81b805c72d740e072f5d9431bcf957ff92f81184",
+      "bytes": 57386,
+      "polities": 21,
+      "regions": 13,
+      "geojsonSHA256": "a56f37a0fc25cad3eb2373062975bba16ebb127e21e79a49cb1e84a43020f18f"
+    },
+    {
+      "file": "s_donghan_123",
+      "path": "data/atlas/donghan/s_donghan_123.geojson",
+      "blob": "640083de17677fa8027284da71f4f2b7fa2a4f26",
+      "bytes": 57384,
+      "polities": 21,
+      "regions": 13,
+      "geojsonSHA256": "734ef59e84d687eb09ede75aea05a7a52fefb5041f234bd34f2c18adbc684291"
+    },
+    {
+      "file": "s_donghan_d1",
+      "path": "data/atlas/donghan/s_donghan_d1.geojson",
+      "blob": "7b26878988c0099ca6a82ff8aa9accf6a196b43c",
+      "bytes": 63610,
+      "polities": 30,
+      "regions": 13,
+      "geojsonSHA256": "45684acc6ffb281055070f6c8b003df18afdc21a197c4477ff61d47565213e22"
+    },
+    {
+      "file": "s_donghan_d2",
+      "path": "data/atlas/donghan/s_donghan_d2.geojson",
+      "blob": "63fde384eb6feab25e4c72497a3f620315f3b29a",
+      "bytes": 62611,
+      "polities": 29,
+      "regions": 13,
+      "geojsonSHA256": "37d617742531a44cabd32df78477f32ca81e3f39f8a8344e2e33f3d39082d2cd"
+    },
+    {
+      "file": "s_donghan_198",
+      "path": "data/atlas/donghan/s_donghan_198.geojson",
+      "blob": "3a1751cd3c3e48120caca6325497d229d7d5dd15",
+      "bytes": 62418,
+      "polities": 28,
+      "regions": 13,
+      "geojsonSHA256": "da2f95887441c00aab77b31b89dc091c1b68a25aa29060673603c499274af062"
+    },
+    {
+      "file": "s_donghan_200",
+      "path": "data/atlas/donghan/s_donghan_200.geojson",
+      "blob": "d35ba47e739455187f6feefe38e1fef12bcfe7f6",
+      "bytes": 62139,
+      "polities": 27,
+      "regions": 13,
+      "geojsonSHA256": "aff9ca13ac22d287761a97e6a4e69b0856fc9d29c845bf9b4780adb2f7aee071"
+    },
+    {
+      "file": "s_donghan_d",
+      "path": "data/atlas/donghan/s_donghan_d.geojson",
+      "blob": "6c3a288e266d780b06e4909769eea8e0fa81a907",
+      "bytes": 60399,
+      "polities": 26,
+      "regions": 13,
+      "geojsonSHA256": "29b1f89d1d1795d78558888383c2d8274fe727466e64bad5354db0b074c779b1"
+    },
+    {
+      "file": "s_donghan_e0",
+      "path": "data/atlas/donghan/s_donghan_e0.geojson",
+      "blob": "8bd1bd4e856c522dd52ad1e3df2264c13de6cf86",
+      "bytes": 60431,
+      "polities": 26,
+      "regions": 13,
+      "geojsonSHA256": "cb2feb44b7cf2becd3f7832c510679c8ea55edf02b1687d08ce9d6266c96d4e1"
+    },
+    {
+      "file": "s_donghan_e1",
+      "path": "data/atlas/donghan/s_donghan_e1.geojson",
+      "blob": "9d8864e26e2241dd12224b759a32a2726e82d53c",
+      "bytes": 60898,
+      "polities": 24,
+      "regions": 13,
+      "geojsonSHA256": "2e536846dc26d4e329638fa67f91ea8acc85358cad8d419d923498e7328bf4d6"
+    },
+    {
+      "file": "s_donghan_e",
+      "path": "data/atlas/donghan/s_donghan_e.geojson",
+      "blob": "d5841eb282f129b1e2d930c43dc75b2b12f93563",
+      "bytes": 59876,
+      "polities": 23,
+      "regions": 13,
+      "geojsonSHA256": "4d98c8e6b1c262dbd49475b221846b97b5ac42b5776003b55e6c52e8ed6c335c"
+    },
+    {
+      "file": "s_donghan_e2",
+      "path": "data/atlas/donghan/s_donghan_e2.geojson",
+      "blob": "f87f62fcc24c1c7ac812fb42d0f51d8a6175076a",
+      "bytes": 57974,
+      "polities": 21,
+      "regions": 13,
+      "geojsonSHA256": "43b7e76c2fb27f427a253dc97a19194f73824019794aad3b0d6fc053f57ee917"
+    },
+    {
+      "file": "s_donghan_f",
+      "path": "data/atlas/donghan/s_donghan_f.geojson",
+      "blob": "4d7c17a217c3f903b61eada8cc9766bbac515e2d",
+      "bytes": 58467,
+      "polities": 21,
+      "regions": 13,
+      "geojsonSHA256": "6dce530a4ec2e9de4efe440757e4f3300f2a46f66d890dd3d35a8a2658b229d4"
+    },
+    {
+      "file": "s_sanguo_220",
+      "path": "data/atlas/sanguo/s_sanguo_220.geojson",
+      "blob": "daa79aba503b42f65461e08903a1b03636ca09dc",
+      "bytes": 57669,
+      "polities": 21,
+      "regions": 15,
+      "geojsonSHA256": "21d96a659bab1ecc62261528b7506a181438978a19f3930285d846ebd8589352"
+    },
+    {
+      "file": "s_sanguo_221",
+      "path": "data/atlas/sanguo/s_sanguo_221.geojson",
+      "blob": "3c01e9b5fac93807cc7714e8093e8191a7a4840b",
+      "bytes": 57704,
+      "polities": 22,
+      "regions": 15,
+      "geojsonSHA256": "baca450d1b13aa7c339f179d5663bef16913efaf2c7d483b8bc5cc99c2b27fa5"
+    },
+    {
+      "file": "s_sanguo_a",
+      "path": "data/atlas/sanguo/s_sanguo_a.geojson",
+      "blob": "9ab5315d04789b21dd5f67aff0d7c6b1b186dc62",
+      "bytes": 57574,
+      "polities": 22,
+      "regions": 15,
+      "geojsonSHA256": "d38c2b6fc8812a010ae952ba9bd84615e79c09e65bbe1922d80be0e45b9dc67d"
+    },
+    {
+      "file": "s_sanguo",
+      "path": "data/atlas/sanguo/s_sanguo.geojson",
+      "blob": "e52a25f8de89c8202dfbb34cdc916690b0065eca",
+      "bytes": 57628,
+      "polities": 21,
+      "regions": 15,
+      "geojsonSHA256": "5f21e33da0495c1bc1e38ede2647901b72bbd9c9d2c25eb62a081abc21c39201"
+    },
+    {
+      "file": "s_sanguo_b",
+      "path": "data/atlas/sanguo/s_sanguo_b.geojson",
+      "blob": "c6b5b3e090b6cad30fa3aa777552a2adb667431f",
+      "bytes": 58294,
+      "polities": 20,
+      "regions": 17,
+      "geojsonSHA256": "3ec4ba5e628da5e6cace11263adb01d28c1fdd53e826021c4c38aa23dab6b88f"
+    },
+    {
+      "file": "s_sanguo_c",
+      "path": "data/atlas/sanguo/s_sanguo_c.geojson",
+      "blob": "0cc150b962039d4977d3af52a1303e7552839aab",
+      "bytes": 58283,
+      "polities": 20,
+      "regions": 17,
+      "geojsonSHA256": "d81d42217e88839f26daae410905f83b735b1b3022b0a57106ffe056e4bc17f2"
+    },
+    {
+      "file": "s_xijin_a",
+      "path": "data/atlas/xijin/s_xijin_a.geojson",
+      "blob": "2623829e07e3cde2502c0d2402e8a8cc7eedc2d5",
+      "bytes": 56347,
+      "polities": 19,
+      "regions": 21,
+      "geojsonSHA256": "c0487b188a114cc49e000dd84de04958c5e184c043a77ced70ce786c4bf85169"
+    },
+    {
+      "file": "s_xijin",
+      "path": "data/atlas/xijin/s_xijin.geojson",
+      "blob": "3d8d8f580e3987b23da8c28b31e6566b1d023a18",
+      "bytes": 58961,
+      "polities": 21,
+      "regions": 21,
+      "geojsonSHA256": "b64915703b996440494037ca96edd99bd607ccf8b7ff019e04166c6f43a2f435"
+    },
+    {
+      "file": "s_xijin_a2",
+      "path": "data/atlas/xijin/s_xijin_a2.geojson",
+      "blob": "557e4d1a562c6fd44d4f8abba60380d92f90c747",
+      "bytes": 58715,
+      "polities": 21,
+      "regions": 21,
+      "geojsonSHA256": "c5e6dd637b92bcfda568cf9f011de53cf00285163244290ccd346079b8051a6f"
+    },
+    {
+      "file": "s_xijin_b",
+      "path": "data/atlas/xijin/s_xijin_b.geojson",
+      "blob": "0ebef83585df2b249fb1cabcd97e18c5e785bac7",
+      "bytes": 59442,
+      "polities": 21,
+      "regions": 21,
+      "geojsonSHA256": "5093324843d1408f5afe381fa433520d2bb6d9df537a05047903a489ec53167f"
+    },
+    {
+      "file": "s_dongjin_317",
+      "path": "data/atlas/dongjin/s_dongjin_317.geojson",
+      "blob": "3d6a455481d052e2040842293143e74159ca182e",
+      "bytes": 71100,
+      "polities": 21,
+      "regions": 34,
+      "geojsonSHA256": "ee16d27d29f5236a6559df92281464c9966e1a88b954ebae04a9c479a74229d4"
+    },
+    {
+      "file": "s_dongjin_a0",
+      "path": "data/atlas/dongjin/s_dongjin_a0.geojson",
+      "blob": "66669678cdf476b0b3b4e3ba9262c56a73aa5177",
+      "bytes": 72284,
+      "polities": 22,
+      "regions": 34,
+      "geojsonSHA256": "7f106f7264fb0eca39451d911808eb35acbba9e304d2ae9ab649982128559183"
+    },
+    {
+      "file": "s_dongjin_327",
+      "path": "data/atlas/dongjin/s_dongjin_327.geojson",
+      "blob": "1811d4cb78d0a9f81636ca53767205ff58479de0",
+      "bytes": 72304,
+      "polities": 22,
+      "regions": 34,
+      "geojsonSHA256": "75143a52e32d44823b60f5fe804e25f7422208b61cdfeeb98ef295d62bb9f715"
+    },
+    {
+      "file": "s_dongjin_a",
+      "path": "data/atlas/dongjin/s_dongjin_a.geojson",
+      "blob": "096a1547a5e270b3ba55dc7af107bb380e9b671a",
+      "bytes": 71369,
+      "polities": 21,
+      "regions": 34,
+      "geojsonSHA256": "92ab32c0fad9b0ef23fea6b4f915dea15f04fb4068ebafff492e51f39e89357f"
+    },
+    {
+      "file": "s_dongjin_a2",
+      "path": "data/atlas/dongjin/s_dongjin_a2.geojson",
+      "blob": "d979c2ec4c975b0c6475a30a5857deef7f67f229",
+      "bytes": 69853,
+      "polities": 20,
+      "regions": 34,
+      "geojsonSHA256": "0d40d8ecb88b865a652a211a6d604533244d7603ee53720870b40e450b1886b9"
+    },
+    {
+      "file": "s_dongjin_350",
+      "path": "data/atlas/dongjin/s_dongjin_350.geojson",
+      "blob": "658438e43f0a9748e0b15e220220c5450bd56cfa",
+      "bytes": 70527,
+      "polities": 21,
+      "regions": 34,
+      "geojsonSHA256": "bd4f9d07aa3bbf8ebfd521d02515c03f66963092ceb948d2e93c993507af5110"
+    },
+    {
+      "file": "s_dongjin_351",
+      "path": "data/atlas/dongjin/s_dongjin_351.geojson",
+      "blob": "1b4de1eb4fd83773d3b988bb9ca2e2ecf65ed9ff",
+      "bytes": 70523,
+      "polities": 21,
+      "regions": 34,
+      "geojsonSHA256": "877d14b9be07ca0fc30cc2b1ff250b1df134d9085c9fc60918c542d97f7f67ad"
+    },
+    {
+      "file": "s_dongjin_b",
+      "path": "data/atlas/dongjin/s_dongjin_b.geojson",
+      "blob": "656cb33273216a804d4871fd83f4e27f10ef3006",
+      "bytes": 70339,
+      "polities": 20,
+      "regions": 34,
+      "geojsonSHA256": "55ff72827e2adb3fd2ea2b72fc76d5f6623e24d5caae459b7f3dd9aeb0dcf46c"
+    },
+    {
+      "file": "s_dongjin_b2",
+      "path": "data/atlas/dongjin/s_dongjin_b2.geojson",
+      "blob": "4e93d7a022e4cab86ee0ce6fa20b6240be853f67",
+      "bytes": 69633,
+      "polities": 19,
+      "regions": 34,
+      "geojsonSHA256": "e3d51d89ef5ed4297643597667cea7c0c412ce2db9241b04b294c7badc210b38"
+    },
+    {
+      "file": "s_dongjin_373",
+      "path": "data/atlas/dongjin/s_dongjin_373.geojson",
+      "blob": "62e668b25cdd0bc0b5a3181fd7c84e0dd2a04a68",
+      "bytes": 69708,
+      "polities": 19,
+      "regions": 34,
+      "geojsonSHA256": "f71733ee5bf0acae164b1370e27727a0eacdc63fde1b922fd588e129a50eb428"
+    },
+    {
+      "file": "s_dongjin_c",
+      "path": "data/atlas/dongjin/s_dongjin_c.geojson",
+      "blob": "52b3dd3ce4a6378a4d56999dea2c86df98736453",
+      "bytes": 68205,
+      "polities": 17,
+      "regions": 34,
+      "geojsonSHA256": "d64c2264aa1fe31ef6aa933f2f2f2e689d7c454d9beaf87cebce5fdc19f31ccb"
+    },
+    {
+      "file": "s_dongjin_384",
+      "path": "data/atlas/dongjin/s_dongjin_384.geojson",
+      "blob": "898739c5947ace161867d975ddd4a13599ccaafa",
+      "bytes": 69582,
+      "polities": 19,
+      "regions": 34,
+      "geojsonSHA256": "de28d2ecad48f656f72f27679b10c81e108eb868866811f29aa8338cf811910b"
+    },
+    {
+      "file": "s_dongjin_385",
+      "path": "data/atlas/dongjin/s_dongjin_385.geojson",
+      "blob": "f6145a6fda4e9dac2fcf61388ad3d6fbd7efea1a",
+      "bytes": 69122,
+      "polities": 22,
+      "regions": 34,
+      "geojsonSHA256": "deb09e0be6b314fd65be7d182bcc4c014d06572cb8dde024f986f1cbcf7117fc"
+    },
+    {
+      "file": "s_dongjin_d0",
+      "path": "data/atlas/dongjin/s_dongjin_d0.geojson",
+      "blob": "0cee977a705540a998d650daa67b16ac3c4b352e",
+      "bytes": 69392,
+      "polities": 23,
+      "regions": 34,
+      "geojsonSHA256": "670a472902e0061e91c98d1925c82f2af14cf79d2c059a6523e0d0f0f535d09c"
+    },
+    {
+      "file": "s_dongjin_394",
+      "path": "data/atlas/dongjin/s_dongjin_394.geojson",
+      "blob": "3589e7efb9727f8e063dd2ad0498b3eb76b781d4",
+      "bytes": 69329,
+      "polities": 21,
+      "regions": 34,
+      "geojsonSHA256": "64e1505ec920ae5046cd98799b344fd76174c68185fb7545a2170f7f9435277a"
+    },
+    {
+      "file": "s_dongjin_397",
+      "path": "data/atlas/dongjin/s_dongjin_397.geojson",
+      "blob": "34d06aac23dd11f57e34392fefac4f44ca556dd3",
+      "bytes": 69834,
+      "polities": 23,
+      "regions": 34,
+      "geojsonSHA256": "b50ec9dba58e507355afefff4b991340bbc194cba50560d3f8fb4ec429c884f9"
+    },
+    {
+      "file": "s_dongjin_d1",
+      "path": "data/atlas/dongjin/s_dongjin_d1.geojson",
+      "blob": "6d711b14d58429b4ba51af6b7f3482a2df0c1399",
+      "bytes": 69827,
+      "polities": 23,
+      "regions": 34,
+      "geojsonSHA256": "661e19be4f4725064203f5160bc7a82ddce3fa2489a9d1140296cf84bdecbfd2"
+    },
+    {
+      "file": "s_dongjin_399",
+      "path": "data/atlas/dongjin/s_dongjin_399.geojson",
+      "blob": "2a5ac64bc303f502c4fd8b2fac5b0c35bcb2f544",
+      "bytes": 69895,
+      "polities": 25,
+      "regions": 34,
+      "geojsonSHA256": "b6b3c863e4cfe2ea80080f28c78e62719841646080143ffaa5ff117f90e8d8e8"
+    },
+    {
+      "file": "s_dongjin_404",
+      "path": "data/atlas/dongjin/s_dongjin_404.geojson",
+      "blob": "e2280f874c084aaf7b3cad8594e79647e89ca27f",
+      "bytes": 71356,
+      "polities": 25,
+      "regions": 34,
+      "geojsonSHA256": "8d1ef2198565a2ee9a148f36e798a4bd5fe83d4a10b862b7407994a3adefda3c"
+    },
+    {
+      "file": "s_dongjin_d",
+      "path": "data/atlas/dongjin/s_dongjin_d.geojson",
+      "blob": "35ea18cca476c04f397c2d465ce581053ee6f27d",
+      "bytes": 71704,
+      "polities": 26,
+      "regions": 34,
+      "geojsonSHA256": "f23b9a1fbdd6bf497a15af8fffb30878bbf51612e13b50b1b954dae478ad1c32"
+    },
+    {
+      "file": "s_dongjin_410",
+      "path": "data/atlas/dongjin/s_dongjin_410.geojson",
+      "blob": "3dc68f3a15ce5ac49921367d6840a3036f70ffef",
+      "bytes": 71594,
+      "polities": 25,
+      "regions": 34,
+      "geojsonSHA256": "cb23cfbd1699404db5c756266a826c43365bc55d370357c794a662ff02e9bcd8"
+    },
+    {
+      "file": "s_dongjin_e",
+      "path": "data/atlas/dongjin/s_dongjin_e.geojson",
+      "blob": "407e95515bc3ff00e4a904895de7c12cc32e126d",
+      "bytes": 70210,
+      "polities": 23,
+      "regions": 34,
+      "geojsonSHA256": "cad0b5c26b6d3fb0ee552729852ba4f939046bbf8702e9c69063ce9bf9034262"
+    },
+    {
+      "file": "s_dongjin_f",
+      "path": "data/atlas/dongjin/s_dongjin_f.geojson",
+      "blob": "8e1c7944ced9f61f11e000c08eb7397a2a698b22",
+      "bytes": 69381,
+      "polities": 22,
+      "regions": 34,
+      "geojsonSHA256": "4462fce0523bd5b65453b06f95976bc70659e60602dfd83edb9a63fc1cef5bc7"
+    },
+    {
+      "file": "s_nanbei_0",
+      "path": "data/atlas/nanbei/s_nanbei_0.geojson",
+      "blob": "5a423d12846be7ba6024329c32c7378f5cc4762a",
+      "bytes": 81270,
+      "polities": 25,
+      "regions": 63,
+      "geojsonSHA256": "c9451fc829ee8334c29275f0bbfaa15f8a03783dc4fe76ff89171eab09bd7e71"
+    },
+    {
+      "file": "s_nanbei_427",
+      "path": "data/atlas/nanbei/s_nanbei_427.geojson",
+      "blob": "6fe70935858918a31d2328320df06b2aa35fb867",
+      "bytes": 81765,
+      "polities": 25,
+      "regions": 63,
+      "geojsonSHA256": "7bf7be3055dcd7264b0ada565dc1ccf53dc761729712f1116bf2b557705b31e8"
+    },
+    {
+      "file": "s_nanbei_0b",
+      "path": "data/atlas/nanbei/s_nanbei_0b.geojson",
+      "blob": "866f9a0fefef0e3bf3b9ecb9444f5dd26961e4a9",
+      "bytes": 81325,
+      "polities": 23,
+      "regions": 63,
+      "geojsonSHA256": "58bc5affa8300189141c3ff427cf95bc12831be0a201cafca0a6846902c685f8"
+    },
+    {
+      "file": "s_nanbei_0c",
+      "path": "data/atlas/nanbei/s_nanbei_0c.geojson",
+      "blob": "8d0f51be73da28661906b0c222d5587178d5cd4a",
+      "bytes": 81703,
+      "polities": 22,
+      "regions": 63,
+      "geojsonSHA256": "2879d23c103dd5689417cb3a5d190a0d31a32854714d5c6baefeedd346dc522f"
+    },
+    {
+      "file": "s_nanbei_a",
+      "path": "data/atlas/nanbei/s_nanbei_a.geojson",
+      "blob": "465208f02024582f187cff048dfea3f54cc87cc3",
+      "bytes": 80282,
+      "polities": 21,
+      "regions": 63,
+      "geojsonSHA256": "87d391c3a0dc86aabe3896df4d30f6ab0a63ceaa433365fa4de0d142e2d344d5"
+    },
+    {
+      "file": "s_nanbei_a2",
+      "path": "data/atlas/nanbei/s_nanbei_a2.geojson",
+      "blob": "5d1f2f8c7b9110685be03db9cad93b1e8a01d390",
+      "bytes": 80021,
+      "polities": 21,
+      "regions": 63,
+      "geojsonSHA256": "722fa8c4123d4aa831d25af9357aec02a9ecba84ee4ae7c7dc5e70974c14827c"
+    },
+    {
+      "file": "s_nanbei_b",
+      "path": "data/atlas/nanbei/s_nanbei_b.geojson",
+      "blob": "91be5fc19d0fb8728c36ae53d7b203d7cb5426f4",
+      "bytes": 80022,
+      "polities": 21,
+      "regions": 63,
+      "geojsonSHA256": "d5ae726b1b88269a592daa0a408a3f3840b41046a461c88d2cbc2823883c0e58"
+    },
+    {
+      "file": "s_nanbei_c",
+      "path": "data/atlas/nanbei/s_nanbei_c.geojson",
+      "blob": "7dbb9253dc8ce5bed59e3e4fe4b3c7658edb678a",
+      "bytes": 81368,
+      "polities": 21,
+      "regions": 68,
+      "geojsonSHA256": "eac41ca9f6bba8c3aa7e8192a8fdc942c80daf7954a5a73fc6b19c1596363ec8"
+    },
+    {
+      "file": "s_nanbei_d",
+      "path": "data/atlas/nanbei/s_nanbei_d.geojson",
+      "blob": "d501180c7ef92c321f3f72dd03eb5796178078e5",
+      "bytes": 82178,
+      "polities": 22,
+      "regions": 72,
+      "geojsonSHA256": "34999c0d4e4d311f75f6148007828bede6322ca97e9dae6aaf04c220ac9293e4"
+    },
+    {
+      "file": "s_nanbei_d1",
+      "path": "data/atlas/nanbei/s_nanbei_d1.geojson",
+      "blob": "2e56293bd0d9f8b02a62a2552a4eafe864f7b08f",
+      "bytes": 82183,
+      "polities": 22,
+      "regions": 72,
+      "geojsonSHA256": "ca3f782d63b6f70b126890ec180bf8a62fb3cac518e794058f780909ad1f52aa"
+    },
+    {
+      "file": "s_nanbei_d2",
+      "path": "data/atlas/nanbei/s_nanbei_d2.geojson",
+      "blob": "cc71eb4a66305a1c8e794c4334423fbe065328c8",
+      "bytes": 84203,
+      "polities": 22,
+      "regions": 74,
+      "geojsonSHA256": "6b149cdb1cae19a3d1a1a6e486e03608ddc2ad2d43d7876ccff95f4136539d09"
+    },
+    {
+      "file": "s_nanbei_d3",
+      "path": "data/atlas/nanbei/s_nanbei_d3.geojson",
+      "blob": "98d8000d723e8a1d86fdbec26c6830d66b653ef5",
+      "bytes": 84277,
+      "polities": 23,
+      "regions": 74,
+      "geojsonSHA256": "5f411f694835c095e567fa9a014e377714dd2132e10949bec9c22611cc91dcac"
+    },
+    {
+      "file": "s_nanbei_e",
+      "path": "data/atlas/nanbei/s_nanbei_e.geojson",
+      "blob": "103c41ac0afa6e7dd2176c65acced6259cd183ba",
+      "bytes": 84268,
+      "polities": 23,
+      "regions": 74,
+      "geojsonSHA256": "9fd08c5167a23f7c664150973ca023c60abd00b28824baa2d790b76295f64249"
+    },
+    {
+      "file": "s_nanbei_e2",
+      "path": "data/atlas/nanbei/s_nanbei_e2.geojson",
+      "blob": "cbe840da9d82c115dd6560747c26e6d6f2d55c46",
+      "bytes": 83861,
+      "polities": 23,
+      "regions": 74,
+      "geojsonSHA256": "3b2f500b361d66c3a0803a4602e97501035997ec6abab2bf90f940552817126e"
+    },
+    {
+      "file": "s_nanbei_f",
+      "path": "data/atlas/nanbei/s_nanbei_f.geojson",
+      "blob": "e2f0fe1a3e1b0cb4f52035009c2029d91f7383fd",
+      "bytes": 83654,
+      "polities": 22,
+      "regions": 74,
+      "geojsonSHA256": "d70fdf2d6646346694499277edba247deee92e65d00a54b433eee6d6cbf3421a"
+    },
+    {
+      "file": "s_sui_a",
+      "path": "data/atlas/sui/s_sui_a.geojson",
+      "blob": "6b1d1e705d51a8cce18383738b6b7092b3bf39e6",
+      "bytes": 59410,
+      "polities": 23,
+      "regions": 12,
+      "geojsonSHA256": "87071729080ba8e758b58d8c41c1f5819b807346f3f77494d5c288563cd01a38"
+    },
+    {
+      "file": "s_sui_a2",
+      "path": "data/atlas/sui/s_sui_a2.geojson",
+      "blob": "9aaeccb53593b3d5315fb1f67305aaa4fb705878",
+      "bytes": 59194,
+      "polities": 22,
+      "regions": 12,
+      "geojsonSHA256": "e91341f7b1c53b24431f5c45b66ecd28a20e51b57863eda17eda81d436823a64"
+    },
+    {
+      "file": "s_sui",
+      "path": "data/atlas/sui/s_sui.geojson",
+      "blob": "e5e44441f0adb3e8d6d40e5ccd265e0e0c10d103",
+      "bytes": 57141,
+      "polities": 21,
+      "regions": 12,
+      "geojsonSHA256": "f0a3bdbd5632a370caec12c4e5eff77542058b8d45d30a2878d9928c176d615d"
+    },
+    {
+      "file": "s_sui_c",
+      "path": "data/atlas/sui/s_sui_c.geojson",
+      "blob": "efcc5abe4b0894be8ce3f437fb554aa96d00f7aa",
+      "bytes": 57077,
+      "polities": 21,
+      "regions": 12,
+      "geojsonSHA256": "e07e0acd15291b15aa5a494e3805e51a2a424fa2057fe90dcb55bf8f3baff48b"
+    },
+    {
+      "file": "s_sui_d",
+      "path": "data/atlas/sui/s_sui_d.geojson",
+      "blob": "33d04e3dc3697351f50e145473adc716f65b8a23",
+      "bytes": 71428,
+      "polities": 27,
+      "regions": 12,
+      "geojsonSHA256": "8728ea029560fb06be5f96ab2c50dc4ae5361e8e28bf96b31f4d2e402b51c3e6"
+    },
+    {
+      "file": "s_tang_0",
+      "path": "data/atlas/tang/s_tang_0.geojson",
+      "blob": "baff5012b196415f1d7943431658c8a64c5dda87",
+      "bytes": 78093,
+      "polities": 32,
+      "regions": 13,
+      "geojsonSHA256": "1d56d5768d8658da99c647f1fe1bfafeff0b976b40c2865d0d03777ea658bb79"
+    },
+    {
+      "file": "s_tang_0b",
+      "path": "data/atlas/tang/s_tang_0b.geojson",
+      "blob": "7ae569fdbfa8d28bc496f62e2ae858133c14bb97",
+      "bytes": 70866,
+      "polities": 30,
+      "regions": 13,
+      "geojsonSHA256": "5e598c0370ee57e9111f434d44499c48ea606d5e43c2d21b7c3c9a56ae595d8b"
+    },
+    {
+      "file": "s_tang_a0",
+      "path": "data/atlas/tang/s_tang_a0.geojson",
+      "blob": "d97e857898a53d427bea8862353760fab03fcd44",
+      "bytes": 67175,
+      "polities": 28,
+      "regions": 13,
+      "geojsonSHA256": "dada04f8fcbb9cf17b1881d696d455b7349c08004fb3ee3a407237f97c6510a6"
+    },
+    {
+      "file": "s_tang_a1",
+      "path": "data/atlas/tang/s_tang_a1.geojson",
+      "blob": "694f8c828517ac22df0c562e4ddfddbde9f848db",
+      "bytes": 67392,
+      "polities": 28,
+      "regions": 13,
+      "geojsonSHA256": "9144d28d91eb91c98e14fbc1fc915e2e7c7b7c3d1e35c568f65a4a5330bf9a2d"
+    },
+    {
+      "file": "s_tang_a1b",
+      "path": "data/atlas/tang/s_tang_a1b.geojson",
+      "blob": "79e724ad9adae34024a40e1868debe639849131d",
+      "bytes": 66917,
+      "polities": 28,
+      "regions": 13,
+      "geojsonSHA256": "f5d11ce03d78dd8f222d38fde1c9a1aa1989c55e8c54d4803d40c25e1a46a381"
+    },
+    {
+      "file": "s_tang_a2",
+      "path": "data/atlas/tang/s_tang_a2.geojson",
+      "blob": "801d871631df85a9d552e6e37bffcc620e695aa8",
+      "bytes": 67669,
+      "polities": 29,
+      "regions": 13,
+      "geojsonSHA256": "e79a6bcf7bea04f580e8b2c8e9d2c89c8baff89e2dd76d798030cd5f4853cdc0"
+    },
+    {
+      "file": "s_tang_a2b",
+      "path": "data/atlas/tang/s_tang_a2b.geojson",
+      "blob": "120828e22622a6c44fca7759486d91581c6449af",
+      "bytes": 67764,
+      "polities": 29,
+      "regions": 13,
+      "geojsonSHA256": "bcb93965f251339daedcdab2990e86485ae60476f47ec3d454cad66da22c7ac7"
+    },
+    {
+      "file": "s_tang_a3",
+      "path": "data/atlas/tang/s_tang_a3.geojson",
+      "blob": "2e90b887a53e6442a7b15471bca28815151df441",
+      "bytes": 67795,
+      "polities": 29,
+      "regions": 13,
+      "geojsonSHA256": "b7f1d8009184413214a5b06e69f17242de6b4a17bc3ac0efcbb5de14ff204179"
+    },
+    {
+      "file": "s_tang_a3b",
+      "path": "data/atlas/tang/s_tang_a3b.geojson",
+      "blob": "99982d08eb2d0766379e5625f82e94c6cd8d4544",
+      "bytes": 67647,
+      "polities": 28,
+      "regions": 13,
+      "geojsonSHA256": "8f1e55e63ae84d887e4a09dc21103c98eca9470b21618542c56f768706b321cc"
+    },
+    {
+      "file": "s_tang_a4",
+      "path": "data/atlas/tang/s_tang_a4.geojson",
+      "blob": "6bddd8d51f014d0afb8fd2023f1e0a1fd712965d",
+      "bytes": 68189,
+      "polities": 27,
+      "regions": 13,
+      "geojsonSHA256": "c5b08b7c03b9c6b2068fdae7fe8047941667b3b1450cfc91ad21c08f8a5ebbca"
+    },
+    {
+      "file": "s_tang_a4b",
+      "path": "data/atlas/tang/s_tang_a4b.geojson",
+      "blob": "3b01719a38a7eabc39145c8de77085c41dda92cf",
+      "bytes": 67077,
+      "polities": 27,
+      "regions": 13,
+      "geojsonSHA256": "dbe12d20bb9b67f54750b1aa91d40a127a57c8a60909534c2a6298adf74f13ae"
+    },
+    {
+      "file": "s_tang_a6",
+      "path": "data/atlas/tang/s_tang_a6.geojson",
+      "blob": "9eff8377b65d7dce6eca9ee0613cc94cc081c6e7",
+      "bytes": 67977,
+      "polities": 26,
+      "regions": 13,
+      "geojsonSHA256": "e78884c6cea653c3621a96d2cc127516ce2acf0ad25c08e92cb9c6ef6005a213"
+    },
+    {
+      "file": "s_tang_a",
+      "path": "data/atlas/tang/s_tang_a.geojson",
+      "blob": "f634e02e1d8768518b5a154b0ca21fcb89f89589",
+      "bytes": 68767,
+      "polities": 26,
+      "regions": 13,
+      "geojsonSHA256": "423049423a6b2633c2545d64f9228ec1e1dae1c38978aa0c2f7c7fc8ba622fba"
+    },
+    {
+      "file": "s_tang_a7",
+      "path": "data/atlas/tang/s_tang_a7.geojson",
+      "blob": "63bbe2f709fe3177cf6ce3a992634b094b87ff1d",
+      "bytes": 67942,
+      "polities": 26,
+      "regions": 13,
+      "geojsonSHA256": "8f3a5dad0e6406f7660193674f024837e128f4b7feb23f3d6709b335aa30de1c"
+    },
+    {
+      "file": "s_tang_wz0",
+      "path": "data/atlas/tang/s_tang_wz0.geojson",
+      "blob": "06ba8ac33c30b8eb95270d170c3a35c49c17d118",
+      "bytes": 67471,
+      "polities": 26,
+      "regions": 13,
+      "geojsonSHA256": "2aaab778e883684795210b926e1e89fa6ee3c4f6297be87d7929b7cc8f54a5b0"
+    },
+    {
+      "file": "s_tang_wz1",
+      "path": "data/atlas/tang/s_tang_wz1.geojson",
+      "blob": "e0123c681a17662cf81269e11c817de655f1080e",
+      "bytes": 68289,
+      "polities": 26,
+      "regions": 13,
+      "geojsonSHA256": "8cf5d78c14928e2c13b196d426dcccaeea9ace4ddc02dc9dbd762eee3e14685f"
+    },
+    {
+      "file": "s_tang_wz1b",
+      "path": "data/atlas/tang/s_tang_wz1b.geojson",
+      "blob": "43520e6f66eb9e391771dd135d45218911e3195f",
+      "bytes": 68320,
+      "polities": 27,
+      "regions": 13,
+      "geojsonSHA256": "2c0bbbe981c4b9f609242d2323ee8316e888726ee00bf1f86d7cd0216dd83567"
+    },
+    {
+      "file": "s_tang_wz2",
+      "path": "data/atlas/tang/s_tang_wz2.geojson",
+      "blob": "2df718d7618663230df53e8d19556125879145e6",
+      "bytes": 68719,
+      "polities": 27,
+      "regions": 13,
+      "geojsonSHA256": "2ec810f2d628dfd0a8a717173725ffbaf1659e8f075764288029b216953feb2e"
+    },
+    {
+      "file": "s_tang_a5z",
+      "path": "data/atlas/tang/s_tang_a5z.geojson",
+      "blob": "2d1a3e1492bae138757e448f0f1e99b80e8c407c",
+      "bytes": 69213,
+      "polities": 27,
+      "regions": 13,
+      "geojsonSHA256": "6faf0fbfc1cb67f49ae76872704d901c36be06ff5b9608932aa750bd35b813c8"
+    },
+    {
+      "file": "s_tang_a5y",
+      "path": "data/atlas/tang/s_tang_a5y.geojson",
+      "blob": "c453b1a2c8f7de1aefaa61ff57b4138d6c917168",
+      "bytes": 70312,
+      "polities": 27,
+      "regions": 13,
+      "geojsonSHA256": "c8d541c7ca9d87824eaf75282d8604352a706ade2d3dae47339e40d215f49f12"
+    },
+    {
+      "file": "s_tang_726",
+      "path": "data/atlas/tang/s_tang_726.geojson",
+      "blob": "c38dbd7fdb3006c80006b0c641fec7b3d3f09e86",
+      "bytes": 69355,
+      "polities": 28,
+      "regions": 13,
+      "geojsonSHA256": "8149fc6f89cf6d78b817dcc875cfcf66dd272523b5fb9bbef9db62f026f00cd3"
+    },
+    {
+      "file": "s_tang_a5",
+      "path": "data/atlas/tang/s_tang_a5.geojson",
+      "blob": "0998fec8cbb43b69b29f340ccf59c15542b162b9",
+      "bytes": 70413,
+      "polities": 28,
+      "regions": 13,
+      "geojsonSHA256": "ef0913611c7aac7986236fbb4a45ca4c84cfe984098d475267e36566cf7f9edb"
+    },
+    {
+      "file": "s_tang_b0a",
+      "path": "data/atlas/tang/s_tang_b0a.geojson",
+      "blob": "75d3f629e7548e5344ae2c3717e8f1472c73eefe",
+      "bytes": 78440,
+      "polities": 28,
+      "regions": 13,
+      "geojsonSHA256": "3dc0a412900abace629b68599ffb68a167cea8d80bfcbc44656a79d7fee5fcf9"
+    },
+    {
+      "file": "s_tang_b0b",
+      "path": "data/atlas/tang/s_tang_b0b.geojson",
+      "blob": "21563b8fed9a3256d7ff1be0917b498e4b1e9ab0",
+      "bytes": 78462,
+      "polities": 28,
+      "regions": 13,
+      "geojsonSHA256": "937ab433324993cda5b70d7e262acaffe40e66a36c05108c2c770dc66905f7a3"
+    },
+    {
+      "file": "s_tang_b0",
+      "path": "data/atlas/tang/s_tang_b0.geojson",
+      "blob": "834d9c32f11673e28b78184a9edeb513a0ca6f7e",
+      "bytes": 75325,
+      "polities": 27,
+      "regions": 13,
+      "geojsonSHA256": "9370acceaf47d106ba08d3770f67073cf22eddf6799b1c8d68fa4ae431e07fdf"
+    },
+    {
+      "file": "s_tang_b1",
+      "path": "data/atlas/tang/s_tang_b1.geojson",
+      "blob": "5a0689a6fabc75ee42016aba0a5e8bdb7c53e833",
+      "bytes": 69402,
+      "polities": 27,
+      "regions": 12,
+      "geojsonSHA256": "9343a9dcce949f8e449f23f75c6d798e3b47c1156e8e5143a9615f151551d064"
+    },
+    {
+      "file": "s_tang_b",
+      "path": "data/atlas/tang/s_tang_b.geojson",
+      "blob": "9377665ea8563c7e16c5ce2ddfa8739dfad7ddd6",
+      "bytes": 66415,
+      "polities": 25,
+      "regions": 12,
+      "geojsonSHA256": "cfcc0ca02496be8733f2cf688b314d2393b020a3a94b85240b5d149af39c9896"
+    },
+    {
+      "file": "s_tang_840",
+      "path": "data/atlas/tang/s_tang_840.geojson",
+      "blob": "1eb4a5c09e879a9d9d32d77e5916e4705c65862a",
+      "bytes": 66510,
+      "polities": 26,
+      "regions": 12,
+      "geojsonSHA256": "d0cae37aedf953e1db4a68a4906c6c6ee8e012a1a9966f840a3aa4fc7be9acbb"
+    },
+    {
+      "file": "s_tang_c",
+      "path": "data/atlas/tang/s_tang_c.geojson",
+      "blob": "372d92232788ded55afdba7b1707a4c5785865ce",
+      "bytes": 69268,
+      "polities": 27,
+      "regions": 13,
+      "geojsonSHA256": "2cfc4b36028d5ebc0cd32b07280d25b3622eef12b89e8ae7bb5131d51f52b227"
+    },
+    {
+      "file": "s_tang_d1",
+      "path": "data/atlas/tang/s_tang_d1.geojson",
+      "blob": "7c8f12d46fd129ebf8cafb3b090bef265cea882a",
+      "bytes": 70603,
+      "polities": 30,
+      "regions": 13,
+      "geojsonSHA256": "a3a94c8de229fa63135049a3c3959cf01d3e926ed31b46dd676b66e855e7ad3c"
+    },
+    {
+      "file": "s_tang_d2",
+      "path": "data/atlas/tang/s_tang_d2.geojson",
+      "blob": "377cf8d70bc7617aad45a7b5750cce04a33734e4",
+      "bytes": 83184,
+      "polities": 40,
+      "regions": 13,
+      "geojsonSHA256": "f5e4e25dd9814a1891c52255f59701805d4d86eac7f807742114fda519940f85"
+    },
+    {
+      "file": "s_wudai_a",
+      "path": "data/atlas/wudai/s_wudai_a.geojson",
+      "blob": "b38e57ac7ee00623d2ebd99ca6d0b810c8de8127",
+      "bytes": 82011,
+      "polities": 45,
+      "regions": 13,
+      "geojsonSHA256": "260359cefabb2136be5b9f74ae3e25250612a351758c5179ff77f40c1d333b66"
+    },
+    {
+      "file": "s_wudai_b1",
+      "path": "data/atlas/wudai/s_wudai_b1.geojson",
+      "blob": "2ec4ba04150535c0c1d5b5eb557e7f47248192fa",
+      "bytes": 80775,
+      "polities": 44,
+      "regions": 13,
+      "geojsonSHA256": "907dab2edffac2cf5b8ce14d6ff95a28a1bd746ba35066d25aa95c1b6f1fc40e"
+    },
+    {
+      "file": "s_wudai_b",
+      "path": "data/atlas/wudai/s_wudai_b.geojson",
+      "blob": "d7562dcf11562733add54636c87a2de86ef78eec",
+      "bytes": 78669,
+      "polities": 42,
+      "regions": 13,
+      "geojsonSHA256": "10661e3e258a27a9d63ba4f86e969fed615437a84ef95ca2682a29e06dafae7b"
+    },
+    {
+      "file": "s_wudai_b2",
+      "path": "data/atlas/wudai/s_wudai_b2.geojson",
+      "blob": "d670840530e07397eff7daa941ecbe0c1f871c6e",
+      "bytes": 79460,
+      "polities": 43,
+      "regions": 13,
+      "geojsonSHA256": "de9d4af93c34750a874a548224a2628903d2ea34f9f282ef7152383c4c5006a0"
+    },
+    {
+      "file": "s_wudai_c0",
+      "path": "data/atlas/wudai/s_wudai_c0.geojson",
+      "blob": "3611bcd49d3fc3814e644905394d2cea88b67d7d",
+      "bytes": 78444,
+      "polities": 43,
+      "regions": 12,
+      "geojsonSHA256": "7fd8b82b542aea4b1dfdc90232d91dad5a9f82940a5c8390933ba85f1e16ee46"
+    },
+    {
+      "file": "s_wudai_c",
+      "path": "data/atlas/wudai/s_wudai_c.geojson",
+      "blob": "1793b0bb050fdcbdaf5ddbab4cc5f3510abcacae",
+      "bytes": 78449,
+      "polities": 43,
+      "regions": 12,
+      "geojsonSHA256": "330bc5ab7f258ca7e272989e857df6cd4d6e9ca31691ea299d37063d19f21e48"
+    },
+    {
+      "file": "s_wudai_c2",
+      "path": "data/atlas/wudai/s_wudai_c2.geojson",
+      "blob": "9e2096d36b523435581d7cf56d05395d43c4586c",
+      "bytes": 78312,
+      "polities": 42,
+      "regions": 12,
+      "geojsonSHA256": "8f6487d26b79f77a22fd60e2223fff0353ad69947167c01aaa5553d9022ff6ea"
+    },
+    {
+      "file": "s_wudai_d",
+      "path": "data/atlas/wudai/s_wudai_d.geojson",
+      "blob": "2185227ae2859c076ca5478b811ff18446186325",
+      "bytes": 78784,
+      "polities": 43,
+      "regions": 12,
+      "geojsonSHA256": "ded255baba64ecfda10eb3ea4fc43127502089142d0db9f4d2e86f7ca7e8e8e5"
+    },
+    {
+      "file": "s_wudai_e",
+      "path": "data/atlas/wudai/s_wudai_e.geojson",
+      "blob": "4dd94778e2d0f74541a88e852921410e7c21404f",
+      "bytes": 79431,
+      "polities": 44,
+      "regions": 12,
+      "geojsonSHA256": "9d1f322c297832b35ed205bcc0d703edbffaaa1451fd9504bbff8f18d7523e6d"
+    },
+    {
+      "file": "s_wudai_955",
+      "path": "data/atlas/wudai/s_wudai_955.geojson",
+      "blob": "fc384098921881288215f324d5ba7b57fb2638a9",
+      "bytes": 79192,
+      "polities": 44,
+      "regions": 12,
+      "geojsonSHA256": "6d4570b0a426aecd1a99afb323340f2303b69fa6a8590669a25e5cb36510c850"
+    },
+    {
+      "file": "s_wudai_e1",
+      "path": "data/atlas/wudai/s_wudai_e1.geojson",
+      "blob": "426554166b6ac40a1a996cd018a2c516c46c6a02",
+      "bytes": 79257,
+      "polities": 44,
+      "regions": 12,
+      "geojsonSHA256": "6dc8eb39ec01552754c4236c7a6f3a9a9ce424bd83cc2602fc7104abec4da20b"
+    },
+    {
+      "file": "s_wudai_e2",
+      "path": "data/atlas/wudai/s_wudai_e2.geojson",
+      "blob": "04f21d97cf3aefb56c72c5494c31a4fde3ff27a9",
+      "bytes": 78990,
+      "polities": 44,
+      "regions": 12,
+      "geojsonSHA256": "9e404dd31f4e9f354758200667b2b8434101cebbcd1dcdaa3fb277a097d590ed"
+    },
+    {
+      "file": "s_beisong_a0",
+      "path": "data/atlas/beisong/s_beisong_a0.geojson",
+      "blob": "32fc197a6621f44d9130f8f38c3cbf47ada0cdd0",
+      "bytes": 68837,
+      "polities": 38,
+      "regions": 14,
+      "geojsonSHA256": "6106eeb6af3e835209fb012e8649776ec093d67a633c3f491187526b464c5e93"
+    },
+    {
+      "file": "s_beisong_a",
+      "path": "data/atlas/beisong/s_beisong_a.geojson",
+      "blob": "c2eb44ef4852f8d3b7c28e19726f60f83e7b58c1",
+      "bytes": 70600,
+      "polities": 35,
+      "regions": 15,
+      "geojsonSHA256": "b9f4846bbda3610f28a6831ba05814bed25a9230ddc3c62f61e6b7959877d1e4"
+    },
+    {
+      "file": "s_beisong_a2",
+      "path": "data/atlas/beisong/s_beisong_a2.geojson",
+      "blob": "d6ba9ca6f692b50089d6e36daea8c0d396ccc962",
+      "bytes": 69465,
+      "polities": 34,
+      "regions": 19,
+      "geojsonSHA256": "9c602d3108a9acfa3a31b4b40bf1366564c3bb571789e3d3fcc2dbb51a6e179e"
+    },
+    {
+      "file": "s_beisong_a3",
+      "path": "data/atlas/beisong/s_beisong_a3.geojson",
+      "blob": "9f1f0655948e90e2d1488594fa612099b2fda550",
+      "bytes": 70522,
+      "polities": 33,
+      "regions": 21,
+      "geojsonSHA256": "46f003de160afda213f4c099797f2f0b8b4cfd893841d04cd5f150f7c4fb17e1"
+    },
+    {
+      "file": "s_beisong_a4",
+      "path": "data/atlas/beisong/s_beisong_a4.geojson",
+      "blob": "91b8ba9936448d2add697c8930a0181479cf42cc",
+      "bytes": 70084,
+      "polities": 32,
+      "regions": 24,
+      "geojsonSHA256": "2466ebefe044cc16a87fe5070be220114243c41cafd557ba512acdc8e8285f96"
+    },
+    {
+      "file": "s_beisong_a5",
+      "path": "data/atlas/beisong/s_beisong_a5.geojson",
+      "blob": "eb72b8740fd0dcd0bdec2520b9d4028b5a58c7a4",
+      "bytes": 70317,
+      "polities": 30,
+      "regions": 25,
+      "geojsonSHA256": "91e83fbaf58c6888dfef27057f7163e18bbfd6fe85bec92d6185e690c5694b04"
+    },
+    {
+      "file": "s_beisong_b0",
+      "path": "data/atlas/beisong/s_beisong_b0.geojson",
+      "blob": "a52266b391178dacca08d1e0fc537c0962eb928e",
+      "bytes": 63584,
+      "polities": 25,
+      "regions": 25,
+      "geojsonSHA256": "48729398cf5d8d35db89a5c566599864647250e021955361cab5b97f8ac19658"
+    },
+    {
+      "file": "s_beisong_b",
+      "path": "data/atlas/beisong/s_beisong_b.geojson",
+      "blob": "35579d03007dc33534130f2a5f77dc343cfb3d38",
+      "bytes": 63614,
+      "polities": 25,
+      "regions": 25,
+      "geojsonSHA256": "d6d4310a20edb3d8b4413786f2cc07294bf976beb12c8cbbd7b8a84947dadc80"
+    },
+    {
+      "file": "s_beisong_b1",
+      "path": "data/atlas/beisong/s_beisong_b1.geojson",
+      "blob": "866b061f18968d3ab0c389a11773114cd16e55bc",
+      "bytes": 64111,
+      "polities": 25,
+      "regions": 26,
+      "geojsonSHA256": "6824444822d8ab05e3f0da0b911481cd96008ca1933e3b561897d00e0464612a"
+    },
+    {
+      "file": "s_beisong_b2",
+      "path": "data/atlas/beisong/s_beisong_b2.geojson",
+      "blob": "7759af30a7829f6569d0afe54b29d2c11d757c15",
+      "bytes": 64654,
+      "polities": 25,
+      "regions": 26,
+      "geojsonSHA256": "6d0ad7cc414da7b5de8e82913c70a87e5180bb8dea7687c64575794ce6527063"
+    },
+    {
+      "file": "s_beisong_c",
+      "path": "data/atlas/beisong/s_beisong_c.geojson",
+      "blob": "3e19deb0e24b9fb398d345aede0359e31d7e9fe2",
+      "bytes": 65393,
+      "polities": 26,
+      "regions": 26,
+      "geojsonSHA256": "b4316907f048552e2e71b2d44f2687af26ae6e05aacf7e6fe2b2a092e26b8224"
+    },
+    {
+      "file": "s_beisong_d",
+      "path": "data/atlas/beisong/s_beisong_d.geojson",
+      "blob": "986a01ed28b88de2aa8e48589646d3979379e2a8",
+      "bytes": 68830,
+      "polities": 26,
+      "regions": 26,
+      "geojsonSHA256": "d7aae57e00fad892e8645a034c716c5c3df6a67b4c0ca7c01ada3e1d34c1b76c"
+    },
+    {
+      "file": "s_nansong_1127",
+      "path": "data/atlas/nansong/s_nansong_1127.geojson",
+      "blob": "60a69eac1f858a70bfed23a9a83220deb07cb21c",
+      "bytes": 73967,
+      "polities": 30,
+      "regions": 25,
+      "geojsonSHA256": "483be8847a47bd53cde837fac4fb13e572368ba81cc6d028b2798740af8098ca"
+    },
+    {
+      "file": "s_nansong_1130",
+      "path": "data/atlas/nansong/s_nansong_1130.geojson",
+      "blob": "54eb0db14c2423278753c4a3d2ebe27d59307851",
+      "bytes": 74848,
+      "polities": 31,
+      "regions": 26,
+      "geojsonSHA256": "64c0c76035a9b6f51c984386524d7093bc82dca57a4fb447020c2321749842b9"
+    },
+    {
+      "file": "s_nansong_1134",
+      "path": "data/atlas/nansong/s_nansong_1134.geojson",
+      "blob": "0c6db68f1aa0392917d75cc5b76d58966300d6d8",
+      "bytes": 74960,
+      "polities": 31,
+      "regions": 26,
+      "geojsonSHA256": "7e7c4fd198af33fe2aa1d1ed6214bde829ba29fbfa0616217868282b1c14d0a4"
+    },
+    {
+      "file": "s_nansong_a0",
+      "path": "data/atlas/nansong/s_nansong_a0.geojson",
+      "blob": "2f7a56f2c320c94d672abe2dfda281d6151fe117",
+      "bytes": 74485,
+      "polities": 30,
+      "regions": 26,
+      "geojsonSHA256": "a38163a3266016ea867a4e0128b86609673b903b1a5fb5a61bffc4d59884e5a1"
+    },
+    {
+      "file": "s_nansong_a",
+      "path": "data/atlas/nansong/s_nansong_a.geojson",
+      "blob": "ab1d8e984b9e2fc17837540467428f1dc2db835d",
+      "bytes": 74330,
+      "polities": 30,
+      "regions": 26,
+      "geojsonSHA256": "146ae64ae65813ff0fab7a69d74c1934602b25c2c1860214871e2212383214a9"
+    },
+    {
+      "file": "s_nansong_b0",
+      "path": "data/atlas/nansong/s_nansong_b0.geojson",
+      "blob": "cf9526524865e1ba50de7dbe78773f1271e389cc",
+      "bytes": 74237,
+      "polities": 30,
+      "regions": 26,
+      "geojsonSHA256": "52dcf9b6ee98fc6c0fa39c0dc677b7aa247c0382c727aa7c04543baf5d42070b"
+    },
+    {
+      "file": "s_nansong_c",
+      "path": "data/atlas/nansong/s_nansong_c.geojson",
+      "blob": "fdb4f95b57b49c2939fc602481af864b45987273",
+      "bytes": 75357,
+      "polities": 29,
+      "regions": 27,
+      "geojsonSHA256": "20a5db1e4f37d1159cd126984b911d5b62f54ae298c2bb7b0e59e83cc5ab551f"
+    },
+    {
+      "file": "s_nansong_d",
+      "path": "data/atlas/nansong/s_nansong_d.geojson",
+      "blob": "c36cc1a9d36a02d1cb5815313f7f8fa59e1171d0",
+      "bytes": 72763,
+      "polities": 28,
+      "regions": 27,
+      "geojsonSHA256": "033189372bd4b01d0f7d8c1cbf8aeb918b02553985d315585ee26b4d4fe728c3"
+    },
+    {
+      "file": "s_nansong_e0",
+      "path": "data/atlas/nansong/s_nansong_e0.geojson",
+      "blob": "95db64c863f8add87148dae5d11a49a7f29f77b3",
+      "bytes": 71258,
+      "polities": 27,
+      "regions": 27,
+      "geojsonSHA256": "a1298ea4cdfeda13f74c98c689f2bf11565048c7129e305fa062e1a10a8e7f23"
+    },
+    {
+      "file": "s_nansong_e",
+      "path": "data/atlas/nansong/s_nansong_e.geojson",
+      "blob": "b87942a070c3b27b2a61bbc17331525b5a2d90d4",
+      "bytes": 73335,
+      "polities": 26,
+      "regions": 28,
+      "geojsonSHA256": "a9cc9b738ee6f7184a7ee1f8b2e58b4a8e574024b03e76b5fd2c6dfa9ca4395f"
+    },
+    {
+      "file": "s_nansong_b",
+      "path": "data/atlas/nansong/s_nansong_b.geojson",
+      "blob": "f26846aa0ef7f2a2cc7000685a93e2242a4bb6b5",
+      "bytes": 75724,
+      "polities": 25,
+      "regions": 29,
+      "geojsonSHA256": "e1296b9b411c076464633d3b32fb05818f02070a092e9b4ab8cfff91f129c48f"
+    },
+    {
+      "file": "s_nansong_1259",
+      "path": "data/atlas/nansong/s_nansong_1259.geojson",
+      "blob": "a855db1b4496d09cb3d3ca5338d3e3a845c66181",
+      "bytes": 75473,
+      "polities": 25,
+      "regions": 29,
+      "geojsonSHA256": "fe52495e3c7fdccff3e5c9e9ea63ff32d41653576663e5cde564e9b13e41c956"
+    },
+    {
+      "file": "s_nansong_f",
+      "path": "data/atlas/nansong/s_nansong_f.geojson",
+      "blob": "59df2b1a84474ede9edd283e0457e97f58a8df1e",
+      "bytes": 75692,
+      "polities": 25,
+      "regions": 29,
+      "geojsonSHA256": "c368d81ee28099e31d163515a56cfa4b71c9e128c2ac2c2a9879a9a088df2bcd"
+    },
+    {
+      "file": "s_nansong_g",
+      "path": "data/atlas/nansong/s_nansong_g.geojson",
+      "blob": "18e5f65a6dc509bead8e7087e9687f7c4e84deca",
+      "bytes": 71542,
+      "polities": 25,
+      "regions": 15,
+      "geojsonSHA256": "c688b7bea7029f641d05613a53bb98d795b4ecec2fc15de063c56fc791a34bb2"
+    },
+    {
+      "file": "s_yuan_a",
+      "path": "data/atlas/yuan/s_yuan_a.geojson",
+      "blob": "724bcbf2323f70ceb4d289c8628541257558a44f",
+      "bytes": 72636,
+      "polities": 20,
+      "regions": 14,
+      "geojsonSHA256": "5af435eb4dbd04d819b7a4890663a5b220561a3bed349d9b9df4042b975af9b1"
+    },
+    {
+      "file": "s_yuan",
+      "path": "data/atlas/yuan/s_yuan.geojson",
+      "blob": "b02e20b1e10b27b10b2aef821ca44794711180a7",
+      "bytes": 67290,
+      "polities": 19,
+      "regions": 14,
+      "geojsonSHA256": "55bbd1ebd0d38164923ac444204e4eaf77d863a9ca95d11a494dbf3ec5f634d7"
+    },
+    {
+      "file": "s_yuan_1335",
+      "path": "data/atlas/yuan/s_yuan_1335.geojson",
+      "blob": "8b7ce77f29a0a27a9ad68f0cbd91e7f8d647bdcb",
+      "bytes": 67319,
+      "polities": 19,
+      "regions": 14,
+      "geojsonSHA256": "b26e9b27de25d4e898ea774ca6a4a3c3aee57ec066b32dd73dfc917358cf1cff"
+    },
+    {
+      "file": "s_yuan_1351",
+      "path": "data/atlas/yuan/s_yuan_1351.geojson",
+      "blob": "5d5c834f9fc6e391a9f4384cf56c9d4b903a48ec",
+      "bytes": 67911,
+      "polities": 23,
+      "regions": 14,
+      "geojsonSHA256": "f954575f190d608b7e5820604d7f8218059df814840518522afcb3a24aeb1959"
+    },
+    {
+      "file": "s_yuan_b",
+      "path": "data/atlas/yuan/s_yuan_b.geojson",
+      "blob": "f73bf6b1152390807e55b07a060f27e5db7e5c32",
+      "bytes": 77159,
+      "polities": 26,
+      "regions": 14,
+      "geojsonSHA256": "3aace3647f9ef96e0c442432a57dee57dc0a0f2df704cd0fb032e89a7825446e"
+    },
+    {
+      "file": "s_yuan_c",
+      "path": "data/atlas/yuan/s_yuan_c.geojson",
+      "blob": "a500c2e9ad553d8d9cf0e0ff5d761bc0d2df71be",
+      "bytes": 76983,
+      "polities": 26,
+      "regions": 14,
+      "geojsonSHA256": "224011a12cc31162b66b80e2e2ff1692dea0d43def693662234402b7de0f0b94"
+    },
+    {
+      "file": "s_yuan_1367",
+      "path": "data/atlas/yuan/s_yuan_1367.geojson",
+      "blob": "8eadd683225a21e18e5f736039e8883408938ece",
+      "bytes": 76053,
+      "polities": 24,
+      "regions": 14,
+      "geojsonSHA256": "0cdb40a535dccb60e6df5498293d74b05a924c84af42abed22d5dfb4c0f2631e"
+    },
+    {
+      "file": "s_ming_0a",
+      "path": "data/atlas/ming/s_ming_0a.geojson",
+      "blob": "c9079f79b0b8ea11b82a227a8d13e67a4d5e07c6",
+      "bytes": 55136,
+      "polities": 27,
+      "regions": 11,
+      "geojsonSHA256": "a55c18409d1e5fd652e1863a845bf0bcb6c66fa998965d0bb96cff56deeccbb8"
+    },
+    {
+      "file": "s_ming_0b",
+      "path": "data/atlas/ming/s_ming_0b.geojson",
+      "blob": "aeeff601aaddffd761c26987fef48d9f9875c811",
+      "bytes": 58220,
+      "polities": 27,
+      "regions": 12,
+      "geojsonSHA256": "7e43a11256dda818b471e941c1737585ea8d296f764fbf95b1c0bb0816d0e950"
+    },
+    {
+      "file": "s_ming_0c",
+      "path": "data/atlas/ming/s_ming_0c.geojson",
+      "blob": "8285db8c2973618568f1914e184ace5cbd2deb97",
+      "bytes": 60806,
+      "polities": 26,
+      "regions": 14,
+      "geojsonSHA256": "8af8a3738d2658a692442368627aabb9cdc6b28ab01af2f82b47f096b823bf2e"
+    },
+    {
+      "file": "s_ming_0d",
+      "path": "data/atlas/ming/s_ming_0d.geojson",
+      "blob": "c510e5966eda12d7fece55499994a15e97f83c24",
+      "bytes": 60697,
+      "polities": 25,
+      "regions": 15,
+      "geojsonSHA256": "f955a3e448200bdab6f02d3720aa183325a97d834eea6cf8be644005bfe2960b"
+    },
+    {
+      "file": "s_ming_a0",
+      "path": "data/atlas/ming/s_ming_a0.geojson",
+      "blob": "6ba5cc6891e42f5ca6e4a62fbf39aa5840e78a87",
+      "bytes": 61258,
+      "polities": 26,
+      "regions": 16,
+      "geojsonSHA256": "2ca950921cddfa605230677b250217ccf613f932780fe3a286debea2861200bf"
+    },
+    {
+      "file": "s_ming_a",
+      "path": "data/atlas/ming/s_ming_a.geojson",
+      "blob": "09d4ce81e551a2c6d7dfb9f7fe37e31a40ec812c",
+      "bytes": 62199,
+      "polities": 27,
+      "regions": 16,
+      "geojsonSHA256": "a7bd9f7f73c0defb3c46341d072d4ecbee7e6cd970fe084b0aaed97379e39447"
+    },
+    {
+      "file": "s_ming_1409",
+      "path": "data/atlas/ming/s_ming_1409.geojson",
+      "blob": "6428180b4cfc89df6a1918d06261ec842c63cd4b",
+      "bytes": 63605,
+      "polities": 27,
+      "regions": 16,
+      "geojsonSHA256": "6c120884ce34ba7c1cfb96683acd585c17229497e57e75058435dfb059e9e4fa"
+    },
+    {
+      "file": "s_ming_a2",
+      "path": "data/atlas/ming/s_ming_a2.geojson",
+      "blob": "0cc6e723d4a6b7ab927795a4bc9c18a6b0380ef4",
+      "bytes": 63852,
+      "polities": 27,
+      "regions": 16,
+      "geojsonSHA256": "182938931cd6b4c1fe6981712ad8c06cf55564b4386bd4c3e0085a7065328b69"
+    },
+    {
+      "file": "s_ming_b0",
+      "path": "data/atlas/ming/s_ming_b0.geojson",
+      "blob": "849f5f5c95d606a7604c7917af566f7950e1ca65",
+      "bytes": 63415,
+      "polities": 27,
+      "regions": 16,
+      "geojsonSHA256": "6d4e69abcff950450d166a9018286f4c9e2a8984402709b3d18fd8cf10bd75b2"
+    },
+    {
+      "file": "s_ming_b",
+      "path": "data/atlas/ming/s_ming_b.geojson",
+      "blob": "518fda243fef9340c0f6b160c46bc3e50c2666fb",
+      "bytes": 65062,
+      "polities": 27,
+      "regions": 16,
+      "geojsonSHA256": "8128faff8576032e79b769a300e57be5405e4fc16d3427b4fbce4d81714a6939"
+    },
+    {
+      "file": "s_ming_1616",
+      "path": "data/atlas/ming/s_ming_1616.geojson",
+      "blob": "a38cfd0397c86765f563c61e20771704ce4dd63f",
+      "bytes": 64783,
+      "polities": 27,
+      "regions": 16,
+      "geojsonSHA256": "04725f615a55b1fb564900395ab916a4f774f42117952f750ce2a5d80c7e1650"
+    },
+    {
+      "file": "s_ming_c0",
+      "path": "data/atlas/ming/s_ming_c0.geojson",
+      "blob": "084c9964517d07747588aebe462966e94e30cdb9",
+      "bytes": 63315,
+      "polities": 27,
+      "regions": 15,
+      "geojsonSHA256": "add6c44d8962de8aab6a99282cad4d8324b87b7eb9ea608463cae48b1c83ddc7"
+    },
+    {
+      "file": "s_ming_c",
+      "path": "data/atlas/ming/s_ming_c.geojson",
+      "blob": "50be24fd7ba3ec66de4f4e5b2c72bc58a42962d1",
+      "bytes": 64271,
+      "polities": 27,
+      "regions": 15,
+      "geojsonSHA256": "6710367164267d88bbf71eda75fd46ac4a6dc9b4c8cb9c3c37fd9ec6b32e01e5"
+    },
+    {
+      "file": "s_ming_c2",
+      "path": "data/atlas/ming/s_ming_c2.geojson",
+      "blob": "8c8a82ccf2038cbbb4e1a11a39f06f597325b772",
+      "bytes": 66799,
+      "polities": 29,
+      "regions": 15,
+      "geojsonSHA256": "7f10006fe5795259ad060f99bcc2105b229171eeb26571a13b3c9d51f995718c"
+    },
+    {
+      "file": "s_qing_a00",
+      "path": "data/atlas/qing/s_qing_a00.geojson",
+      "blob": "cfaca787c53e224108258d12e153827cb3585153",
+      "bytes": 91819,
+      "polities": 33,
+      "regions": 21,
+      "geojsonSHA256": "519053cf3d523b6f0000de80581ef1a2356a4412b914685d823042ab384fd32a"
+    },
+    {
+      "file": "s_qing_a0",
+      "path": "data/atlas/qing/s_qing_a0.geojson",
+      "blob": "915e8367ac40c13ee20ee75c940a22ee05ad4c86",
+      "bytes": 90690,
+      "polities": 31,
+      "regions": 21,
+      "geojsonSHA256": "b8d5566b26dcd28816f679f3a6c84a314412e76d6f0e581c53df5efc031d820a"
+    },
+    {
+      "file": "s_qing_1652",
+      "path": "data/atlas/qing/s_qing_1652.geojson",
+      "blob": "a2ce3f27e69805f5d041c08c1fde4e02b3ce0436",
+      "bytes": 91446,
+      "polities": 31,
+      "regions": 21,
+      "geojsonSHA256": "6a001e4e55b24292c1b9b6c7c25ccf22c1316333fc134ac904803679fc532a90"
+    },
+    {
+      "file": "s_qing_a0b",
+      "path": "data/atlas/qing/s_qing_a0b.geojson",
+      "blob": "8f447c9429480a75aee44eb4fba1b9d327910afb",
+      "bytes": 90113,
+      "polities": 31,
+      "regions": 21,
+      "geojsonSHA256": "6e8f10bea68fc89b9804e64672434497b0052e691d17ed363c4c6fc59dfd124c"
+    },
+    {
+      "file": "s_qing_a1",
+      "path": "data/atlas/qing/s_qing_a1.geojson",
+      "blob": "def0b2dfe32c82192cdd89f6206769201ad9609b",
+      "bytes": 89810,
+      "polities": 30,
+      "regions": 21,
+      "geojsonSHA256": "60730ddd729dfc9524e8f3395efcbbad6ae80c9773a5f2da34ccbb1b4102b448"
+    },
+    {
+      "file": "s_qing_a",
+      "path": "data/atlas/qing/s_qing_a.geojson",
+      "blob": "d1208ab1947c623b763bee577b2e57d3741e46fe",
+      "bytes": 90869,
+      "polities": 31,
+      "regions": 21,
+      "geojsonSHA256": "029fa99b3e0236429cc7e8b59f41f4f96f3833df624c570ff172c31b3d5e7ba0"
+    },
+    {
+      "file": "s_qing_a2",
+      "path": "data/atlas/qing/s_qing_a2.geojson",
+      "blob": "f9786ddc4208ac94513b0f6c5a2f32ec076292c9",
+      "bytes": 89829,
+      "polities": 30,
+      "regions": 21,
+      "geojsonSHA256": "6a5845405a303157995661597fb3d47c0bc7ee952b974584dcc09d7582d98487"
+    },
+    {
+      "file": "s_qing_b1",
+      "path": "data/atlas/qing/s_qing_b1.geojson",
+      "blob": "2668b8979081c9c737a36dbf2f76b548045ea6fa",
+      "bytes": 90061,
+      "polities": 29,
+      "regions": 22,
+      "geojsonSHA256": "3bcacc47c24f791fa931f167b958d554990105d9835f496514d6aceec805721f"
+    },
+    {
+      "file": "s_qing_b",
+      "path": "data/atlas/qing/s_qing_b.geojson",
+      "blob": "d5a8f7d5e572a25f1ae1f4b9d22cfab7b759de78",
+      "bytes": 91829,
+      "polities": 28,
+      "regions": 23,
+      "geojsonSHA256": "b847a50b7d13d99ad97d35de772b11a65b6a53f56a6a10d147f44b05e76804c6"
+    },
+    {
+      "file": "s_qing_c",
+      "path": "data/atlas/qing/s_qing_c.geojson",
+      "blob": "f0d56dfd8b4542555db4cdcfdb78f241714c3e44",
+      "bytes": 94088,
+      "polities": 28,
+      "regions": 23,
+      "geojsonSHA256": "d0c6a888e389561648516097c5f3dfd0b162178d5c558bfbaf9f1e251f89f659"
+    },
+    {
+      "file": "s_qing_1755",
+      "path": "data/atlas/qing/s_qing_1755.geojson",
+      "blob": "7ad902dd5ad19b6cf27b0f9b0e633ea6e97fed7f",
+      "bytes": 90699,
+      "polities": 28,
+      "regions": 23,
+      "geojsonSHA256": "5604c84baebac5d4a4e842cc239fdebddb613461d1e3216de14bef22fc1128c4"
+    },
+    {
+      "file": "s_qing_d",
+      "path": "data/atlas/qing/s_qing_d.geojson",
+      "blob": "6399714ee0c51795e2169183bdea927f7ec8ed9d",
+      "bytes": 101717,
+      "polities": 26,
+      "regions": 26,
+      "geojsonSHA256": "099c757f2c0d4d9a5f3061c5fb450b0de932b6542fce0ea87aad9aea66082812"
+    },
+    {
+      "file": "s_qing_e",
+      "path": "data/atlas/qing/s_qing_e.geojson",
+      "blob": "1a7d70f36dd40a8a79a34caef62b0e3c19431624",
+      "bytes": 101487,
+      "polities": 24,
+      "regions": 26,
+      "geojsonSHA256": "25e004a39b39671ead163f749e1073574d37f8d35b697344835c4367afb4a8b4"
+    },
+    {
+      "file": "s_qing_e2",
+      "path": "data/atlas/qing/s_qing_e2.geojson",
+      "blob": "4e73d78d0e22e3bf3469764caf565a89af608c2c",
+      "bytes": 102366,
+      "polities": 25,
+      "regions": 26,
+      "geojsonSHA256": "1fb6cfac6c5b9a097e35dc90a6faf448e1c3751ac3f15e55f6a81a376a24e496"
+    },
+    {
+      "file": "s_qing_e3",
+      "path": "data/atlas/qing/s_qing_e3.geojson",
+      "blob": "fe9f5ef2d183c5059d3582b2c29246f50b7ffbc4",
+      "bytes": 101781,
+      "polities": 25,
+      "regions": 26,
+      "geojsonSHA256": "5f5ef0da48f8aa2d9c6cdd15e9c558a8a7e7d233c2b1550eb701949cb96598be"
+    },
+    {
+      "file": "s_qing_e4",
+      "path": "data/atlas/qing/s_qing_e4.geojson",
+      "blob": "ab4bc0d0ee5340dd33260fd567f822b4392b3b01",
+      "bytes": 100152,
+      "polities": 25,
+      "regions": 26,
+      "geojsonSHA256": "f279455af1ad2187dd02c85c9d0f0d5341844b7e7e128ba23c3a5ddb16bcc38e"
+    },
+    {
+      "file": "s_qing_f0",
+      "path": "data/atlas/qing/s_qing_f0.geojson",
+      "blob": "7c36fe16c6aee7a4a480cf30aedef6edf1afdc45",
+      "bytes": 100125,
+      "polities": 21,
+      "regions": 26,
+      "geojsonSHA256": "6e5a80f2b6705a76672f49b5a0b4d7e4f22250dd37c2ea9acb875a72312c977c"
+    },
+    {
+      "file": "s_qing_1876",
+      "path": "data/atlas/qing/s_qing_1876.geojson",
+      "blob": "cda13272ee184ff2e099ec5df101c2b265941ca5",
+      "bytes": 99577,
+      "polities": 20,
+      "regions": 26,
+      "geojsonSHA256": "e756337a7c9e060e06f4296cac9450d7d54ad63741f1273eac51dfe1b73623db"
+    },
+    {
+      "file": "s_qing_f",
+      "path": "data/atlas/qing/s_qing_f.geojson",
+      "blob": "f74b36d02091b3ff560eef1711a8bd014a3fafbc",
+      "bytes": 98930,
+      "polities": 19,
+      "regions": 26,
+      "geojsonSHA256": "e331d9687e6f81364ba717610c01a9974e52c0a013c18fd71c7b9b27640f2b06"
+    },
+    {
+      "file": "s_qing_g0",
+      "path": "data/atlas/qing/s_qing_g0.geojson",
+      "blob": "758363b33a27579ecb97b251fcc08a39ffaa5fcd",
+      "bytes": 98453,
+      "polities": 20,
+      "regions": 25,
+      "geojsonSHA256": "b7b9c9430546175ea07002a331c0d241f2daee6b628815bbbd17dbb0cf674bcf"
+    },
+    {
+      "file": "s_qing_g",
+      "path": "data/atlas/qing/s_qing_g.geojson",
+      "blob": "7eb5f5cfde5ffe9001f8de87859b47628add2600",
+      "bytes": 97766,
+      "polities": 24,
+      "regions": 25,
+      "geojsonSHA256": "f7d59e51e5ca438bca5eaf00146537c267045061daf4a09d5d53b2f4e28747f8"
+    },
+    {
+      "file": "s_roc_a0",
+      "path": "data/atlas/roc/s_roc_a0.geojson",
+      "blob": "c2e43b113edfd9aa6f1228e64070b17576e47558",
+      "bytes": 88553,
+      "polities": 19,
+      "regions": 28,
+      "geojsonSHA256": "73be5fd15f9c601a4ac809ba70d1b83ef224afe14ec31f5b4b173787571912a2"
+    },
+    {
+      "file": "s_roc_w1",
+      "path": "data/atlas/roc/s_roc_w1.geojson",
+      "blob": "7afa50a9ba9bbd25ab28c3e87731449ea7fd243b",
+      "bytes": 109642,
+      "polities": 26,
+      "regions": 28,
+      "geojsonSHA256": "baa08b9ad72b785ee72a85a9dd0ce4b14017ef1dcccd170c0c36ee8d8428beb3"
+    },
+    {
+      "file": "s_roc_w2",
+      "path": "data/atlas/roc/s_roc_w2.geojson",
+      "blob": "5c4cb111aadc25b0190ed0661fc324851f5684a2",
+      "bytes": 106964,
+      "polities": 27,
+      "regions": 28,
+      "geojsonSHA256": "c0ab807dfa68222c97575aa63fa0bbc72bbfb75b5888423cf7c282d56c738be9"
+    },
+    {
+      "file": "s_roc_w3",
+      "path": "data/atlas/roc/s_roc_w3.geojson",
+      "blob": "1ad6ca69fa3de598eed987aad99b47ff63e5f3ad",
+      "bytes": 109109,
+      "polities": 27,
+      "regions": 28,
+      "geojsonSHA256": "fd908df77037f328cb148c7f2b268cce6d331a0b6175510c6b81b9af6f17e075"
+    },
+    {
+      "file": "s_roc_w3b",
+      "path": "data/atlas/roc/s_roc_w3b.geojson",
+      "blob": "3ed18fe5ee4627ca5b0fa07d3b720cb4361aef6c",
+      "bytes": 106220,
+      "polities": 27,
+      "regions": 28,
+      "geojsonSHA256": "3be791dc17f52a3420af23754e0c8f1b78aaad391428f3bb7d2742b1f4513bb9"
+    },
+    {
+      "file": "s_roc_w4",
+      "path": "data/atlas/roc/s_roc_w4.geojson",
+      "blob": "828f33d487206d0e6e288d2668c8ba7d50cb07ea",
+      "bytes": 96350,
+      "polities": 22,
+      "regions": 28,
+      "geojsonSHA256": "91efc2a721e21742341005dbe16367f1f401e287fc2e15557c7ddbaff76e4362"
+    },
+    {
+      "file": "s_roc_a",
+      "path": "data/atlas/roc/s_roc_a.geojson",
+      "blob": "6915275fab73292227a4e7948c14675f0e984aa8",
+      "bytes": 90689,
+      "polities": 19,
+      "regions": 29,
+      "geojsonSHA256": "104cd25a2c730151fe5f7a7e166e6a9bf38423da415e4969b7fa3a4de09489c1"
+    },
+    {
+      "file": "s_roc_b0",
+      "path": "data/atlas/roc/s_roc_b0.geojson",
+      "blob": "e8785934ae65743a3e9f87c5a2c35f134648911e",
+      "bytes": 92107,
+      "polities": 20,
+      "regions": 29,
+      "geojsonSHA256": "8c29d227ab49886c4e3b7048a316f2cf2f62ba88aa3da7a57cb866bdf52a756d"
+    },
+    {
+      "file": "s_roc",
+      "path": "data/atlas/roc/s_roc.geojson",
+      "blob": "1696a29c884f57c0271dcf4de89c20c813b5c47f",
+      "bytes": 91487,
+      "polities": 20,
+      "regions": 29,
+      "geojsonSHA256": "43fbabb7a88cee65a5ab346886393b236b709f88564dd635624be9812c1a387c"
+    },
+    {
+      "file": "s_roc_1938",
+      "path": "data/atlas/roc/s_roc_1938.geojson",
+      "blob": "62f88829ec77ee6d020029a48af28ca61028330f",
+      "bytes": 94233,
+      "polities": 22,
+      "regions": 29,
+      "geojsonSHA256": "191c670bcce6c070e5c0d1b966c0d076b507e9702c37e2b480352da0f6d8a7c5"
+    },
+    {
+      "file": "s_roc_c",
+      "path": "data/atlas/roc/s_roc_c.geojson",
+      "blob": "0530ffa4c67b596c11e074c21222af33f0636954",
+      "bytes": 90870,
+      "polities": 19,
+      "regions": 30,
+      "geojsonSHA256": "ca461e7b80dd7385c1cc2d85eca4c3ba2888b810c14239850da1052c813f7349"
+    },
+    {
+      "file": "s_roc_d",
+      "path": "data/atlas/roc/s_roc_d.geojson",
+      "blob": "0bd6fdd94d757232e5bd835277a2c27cf0f069a3",
+      "bytes": 95711,
+      "polities": 20,
+      "regions": 30,
+      "geojsonSHA256": "3054696bd8068239ffe44cdf063044a49144528d46aedff07bb4c53a0cd61d65"
+    },
+    {
+      "file": "s_roc_1948",
+      "path": "data/atlas/roc/s_roc_1948.geojson",
+      "blob": "6e555a3b1b10dbdb9d74ff5863a44f5177956092",
+      "bytes": 89770,
+      "polities": 20,
+      "regions": 30,
+      "geojsonSHA256": "df9d2f56beb603aa69d6c9a642ae0e4d929d1ccd1856b1aafb5de003c283d133"
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "repository": "https://github.com/aourednik/historical-basemaps",
+  "revision": "2bc211ee968eef5706857a171e68c199ae47c80f",
+  "license": "GPL-3.0",
+  "licenseBlob": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+  "snapshots": [
+    {
+      "year": -3000,
+      "path": "geojson/world_bc3000.geojson",
+      "blob": "f526d020f9994379312c6bafb827996d00c9d88c",
+      "original": 138,
+      "features": 138,
+      "named": 25,
+      "geojsonSHA256": "32dba10e9f5af9307e3cef8a4f3a81a9f983f8ce8938ca736f37f651fa313ab5"
+    },
+    {
+      "year": -2000,
+      "path": "geojson/world_bc2000.geojson",
+      "blob": "2371095bd723c90ec19301cf82eac9ff2c07453a",
+      "original": 145,
+      "features": 145,
+      "named": 45,
+      "geojsonSHA256": "44b5b18ef7afba593e256c70f2e19d222532398640077d57a28c1f74e965d0f3"
+    },
+    {
+      "year": -1500,
+      "path": "geojson/world_bc1500.geojson",
+      "blob": "89bd098b3c5fd48c70031e97c05a8ea82824d476",
+      "original": 163,
+      "features": 163,
+      "named": 69,
+      "geojsonSHA256": "72a7223a2565d899047541ea3a48d94a1222ccfeeb2edaae78655ad67310aa32"
+    },
+    {
+      "year": -1000,
+      "path": "geojson/world_bc1000.geojson",
+      "blob": "92bd5242fce7bb973cfcb2e75003ba19b650f673",
+      "original": 163,
+      "features": 163,
+      "named": 70,
+      "geojsonSHA256": "d2a339a1f709038ddb8193c81c592fd458fd33d6a15a21d9dde58456bb9a0f27"
+    },
+    {
+      "year": -700,
+      "path": "geojson/world_bc700.geojson",
+      "blob": "d6303f72176ec21cc7762c536225bf5da3cb2612",
+      "original": 174,
+      "features": 174,
+      "named": 80,
+      "geojsonSHA256": "253e8f2dfd8b6f01c4e1204d9b21efe122e708030ee7d536b348e376dd9986d5"
+    },
+    {
+      "year": -500,
+      "path": "geojson/world_bc500.geojson",
+      "blob": "2b60d392c22f25cc006ba6b73770dbaf9f915e97",
+      "original": 189,
+      "features": 189,
+      "named": 77,
+      "geojsonSHA256": "064dea5b94a2962facba02621b6ee9b3187466188714480b2bd08edcba7b4f0c"
+    },
+    {
+      "year": -400,
+      "path": "geojson/world_bc400.geojson",
+      "blob": "7605f63fab39dd0f8c1f8e2c8a93886ff34a9fd9",
+      "original": 190,
+      "features": 190,
+      "named": 81,
+      "geojsonSHA256": "829328600c6326ecb8cf737d2327bbb2039c9a534c3d68bc5f8c14c7106fec52"
+    },
+    {
+      "year": -323,
+      "path": "geojson/world_bc323.geojson",
+      "blob": "2f0474308fb3ce3a0f6cef89653c941876bdb43d",
+      "original": 149,
+      "features": 149,
+      "named": 75,
+      "geojsonSHA256": "5de1f971362c19ebf159c2eabce7af90bdd70c670d5db08247153d8922f9043e"
+    },
+    {
+      "year": -300,
+      "path": "geojson/world_bc300.geojson",
+      "blob": "a6a93c3fc5bbca208c9e80c26e0dbfd562ee91be",
+      "original": 158,
+      "features": 158,
+      "named": 82,
+      "geojsonSHA256": "ac257449ba5b620b7a11c941eb9512c260e53672e62d0930af554602a27ebb5f"
+    },
+    {
+      "year": -200,
+      "path": "geojson/world_bc200.geojson",
+      "blob": "c0b624c4df0b74fac50c1736e65f8c41666846df",
+      "original": 183,
+      "features": 183,
+      "named": 85,
+      "geojsonSHA256": "35dcfc6dae75a9012a90135821064a1e2ede29b0743572ab212b816ae10800f0"
+    },
+    {
+      "year": -100,
+      "path": "geojson/world_bc100.geojson",
+      "blob": "74cc5b5c4a1412b3ceb5179b8c3875ed2035e5e7",
+      "original": 233,
+      "features": 196,
+      "named": 85,
+      "geojsonSHA256": "2ebb1f4c5cba4aae6176ccd4f2f4a5f9216fddcda287211c43baebd5a88531a1"
+    },
+    {
+      "year": -1,
+      "path": "geojson/world_bc1.geojson",
+      "blob": "fb014dbd41d0a86f73de57efdbbe9952341653d4",
+      "original": 442,
+      "features": 385,
+      "named": 80,
+      "geojsonSHA256": "c11538c24bd7ac83acf2fb8902999b71be18617143ac311f705399a61c7609ca"
+    },
+    {
+      "year": 100,
+      "path": "geojson/world_100.geojson",
+      "blob": "64bc1d9800e25c707382d00aaea48215d195367f",
+      "original": 440,
+      "features": 440,
+      "named": 85,
+      "geojsonSHA256": "d00160b08445b9668afae36d4401f0b630dfcf71a1e5b1581c8f084453ff8ac1"
+    },
+    {
+      "year": 200,
+      "path": "geojson/world_200.geojson",
+      "blob": "8a2fe3fee3524d776c4ea235215f9449264ee540",
+      "original": 354,
+      "features": 317,
+      "named": 70,
+      "geojsonSHA256": "85cd2dc7d71033e91da5071f104a5a7f3ddbd9197e0b4637bbef6ef83588d2ed"
+    },
+    {
+      "year": 300,
+      "path": "geojson/world_300.geojson",
+      "blob": "3095be508179342384e1cec2c79d0b8168ad4aa0",
+      "original": 466,
+      "features": 429,
+      "named": 71,
+      "geojsonSHA256": "fd638c8044c6bde5f1a76007f151b91560e532b5f0d5ee20451b77fb80e704aa"
+    },
+    {
+      "year": 400,
+      "path": "geojson/world_400.geojson",
+      "blob": "f1ee4b8a7b7327a39e70f919b146471bc473ef04",
+      "original": 367,
+      "features": 330,
+      "named": 80,
+      "geojsonSHA256": "26bb54f25c5c19db3b7b367e8ce2645978d4e7f9c71144dd1a49b73e546175ae"
+    },
+    {
+      "year": 500,
+      "path": "geojson/world_500.geojson",
+      "blob": "9583a0c3fbbb5454664f5a05814b5d7866fc8282",
+      "original": 205,
+      "features": 205,
+      "named": 92,
+      "geojsonSHA256": "c5289a9e017dffb42d01eea07f1f6ca2ba23fd7fce7f9482028e21b06106ea14"
+    },
+    {
+      "year": 600,
+      "path": "geojson/world_600.geojson",
+      "blob": "a677b61865c3888b6c136eb2c96f5a3fe0738695",
+      "original": 204,
+      "features": 204,
+      "named": 88,
+      "geojsonSHA256": "02d036d76fcb97713d8f9503cd16ecc45e7f115525776476834f4fa73a23d27b"
+    },
+    {
+      "year": 700,
+      "path": "geojson/world_700.geojson",
+      "blob": "7a061dc13aa9ea6dc2f0a47fe225c624b2b42029",
+      "original": 253,
+      "features": 253,
+      "named": 132,
+      "geojsonSHA256": "620fa9c8b648bf55063ced5883711de7dc24519419b2bfed9500c4f249063eff"
+    },
+    {
+      "year": 800,
+      "path": "geojson/world_800.geojson",
+      "blob": "3bc0394a066bae9b39e0c8ca0dc5ec15d422d179",
+      "original": 225,
+      "features": 225,
+      "named": 122,
+      "geojsonSHA256": "38fce7cc61cb02eb86fa794d2e2f51b0174c2f3192e7d988d3844d8b58ca2afd"
+    },
+    {
+      "year": 900,
+      "path": "geojson/world_900.geojson",
+      "blob": "7278850058019e30979e6cb3374c8eb191eeb71c",
+      "original": 244,
+      "features": 244,
+      "named": 138,
+      "geojsonSHA256": "8f63fa2bd217681dc7e864a347c3a6236fe408c5b8ad8bf5e5ce7d15c9566d43"
+    },
+    {
+      "year": 1000,
+      "path": "geojson/world_1000.geojson",
+      "blob": "c0cd99f28d0b490a7147c391f2d2ac72c0434015",
+      "original": 264,
+      "features": 264,
+      "named": 132,
+      "geojsonSHA256": "31b75e0b773fd772e8d71f20f35ac537aef8f24177d2c4df1407d745764452ef"
+    },
+    {
+      "year": 1100,
+      "path": "geojson/world_1100.geojson",
+      "blob": "91bf7f8ccf391a3c7cdbfc903df26601f7c5771b",
+      "original": 235,
+      "features": 235,
+      "named": 150,
+      "geojsonSHA256": "62b0880cf1252a305aca41346315c5a9381db314693c53f93a8ad4f25775600a"
+    },
+    {
+      "year": 1200,
+      "path": "geojson/world_1200.geojson",
+      "blob": "bc10a1689d3de3a84ea88ccedf5a7bbc066431b0",
+      "original": 286,
+      "features": 285,
+      "named": 136,
+      "geojsonSHA256": "dfa9fb267a2122715ec1ba872407b67134aaa8f22ab89274da803f64895c3df7"
+    },
+    {
+      "year": 1279,
+      "path": "geojson/world_1279.geojson",
+      "blob": "a2d1bcc0ca4c487adf1cfdf34bfb5ccac10509a4",
+      "original": 247,
+      "features": 247,
+      "named": 116,
+      "geojsonSHA256": "259430e805ab343aa26be177f5581aa170ae3e6ce525c3e0bf3f2164b18258e3"
+    },
+    {
+      "year": 1300,
+      "path": "geojson/world_1300.geojson",
+      "blob": "a6cce36670aa365898624546a1a9879ec9aa51fd",
+      "original": 237,
+      "features": 237,
+      "named": 115,
+      "geojsonSHA256": "55d8b1d2eb9039ea2070d99c399d6b56ddefd68913c4cbff09c85affd3e66f04"
+    },
+    {
+      "year": 1400,
+      "path": "geojson/world_1400.geojson",
+      "blob": "290b30d8a1d4936ea94f61583fb52559e057d50a",
+      "original": 233,
+      "features": 233,
+      "named": 122,
+      "geojsonSHA256": "15a88bfbd140e387bb6480467e99e503e64aec80382e367ed3861bd5a338d1f5"
+    },
+    {
+      "year": 1492,
+      "path": "geojson/world_1492.geojson",
+      "blob": "7a415ea2f68aa2f010fff3830cab76203699e6a9",
+      "original": 1946,
+      "features": 1946,
+      "named": 1317,
+      "geojsonSHA256": "aa046bdd08db4b251e8dfa2fbe6e419ec09bd46291629089ff8543687761ee60"
+    },
+    {
+      "year": 1500,
+      "path": "geojson/world_1500.geojson",
+      "blob": "1a2d086d5dff9134caa13bc6c7fd7e59477e711e",
+      "original": 230,
+      "features": 230,
+      "named": 141,
+      "geojsonSHA256": "4a7a94d3e06daf0e57eeb6e9302080df35f902cf9d40c2b486fcd369eb4bcb67"
+    },
+    {
+      "year": 1530,
+      "path": "geojson/world_1530.geojson",
+      "blob": "d1ed2cbbff19324f76f70dcc62c09e18d46b4236",
+      "original": 483,
+      "features": 483,
+      "named": 276,
+      "geojsonSHA256": "f9f245418588b61c17a25b9e77fe7dc7990a2ccb50e89a0b3476c0528aee07c9"
+    },
+    {
+      "year": 1600,
+      "path": "geojson/world_1600.geojson",
+      "blob": "35859fa3bc57525aadfb6f71b5d2eacd981b480e",
+      "original": 818,
+      "features": 818,
+      "named": 643,
+      "geojsonSHA256": "5e22af9f5b173348a127496771a5b08f43b735c7f3007d9f9b03ed0ba35ed4c1"
+    },
+    {
+      "year": 1650,
+      "path": "geojson/world_1650.geojson",
+      "blob": "1e1b82be634dd2d6e9e9f970b7f20137731beb6f",
+      "original": 778,
+      "features": 778,
+      "named": 611,
+      "geojsonSHA256": "bbb9d551e2f249c6e8a614e262fe7afa22d12dd315099b67e5b64ff918dba2c3"
+    },
+    {
+      "year": 1700,
+      "path": "geojson/world_1700.geojson",
+      "blob": "cd58917ae10b47b33db34f76b0493007f2630a57",
+      "original": 777,
+      "features": 777,
+      "named": 610,
+      "geojsonSHA256": "eef3b8901c69cce5e5bc9dec40bd83687bcadc1afb5aaa1f6239c6ddd8f9be55"
+    },
+    {
+      "year": 1715,
+      "path": "geojson/world_1715.geojson",
+      "blob": "c827dd43bc7844521dfa6668c7d47011275a5745",
+      "original": 761,
+      "features": 761,
+      "named": 627,
+      "geojsonSHA256": "c57729e5bf26bc42b361258ea2ba2541be3627bc941d25e8221a7afc4ef5fa73"
+    },
+    {
+      "year": 1783,
+      "path": "geojson/world_1783.geojson",
+      "blob": "3dd7336c4de7deeb8af931f07d8b72b82d6bd74d",
+      "original": 692,
+      "features": 692,
+      "named": 615,
+      "geojsonSHA256": "f385600e40eaca194901b3b2a624f331506d8b4768dbc2514b6f527b116c3ca7"
+    },
+    {
+      "year": 1800,
+      "path": "geojson/world_1800.geojson",
+      "blob": "80032dea2987aa7312b12c2f9739f8945881b80a",
+      "original": 685,
+      "features": 685,
+      "named": 614,
+      "geojsonSHA256": "9d1887a380d4190483cf1a5a6fc23029bb6e82f8d004d22c891e6e17d13fd6e7"
+    },
+    {
+      "year": 1815,
+      "path": "geojson/world_1815.geojson",
+      "blob": "62bd557369525d0e976faa094f8c4c4c023dc18d",
+      "original": 437,
+      "features": 437,
+      "named": 330,
+      "geojsonSHA256": "14560ae937065da842ffa2f6ed307d0be497ecbf22c682d6843234454c9aa7a5"
+    },
+    {
+      "year": 1871,
+      "path": "geojson/world_1871.geojson",
+      "blob": "6ca1504bb7439e4fba18f61b5da886f038001c66",
+      "original": 235,
+      "features": 235,
+      "named": 176,
+      "geojsonSHA256": "5f97af068b04d8a0a8e250bfe2efb9d7ce653ce0184ff8fdea975296ed4cb934"
+    },
+    {
+      "year": 1872,
+      "path": "geojson/world_1872.geojson",
+      "blob": "0243b9662b4e6973abaecb3156d781d4934c0a31",
+      "original": 231,
+      "features": 231,
+      "named": 171,
+      "geojsonSHA256": "53d49aaaad95fa7b9737b7de74552b98e277f87f0185a97a4defcbef93176192"
+    },
+    {
+      "year": 1873,
+      "path": "geojson/world_1873.geojson",
+      "blob": "c635a04960b97b503b411dfec1a720ba2083bf50",
+      "original": 231,
+      "features": 231,
+      "named": 171,
+      "geojsonSHA256": "b86fe632a5d4b40596311df5bdc41c42fbf081eee8cb48f29a639962cf089770"
+    },
+    {
+      "year": 1878,
+      "path": "geojson/world_1878.geojson",
+      "blob": "09c19225a972602e3cc198b2d8dc0e2b5feee541",
+      "original": 238,
+      "features": 238,
+      "named": 176,
+      "geojsonSHA256": "1b0c6dbc277b1d97e5a859ca0a48cb2f07f0c5e6d626a59ebb0cf1dcc7a5f81f"
+    },
+    {
+      "year": 1879,
+      "path": "geojson/world_1879.geojson",
+      "blob": "6806c802380a5d5d793da66916dfeb59c4df7828",
+      "original": 238,
+      "features": 238,
+      "named": 176,
+      "geojsonSHA256": "3719c512694743d9b79859227f0c7af554a4e6dbddec504f3603ee703dfb9370"
+    },
+    {
+      "year": 1880,
+      "path": "geojson/world_1880.geojson",
+      "blob": "20232dbbcb9d88cef11d1d8c0f50e15d71033dd7",
+      "original": 238,
+      "features": 238,
+      "named": 176,
+      "geojsonSHA256": "977936c46214842b35c3e8d181289f056ae81e050d7515bf479a4bceb16a2d1d"
+    },
+    {
+      "year": 1900,
+      "path": "geojson/world_1900.geojson",
+      "blob": "6e2ed4443c34e600a06a79114d6e14bbf7a570a4",
+      "original": 213,
+      "features": 213,
+      "named": 165,
+      "geojsonSHA256": "08a86f9ae9e98cfe76ebfc55241d9a65bb8e23ac9dc4e3b391a4f72e6b0489a9"
+    },
+    {
+      "year": 1914,
+      "path": "geojson/world_1914.geojson",
+      "blob": "860aed2e0da2e0da15b064a728fb29e72f1c392b",
+      "original": 178,
+      "features": 178,
+      "named": 145,
+      "geojsonSHA256": "38c4b0d6645ce3583cf4917e3dfb355d216f69de58944a210c2dd4d9f9acfc64"
+    },
+    {
+      "year": 1920,
+      "path": "geojson/world_1920.geojson",
+      "blob": "e89b8b85c7d5846346a6efbf9066ca688744152c",
+      "original": 210,
+      "features": 210,
+      "named": 170,
+      "geojsonSHA256": "9d0bbbaadd0a3039ffc709b2013103836664a71ffdea63d03cb95ded0dcb85af"
+    },
+    {
+      "year": 1930,
+      "path": "geojson/world_1930.geojson",
+      "blob": "20ec06e55149fce5b3e4b013917ddd61baaef765",
+      "original": 204,
+      "features": 204,
+      "named": 176,
+      "geojsonSHA256": "634d16b3694541ada88462a906b9b7e2bf2d75b9b68627cda7e693bd1552d3ed"
+    },
+    {
+      "year": 1938,
+      "path": "geojson/world_1938.geojson",
+      "blob": "5caa14879f1c23194198b815fc5f41b45385565b",
+      "original": 252,
+      "features": 252,
+      "named": 173,
+      "geojsonSHA256": "48153600fa5ef0188f86cbc584a9e1982ae4e976cac4d403b6b4c1614b9b9025"
+    },
+    {
+      "year": 1945,
+      "path": "geojson/world_1945.geojson",
+      "blob": "2b46151ce1949e0178baa6505e133dd3528de5e7",
+      "original": 229,
+      "features": 229,
+      "named": 186,
+      "geojsonSHA256": "f46e4b44fd5ad1e26436c701dec5becc6a383b377c5e31598ff22b3340c299f5"
+    },
+    {
+      "year": 1960,
+      "path": "geojson/world_1960.geojson",
+      "blob": "9cf4fa389b85489ff124815c6d36112b1e1abc5a",
+      "original": 198,
+      "features": 198,
+      "named": 160,
+      "geojsonSHA256": "93cf8c3d6d0770af45aaba72ba589b7ee21b7372a14e450da21224ec5565bc50"
+    },
+    {
+      "year": 1994,
+      "path": "geojson/world_1994.geojson",
+      "blob": "10b6022bf1907a648295fb081708ebf712b5fbbf",
+      "original": 239,
+      "features": 239,
+      "named": 196,
+      "geojsonSHA256": "493d83fe765a1fc1c6e938f5104f5b9563bc6fe72f20141371cf1548b0cf50d5"
+    },
+    {
+      "year": 2000,
+      "path": "geojson/world_2000.geojson",
+      "blob": "3457f3c238c963a7da9c5fdd6cd215c375397f34",
+      "original": 239,
+      "features": 239,
+      "named": 197,
+      "geojsonSHA256": "f54f83731fd00b1033d9b0f0e3c79f14877630557f618e5cd18597e63b6c40c1"
+    },
+    {
+      "year": 2010,
+      "path": "geojson/world_2010.geojson",
+      "blob": "641b1583925e18defd22a6c370ea5efec9bee501",
+      "original": 239,
+      "features": 239,
+      "named": 197,
+      "geojsonSHA256": "2138e7811f80f93f022f575faca991933a4a916fd2a1582c038351f156665623"
+    },
+    {
+      "year": 2012,
+      "path": "geojson/world_2012.geojson",
+      "blob": "e9ec25e0d19eaeb9a684ffac6df59a0d295591ae",
+      "original": 240,
+      "features": 240,
+      "named": 198,
+      "geojsonSHA256": "5ece8017611540f83b547fe20e3b54c12cddce1668eaebe62ca6ebf38bd6cca0"
+    }
+  ]
+}

@@ -1,0 +1,1400 @@
+[
+  {
+    "from": -403,
+    "to": -376,
+    "file": "s_zhanguo_a",
+    "title": "战国"
+  },
+  {
+    "from": -375,
+    "to": -331,
+    "file": "s_zhanguo_a1",
+    "title": "战国"
+  },
+  {
+    "from": -330,
+    "to": -317,
+    "file": "s_zhanguo_a2",
+    "title": "战国"
+  },
+  {
+    "from": -316,
+    "to": -307,
+    "file": "s_zhanguo_b0",
+    "title": "战国"
+  },
+  {
+    "from": -306,
+    "to": -301,
+    "file": "s_zhanguo_b1",
+    "title": "战国"
+  },
+  {
+    "from": -300,
+    "to": -297,
+    "file": "s_zhanguo_b",
+    "title": "战国"
+  },
+  {
+    "from": -296,
+    "to": -287,
+    "file": "s_zhanguo_b2a",
+    "title": "战国"
+  },
+  {
+    "from": -286,
+    "to": -279,
+    "file": "s_zhanguo_b2",
+    "title": "战国"
+  },
+  {
+    "from": -278,
+    "to": -250,
+    "file": "s_zhanguo_c",
+    "title": "战国"
+  },
+  {
+    "from": -249,
+    "to": -248,
+    "file": "s_zhanguo_c2",
+    "title": "战国"
+  },
+  {
+    "from": -247,
+    "to": -243,
+    "file": "s_zhanguo_c3",
+    "title": "战国"
+  },
+  {
+    "from": -242,
+    "to": -231,
+    "file": "s_zhanguo_d",
+    "title": "战国"
+  },
+  {
+    "from": -230,
+    "to": -229,
+    "file": "s_zhanguo_e1",
+    "title": "战国"
+  },
+  {
+    "from": -228,
+    "to": -227,
+    "file": "s_zhanguo_e2",
+    "title": "战国"
+  },
+  {
+    "from": -226,
+    "to": -226,
+    "file": "s_zhanguo_e3",
+    "title": "战国"
+  },
+  {
+    "from": -225,
+    "to": -224,
+    "file": "s_zhanguo_e4",
+    "title": "战国"
+  },
+  {
+    "from": -223,
+    "to": -223,
+    "file": "s_zhanguo_e5",
+    "title": "战国"
+  },
+  {
+    "from": -222,
+    "to": -222,
+    "file": "s_zhanguo_e6",
+    "title": "战国"
+  },
+  {
+    "from": -221,
+    "to": -216,
+    "file": "s_qin_a",
+    "title": "秦"
+  },
+  {
+    "from": -215,
+    "to": -215,
+    "file": "s_qin_b",
+    "title": "秦"
+  },
+  {
+    "from": -214,
+    "to": -210,
+    "file": "s_qin",
+    "title": "秦"
+  },
+  {
+    "from": -209,
+    "to": -208,
+    "file": "s_qin_c",
+    "title": "秦"
+  },
+  {
+    "from": -207,
+    "to": -207,
+    "file": "s_qin_d",
+    "title": "秦"
+  },
+  {
+    "from": -206,
+    "to": -206,
+    "file": "s_qin_206",
+    "title": "秦"
+  },
+  {
+    "from": -205,
+    "to": -203,
+    "file": "s_qin_chuhan",
+    "title": "秦"
+  },
+  {
+    "from": -202,
+    "to": -175,
+    "file": "s_xihan_a",
+    "title": "西汉"
+  },
+  {
+    "from": -174,
+    "to": -128,
+    "file": "s_xihan_a2",
+    "title": "西汉"
+  },
+  {
+    "from": -127,
+    "to": -122,
+    "file": "s_xihan_b1",
+    "title": "西汉"
+  },
+  {
+    "from": -121,
+    "to": -112,
+    "file": "s_xihan_b2",
+    "title": "西汉"
+  },
+  {
+    "from": -111,
+    "to": -111,
+    "file": "s_xihan_b3a",
+    "title": "西汉"
+  },
+  {
+    "from": -110,
+    "to": -110,
+    "file": "s_xihan_b3b",
+    "title": "西汉"
+  },
+  {
+    "from": -109,
+    "to": -109,
+    "file": "s_xihan_b3",
+    "title": "西汉"
+  },
+  {
+    "from": -108,
+    "to": -61,
+    "file": "s_xihan_b",
+    "title": "西汉"
+  },
+  {
+    "from": -60,
+    "to": 7,
+    "file": "s_xihan_c",
+    "title": "西汉"
+  },
+  {
+    "from": 8,
+    "to": 17,
+    "file": "s_xihan_d",
+    "title": "西汉"
+  },
+  {
+    "from": 18,
+    "to": 22,
+    "file": "s_xihan_d2",
+    "title": "西汉"
+  },
+  {
+    "from": 23,
+    "to": 24,
+    "file": "s_xihan_e",
+    "title": "西汉"
+  },
+  {
+    "from": 25,
+    "to": 26,
+    "file": "s_donghan_a0",
+    "title": "东汉"
+  },
+  {
+    "from": 27,
+    "to": 35,
+    "file": "s_donghan_a",
+    "title": "东汉"
+  },
+  {
+    "from": 36,
+    "to": 42,
+    "file": "s_donghan_b0",
+    "title": "东汉"
+  },
+  {
+    "from": 43,
+    "to": 47,
+    "file": "s_donghan_b",
+    "title": "东汉"
+  },
+  {
+    "from": 48,
+    "to": 72,
+    "file": "s_donghan_b2",
+    "title": "东汉"
+  },
+  {
+    "from": 73,
+    "to": 90,
+    "file": "s_donghan_c",
+    "title": "东汉"
+  },
+  {
+    "from": 91,
+    "to": 106,
+    "file": "s_donghan",
+    "title": "东汉"
+  },
+  {
+    "from": 107,
+    "to": 122,
+    "file": "s_donghan_107",
+    "title": "东汉"
+  },
+  {
+    "from": 123,
+    "to": 188,
+    "file": "s_donghan_123",
+    "title": "东汉"
+  },
+  {
+    "from": 189,
+    "to": 195,
+    "file": "s_donghan_d1",
+    "title": "东汉"
+  },
+  {
+    "from": 196,
+    "to": 197,
+    "file": "s_donghan_d2",
+    "title": "东汉"
+  },
+  {
+    "from": 198,
+    "to": 199,
+    "file": "s_donghan_198",
+    "title": "东汉"
+  },
+  {
+    "from": 200,
+    "to": 203,
+    "file": "s_donghan_200",
+    "title": "东汉"
+  },
+  {
+    "from": 204,
+    "to": 207,
+    "file": "s_donghan_d",
+    "title": "东汉"
+  },
+  {
+    "from": 208,
+    "to": 210,
+    "file": "s_donghan_e0",
+    "title": "东汉"
+  },
+  {
+    "from": 211,
+    "to": 213,
+    "file": "s_donghan_e1",
+    "title": "东汉"
+  },
+  {
+    "from": 214,
+    "to": 214,
+    "file": "s_donghan_e",
+    "title": "东汉"
+  },
+  {
+    "from": 215,
+    "to": 218,
+    "file": "s_donghan_e2",
+    "title": "东汉"
+  },
+  {
+    "from": 219,
+    "to": 219,
+    "file": "s_donghan_f",
+    "title": "东汉"
+  },
+  {
+    "from": 220,
+    "to": 220,
+    "file": "s_sanguo_220",
+    "title": "三国"
+  },
+  {
+    "from": 221,
+    "to": 228,
+    "file": "s_sanguo_221",
+    "title": "三国"
+  },
+  {
+    "from": 229,
+    "to": 237,
+    "file": "s_sanguo_a",
+    "title": "三国"
+  },
+  {
+    "from": 238,
+    "to": 262,
+    "file": "s_sanguo",
+    "title": "三国"
+  },
+  {
+    "from": 263,
+    "to": 264,
+    "file": "s_sanguo_b",
+    "title": "三国"
+  },
+  {
+    "from": 265,
+    "to": 279,
+    "file": "s_sanguo_c",
+    "title": "三国"
+  },
+  {
+    "from": 280,
+    "to": 303,
+    "file": "s_xijin_a",
+    "title": "西晋"
+  },
+  {
+    "from": 304,
+    "to": 305,
+    "file": "s_xijin",
+    "title": "西晋"
+  },
+  {
+    "from": 306,
+    "to": 310,
+    "file": "s_xijin_a2",
+    "title": "西晋"
+  },
+  {
+    "from": 311,
+    "to": 316,
+    "file": "s_xijin_b",
+    "title": "西晋"
+  },
+  {
+    "from": 317,
+    "to": 318,
+    "file": "s_dongjin_317",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 319,
+    "to": 326,
+    "file": "s_dongjin_a0",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 327,
+    "to": 328,
+    "file": "s_dongjin_327",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 329,
+    "to": 346,
+    "file": "s_dongjin_a",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 347,
+    "to": 349,
+    "file": "s_dongjin_a2",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 350,
+    "to": 350,
+    "file": "s_dongjin_350",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 351,
+    "to": 351,
+    "file": "s_dongjin_351",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 352,
+    "to": 369,
+    "file": "s_dongjin_b",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 370,
+    "to": 372,
+    "file": "s_dongjin_b2",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 373,
+    "to": 375,
+    "file": "s_dongjin_373",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 376,
+    "to": 383,
+    "file": "s_dongjin_c",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 384,
+    "to": 384,
+    "file": "s_dongjin_384",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 385,
+    "to": 385,
+    "file": "s_dongjin_385",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 386,
+    "to": 393,
+    "file": "s_dongjin_d0",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 394,
+    "to": 396,
+    "file": "s_dongjin_394",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 397,
+    "to": 397,
+    "file": "s_dongjin_397",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 398,
+    "to": 398,
+    "file": "s_dongjin_d1",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 399,
+    "to": 403,
+    "file": "s_dongjin_399",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 404,
+    "to": 406,
+    "file": "s_dongjin_404",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 407,
+    "to": 409,
+    "file": "s_dongjin_d",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 410,
+    "to": 412,
+    "file": "s_dongjin_410",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 413,
+    "to": 416,
+    "file": "s_dongjin_e",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 417,
+    "to": 419,
+    "file": "s_dongjin_f",
+    "title": "东晋十六国"
+  },
+  {
+    "from": 420,
+    "to": 426,
+    "file": "s_nanbei_0",
+    "title": "南北朝"
+  },
+  {
+    "from": 427,
+    "to": 430,
+    "file": "s_nanbei_427",
+    "title": "南北朝"
+  },
+  {
+    "from": 431,
+    "to": 435,
+    "file": "s_nanbei_0b",
+    "title": "南北朝"
+  },
+  {
+    "from": 436,
+    "to": 438,
+    "file": "s_nanbei_0c",
+    "title": "南北朝"
+  },
+  {
+    "from": 439,
+    "to": 468,
+    "file": "s_nanbei_a",
+    "title": "南北朝"
+  },
+  {
+    "from": 469,
+    "to": 478,
+    "file": "s_nanbei_a2",
+    "title": "南北朝"
+  },
+  {
+    "from": 479,
+    "to": 501,
+    "file": "s_nanbei_b",
+    "title": "南北朝"
+  },
+  {
+    "from": 502,
+    "to": 533,
+    "file": "s_nanbei_c",
+    "title": "南北朝"
+  },
+  {
+    "from": 534,
+    "to": 549,
+    "file": "s_nanbei_d",
+    "title": "南北朝"
+  },
+  {
+    "from": 550,
+    "to": 552,
+    "file": "s_nanbei_d1",
+    "title": "南北朝"
+  },
+  {
+    "from": 553,
+    "to": 553,
+    "file": "s_nanbei_d2",
+    "title": "南北朝"
+  },
+  {
+    "from": 554,
+    "to": 556,
+    "file": "s_nanbei_d3",
+    "title": "南北朝"
+  },
+  {
+    "from": 557,
+    "to": 572,
+    "file": "s_nanbei_e",
+    "title": "南北朝"
+  },
+  {
+    "from": 573,
+    "to": 576,
+    "file": "s_nanbei_e2",
+    "title": "南北朝"
+  },
+  {
+    "from": 577,
+    "to": 580,
+    "file": "s_nanbei_f",
+    "title": "南北朝"
+  },
+  {
+    "from": 581,
+    "to": 586,
+    "file": "s_sui_a",
+    "title": "隋"
+  },
+  {
+    "from": 587,
+    "to": 588,
+    "file": "s_sui_a2",
+    "title": "隋"
+  },
+  {
+    "from": 589,
+    "to": 608,
+    "file": "s_sui",
+    "title": "隋"
+  },
+  {
+    "from": 609,
+    "to": 616,
+    "file": "s_sui_c",
+    "title": "隋"
+  },
+  {
+    "from": 617,
+    "to": 617,
+    "file": "s_sui_d",
+    "title": "隋"
+  },
+  {
+    "from": 618,
+    "to": 620,
+    "file": "s_tang_0",
+    "title": "唐"
+  },
+  {
+    "from": 621,
+    "to": 623,
+    "file": "s_tang_0b",
+    "title": "唐"
+  },
+  {
+    "from": 624,
+    "to": 629,
+    "file": "s_tang_a0",
+    "title": "唐"
+  },
+  {
+    "from": 630,
+    "to": 634,
+    "file": "s_tang_a1",
+    "title": "唐"
+  },
+  {
+    "from": 635,
+    "to": 639,
+    "file": "s_tang_a1b",
+    "title": "唐"
+  },
+  {
+    "from": 640,
+    "to": 647,
+    "file": "s_tang_a2",
+    "title": "唐"
+  },
+  {
+    "from": 648,
+    "to": 656,
+    "file": "s_tang_a2b",
+    "title": "唐"
+  },
+  {
+    "from": 657,
+    "to": 662,
+    "file": "s_tang_a3",
+    "title": "唐"
+  },
+  {
+    "from": 663,
+    "to": 667,
+    "file": "s_tang_a3b",
+    "title": "唐"
+  },
+  {
+    "from": 668,
+    "to": 669,
+    "file": "s_tang_a4",
+    "title": "唐"
+  },
+  {
+    "from": 670,
+    "to": 675,
+    "file": "s_tang_a4b",
+    "title": "唐"
+  },
+  {
+    "from": 676,
+    "to": 678,
+    "file": "s_tang_a6",
+    "title": "唐"
+  },
+  {
+    "from": 679,
+    "to": 685,
+    "file": "s_tang_a",
+    "title": "唐"
+  },
+  {
+    "from": 686,
+    "to": 689,
+    "file": "s_tang_a7",
+    "title": "唐"
+  },
+  {
+    "from": 690,
+    "to": 691,
+    "file": "s_tang_wz0",
+    "title": "唐"
+  },
+  {
+    "from": 692,
+    "to": 697,
+    "file": "s_tang_wz1",
+    "title": "唐"
+  },
+  {
+    "from": 698,
+    "to": 701,
+    "file": "s_tang_wz1b",
+    "title": "唐"
+  },
+  {
+    "from": 702,
+    "to": 704,
+    "file": "s_tang_wz2",
+    "title": "唐"
+  },
+  {
+    "from": 705,
+    "to": 712,
+    "file": "s_tang_a5z",
+    "title": "唐"
+  },
+  {
+    "from": 713,
+    "to": 725,
+    "file": "s_tang_a5y",
+    "title": "唐"
+  },
+  {
+    "from": 726,
+    "to": 737,
+    "file": "s_tang_726",
+    "title": "唐"
+  },
+  {
+    "from": 738,
+    "to": 754,
+    "file": "s_tang_a5",
+    "title": "唐"
+  },
+  {
+    "from": 755,
+    "to": 756,
+    "file": "s_tang_b0a",
+    "title": "唐"
+  },
+  {
+    "from": 757,
+    "to": 762,
+    "file": "s_tang_b0b",
+    "title": "唐"
+  },
+  {
+    "from": 763,
+    "to": 763,
+    "file": "s_tang_b0",
+    "title": "唐"
+  },
+  {
+    "from": 764,
+    "to": 789,
+    "file": "s_tang_b1",
+    "title": "唐"
+  },
+  {
+    "from": 790,
+    "to": 839,
+    "file": "s_tang_b",
+    "title": "唐"
+  },
+  {
+    "from": 840,
+    "to": 847,
+    "file": "s_tang_840",
+    "title": "唐"
+  },
+  {
+    "from": 848,
+    "to": 880,
+    "file": "s_tang_c",
+    "title": "唐"
+  },
+  {
+    "from": 881,
+    "to": 884,
+    "file": "s_tang_d1",
+    "title": "唐"
+  },
+  {
+    "from": 885,
+    "to": 906,
+    "file": "s_tang_d2",
+    "title": "唐"
+  },
+  {
+    "from": 907,
+    "to": 922,
+    "file": "s_wudai_a",
+    "title": "五代十国"
+  },
+  {
+    "from": 923,
+    "to": 924,
+    "file": "s_wudai_b1",
+    "title": "五代十国"
+  },
+  {
+    "from": 925,
+    "to": 933,
+    "file": "s_wudai_b",
+    "title": "五代十国"
+  },
+  {
+    "from": 934,
+    "to": 935,
+    "file": "s_wudai_b2",
+    "title": "五代十国"
+  },
+  {
+    "from": 936,
+    "to": 936,
+    "file": "s_wudai_c0",
+    "title": "五代十国"
+  },
+  {
+    "from": 937,
+    "to": 944,
+    "file": "s_wudai_c",
+    "title": "五代十国"
+  },
+  {
+    "from": 945,
+    "to": 946,
+    "file": "s_wudai_c2",
+    "title": "五代十国"
+  },
+  {
+    "from": 947,
+    "to": 950,
+    "file": "s_wudai_d",
+    "title": "五代十国"
+  },
+  {
+    "from": 951,
+    "to": 954,
+    "file": "s_wudai_e",
+    "title": "五代十国"
+  },
+  {
+    "from": 955,
+    "to": 957,
+    "file": "s_wudai_955",
+    "title": "五代十国"
+  },
+  {
+    "from": 958,
+    "to": 958,
+    "file": "s_wudai_e1",
+    "title": "五代十国"
+  },
+  {
+    "from": 959,
+    "to": 959,
+    "file": "s_wudai_e2",
+    "title": "五代十国"
+  },
+  {
+    "from": 960,
+    "to": 962,
+    "file": "s_beisong_a0",
+    "title": "北宋"
+  },
+  {
+    "from": 963,
+    "to": 964,
+    "file": "s_beisong_a",
+    "title": "北宋"
+  },
+  {
+    "from": 965,
+    "to": 970,
+    "file": "s_beisong_a2",
+    "title": "北宋"
+  },
+  {
+    "from": 971,
+    "to": 974,
+    "file": "s_beisong_a3",
+    "title": "北宋"
+  },
+  {
+    "from": 975,
+    "to": 977,
+    "file": "s_beisong_a4",
+    "title": "北宋"
+  },
+  {
+    "from": 978,
+    "to": 978,
+    "file": "s_beisong_a5",
+    "title": "北宋"
+  },
+  {
+    "from": 979,
+    "to": 1037,
+    "file": "s_beisong_b0",
+    "title": "北宋"
+  },
+  {
+    "from": 1038,
+    "to": 1071,
+    "file": "s_beisong_b",
+    "title": "北宋"
+  },
+  {
+    "from": 1072,
+    "to": 1103,
+    "file": "s_beisong_b1",
+    "title": "北宋"
+  },
+  {
+    "from": 1104,
+    "to": 1114,
+    "file": "s_beisong_b2",
+    "title": "北宋"
+  },
+  {
+    "from": 1115,
+    "to": 1124,
+    "file": "s_beisong_c",
+    "title": "北宋"
+  },
+  {
+    "from": 1125,
+    "to": 1126,
+    "file": "s_beisong_d",
+    "title": "北宋"
+  },
+  {
+    "from": 1127,
+    "to": 1130,
+    "file": "s_nansong_1127",
+    "title": "南宋"
+  },
+  {
+    "from": 1131,
+    "to": 1133,
+    "file": "s_nansong_1130",
+    "title": "南宋"
+  },
+  {
+    "from": 1134,
+    "to": 1137,
+    "file": "s_nansong_1134",
+    "title": "南宋"
+  },
+  {
+    "from": 1138,
+    "to": 1140,
+    "file": "s_nansong_a0",
+    "title": "南宋"
+  },
+  {
+    "from": 1141,
+    "to": 1205,
+    "file": "s_nansong_a",
+    "title": "南宋"
+  },
+  {
+    "from": 1206,
+    "to": 1214,
+    "file": "s_nansong_b0",
+    "title": "南宋"
+  },
+  {
+    "from": 1215,
+    "to": 1226,
+    "file": "s_nansong_c",
+    "title": "南宋"
+  },
+  {
+    "from": 1227,
+    "to": 1233,
+    "file": "s_nansong_d",
+    "title": "南宋"
+  },
+  {
+    "from": 1234,
+    "to": 1246,
+    "file": "s_nansong_e0",
+    "title": "南宋"
+  },
+  {
+    "from": 1247,
+    "to": 1252,
+    "file": "s_nansong_e",
+    "title": "南宋"
+  },
+  {
+    "from": 1253,
+    "to": 1258,
+    "file": "s_nansong_b",
+    "title": "南宋"
+  },
+  {
+    "from": 1259,
+    "to": 1270,
+    "file": "s_nansong_1259",
+    "title": "南宋"
+  },
+  {
+    "from": 1271,
+    "to": 1275,
+    "file": "s_nansong_f",
+    "title": "南宋"
+  },
+  {
+    "from": 1276,
+    "to": 1278,
+    "file": "s_nansong_g",
+    "title": "南宋"
+  },
+  {
+    "from": 1279,
+    "to": 1287,
+    "file": "s_yuan_a",
+    "title": "元"
+  },
+  {
+    "from": 1288,
+    "to": 1334,
+    "file": "s_yuan",
+    "title": "元"
+  },
+  {
+    "from": 1335,
+    "to": 1350,
+    "file": "s_yuan_1335",
+    "title": "元"
+  },
+  {
+    "from": 1351,
+    "to": 1355,
+    "file": "s_yuan_1351",
+    "title": "元"
+  },
+  {
+    "from": 1356,
+    "to": 1362,
+    "file": "s_yuan_b",
+    "title": "元"
+  },
+  {
+    "from": 1363,
+    "to": 1366,
+    "file": "s_yuan_c",
+    "title": "元"
+  },
+  {
+    "from": 1367,
+    "to": 1367,
+    "file": "s_yuan_1367",
+    "title": "元"
+  },
+  {
+    "from": 1368,
+    "to": 1368,
+    "file": "s_ming_0a",
+    "title": "明"
+  },
+  {
+    "from": 1369,
+    "to": 1370,
+    "file": "s_ming_0b",
+    "title": "明"
+  },
+  {
+    "from": 1371,
+    "to": 1381,
+    "file": "s_ming_0c",
+    "title": "明"
+  },
+  {
+    "from": 1382,
+    "to": 1387,
+    "file": "s_ming_0d",
+    "title": "明"
+  },
+  {
+    "from": 1388,
+    "to": 1406,
+    "file": "s_ming_a0",
+    "title": "明"
+  },
+  {
+    "from": 1407,
+    "to": 1408,
+    "file": "s_ming_a",
+    "title": "明"
+  },
+  {
+    "from": 1409,
+    "to": 1426,
+    "file": "s_ming_1409",
+    "title": "明"
+  },
+  {
+    "from": 1427,
+    "to": 1448,
+    "file": "s_ming_a2",
+    "title": "明"
+  },
+  {
+    "from": 1449,
+    "to": 1512,
+    "file": "s_ming_b0",
+    "title": "明"
+  },
+  {
+    "from": 1513,
+    "to": 1615,
+    "file": "s_ming_b",
+    "title": "明"
+  },
+  {
+    "from": 1616,
+    "to": 1620,
+    "file": "s_ming_1616",
+    "title": "明"
+  },
+  {
+    "from": 1621,
+    "to": 1635,
+    "file": "s_ming_c0",
+    "title": "明"
+  },
+  {
+    "from": 1636,
+    "to": 1642,
+    "file": "s_ming_c",
+    "title": "明"
+  },
+  {
+    "from": 1643,
+    "to": 1643,
+    "file": "s_ming_c2",
+    "title": "明"
+  },
+  {
+    "from": 1644,
+    "to": 1644,
+    "file": "s_qing_a00",
+    "title": "清"
+  },
+  {
+    "from": 1645,
+    "to": 1651,
+    "file": "s_qing_a0",
+    "title": "清"
+  },
+  {
+    "from": 1652,
+    "to": 1660,
+    "file": "s_qing_1652",
+    "title": "清"
+  },
+  {
+    "from": 1661,
+    "to": 1661,
+    "file": "s_qing_a0b",
+    "title": "清"
+  },
+  {
+    "from": 1662,
+    "to": 1672,
+    "file": "s_qing_a1",
+    "title": "清"
+  },
+  {
+    "from": 1673,
+    "to": 1680,
+    "file": "s_qing_a",
+    "title": "清"
+  },
+  {
+    "from": 1681,
+    "to": 1682,
+    "file": "s_qing_a2",
+    "title": "清"
+  },
+  {
+    "from": 1683,
+    "to": 1690,
+    "file": "s_qing_b1",
+    "title": "清"
+  },
+  {
+    "from": 1691,
+    "to": 1719,
+    "file": "s_qing_b",
+    "title": "清"
+  },
+  {
+    "from": 1720,
+    "to": 1754,
+    "file": "s_qing_c",
+    "title": "清"
+  },
+  {
+    "from": 1755,
+    "to": 1758,
+    "file": "s_qing_1755",
+    "title": "清"
+  },
+  {
+    "from": 1759,
+    "to": 1795,
+    "file": "s_qing_d",
+    "title": "清"
+  },
+  {
+    "from": 1796,
+    "to": 1852,
+    "file": "s_qing_e",
+    "title": "清"
+  },
+  {
+    "from": 1853,
+    "to": 1857,
+    "file": "s_qing_e2",
+    "title": "清"
+  },
+  {
+    "from": 1858,
+    "to": 1859,
+    "file": "s_qing_e3",
+    "title": "清"
+  },
+  {
+    "from": 1860,
+    "to": 1863,
+    "file": "s_qing_e4",
+    "title": "清"
+  },
+  {
+    "from": 1864,
+    "to": 1875,
+    "file": "s_qing_f0",
+    "title": "清"
+  },
+  {
+    "from": 1876,
+    "to": 1880,
+    "file": "s_qing_1876",
+    "title": "清"
+  },
+  {
+    "from": 1881,
+    "to": 1894,
+    "file": "s_qing_f",
+    "title": "清"
+  },
+  {
+    "from": 1895,
+    "to": 1897,
+    "file": "s_qing_g0",
+    "title": "清"
+  },
+  {
+    "from": 1898,
+    "to": 1911,
+    "file": "s_qing_g",
+    "title": "清"
+  },
+  {
+    "from": 1912,
+    "to": 1915,
+    "file": "s_roc_a0",
+    "title": "中华民国"
+  },
+  {
+    "from": 1916,
+    "to": 1919,
+    "file": "s_roc_w1",
+    "title": "中华民国"
+  },
+  {
+    "from": 1920,
+    "to": 1923,
+    "file": "s_roc_w2",
+    "title": "中华民国"
+  },
+  {
+    "from": 1924,
+    "to": 1925,
+    "file": "s_roc_w3",
+    "title": "中华民国"
+  },
+  {
+    "from": 1926,
+    "to": 1926,
+    "file": "s_roc_w3b",
+    "title": "中华民国"
+  },
+  {
+    "from": 1927,
+    "to": 1927,
+    "file": "s_roc_w4",
+    "title": "中华民国"
+  },
+  {
+    "from": 1928,
+    "to": 1930,
+    "file": "s_roc_a",
+    "title": "中华民国"
+  },
+  {
+    "from": 1931,
+    "to": 1931,
+    "file": "s_roc_b0",
+    "title": "中华民国"
+  },
+  {
+    "from": 1932,
+    "to": 1937,
+    "file": "s_roc",
+    "title": "中华民国"
+  },
+  {
+    "from": 1938,
+    "to": 1944,
+    "file": "s_roc_1938",
+    "title": "中华民国"
+  },
+  {
+    "from": 1945,
+    "to": 1945,
+    "file": "s_roc_c",
+    "title": "中华民国"
+  },
+  {
+    "from": 1946,
+    "to": 1947,
+    "file": "s_roc_d",
+    "title": "中华民国"
+  },
+  {
+    "from": 1948,
+    "to": 1948,
+    "file": "s_roc_1948",
+    "title": "中华民国"
+  }
+]

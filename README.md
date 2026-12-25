@@ -1,0 +1,46 @@
+# 山河纪
+
+一套面向历史战棋的交互地图原型。项目独立于 Kinora，在 macOS 的 Google Chrome 验证。打开本目录的 [山河纪.html](山河纪.html) 即可浏览，或双击 [打开山河纪.command](打开山河纪.command)。首次打开也无需联网。可选的高清地形会请求当前视野的高程瓦片，点资料链接会打开对应网站。
+
+![1100 年的开封](docs/地图预览.jpg)
+
+## 看开封一百年间的变化
+
+1. 起始点为 1100 年的东京开封府。在左侧点“境内”，可以定位城邑和一级政区，也可以看水运仪象台等技术记录。
+2. 点左下角年份，选 1200 年，再点“对照”。白色虚线是 1100 年的边界。左边会列出开封在两期的政权、政区和城名。对照框可另选年份。
+3. 点“此地沿革”，查看同一坐标历期的记录。第一遍会在后台解压，之后点别处能复用空间索引。点一行就能跳到那一期。
+4. 点“地块”，观察选中格和相邻格。放大后格子变细，切换政权与年份不改变同一层级的地块编号。
+5. 在左上角切到“全球”，时间轴会换成公元前 3000 年至 2012 年的全球分期。点年份可输入“前221”等任意有效年份，公元前 1 年之后直接到公元 1 年。
+
+![1100 年与 1200 年对照](docs/开封百年.jpg)
+
+拖动平移，滚轮缩放。按 `/` 搜索，左右键切换有图的时期，空格播放或暂停。左下的资料标注能打开读图说明和许可。时间轴刻度按可切换的地图档位等距排列，每档跨越的实际年数不同。
+
+## 数据边界
+
+| 可查看的内容 | 当前覆盖 |
+| --- | --- |
+| [全球地图](docs/疆域数据.md) | 54 个年份。地理覆盖、年代可靠性和颗粒度均不一致。两图之间用较早的一期，并显示实际取图年份。 |
+| [中国与周边](docs/东亚数据.md) | 前 403 年至 1948 年，233 期。按时期加载政权外轮廓和一级政区，周边地区覆盖随时期变化。 |
+| [历史地名](docs/城邑.md) | 454 条名称时段。六座城市另有[五个断面考证](docs/定点考证.md)，带出处。 |
+| [技术记录](docs/技术史.md) | 64 条。按年代、类别和地点筛选，含来源。境内列表要求记录当年与当前的地图标注相符。 |
+| [地图精度](docs/校勘.md) | 早期可能仅有文化区或聚落。点位考证不替代对边界的校勘。地形、水系和海岸线取自现代测绘。 |
+
+本版已实现地图、空间查询、按年回放和地块邻接。地块细度只表示空间划分能力。完整的政权继承关系、技术树与扩散、道路通行、战斗和玩家改写历史尚未实现。没有审图号，供本地开发和研究使用。
+
+## 工程
+
+- [core.mjs](web/core.mjs) 处理纪年、分期、候选面、地名和校勘。[domain.mjs](web/domain.mjs) 连接同名相邻分期、技术点、城邑和政区。同名区域的连续出现只说明图中同名，不能据此推断政权延续。跨期玩法应另设持久政权 ID。
+- [map.mjs](web/map.mjs) 把镜头与渲染交给 MapLibre GL JS 6.23.1。地形、海域、政权、一级区划、水系、参考线、网格是独立图层。[labels.mjs](web/labels.mjs) 在 Canvas 绘制中文标签与可点击标记。
+- [past.mjs](web/past.mjs) 在独立 Worker 内按需索引当前范围的所有时期。主界面缓存最近四份地图，切换时按请求序号忽略过期结果。
+- [grid.mjs](web/grid.mjs) 在视野内生成 H3 0–7 级网格，可查地块中心、面积、父级和邻居。每格按点坐标查询历史信息，边境处的格子可能跨界。后续兵棋存档可按固定层级地址保存控制和部队信息。
+- [build.mjs](tools/build.mjs) 将代码、许可、索引和地图打包为独立 HTML。已整理的数据随源码保存。构建不需要重新抓取上游文件。开发环境使用 Node.js 22.12 或更新版本及 npm 锁文件。`build` 生成交互文件，`test` 测试数据和查询，`smoke` 用隔离的 Google Chrome 离线检查操作和截图。
+
+## 地形、代码与许可
+
+数据核对日为 2026-12-26。全球历史图和中国历史图的来源清单及 GPL v3 许可分别在 [history](web/data/history) 与 [east](web/data/east)。中国图来自 [江山时序](https://github.com/DeanChensj/jiangshan-map/tree/42da477e41883c320f02c636edbacbed5597b651)，© 2026 DeanChensj。只取政权和一级政区，未引入受限的 prefecture 层。全球图来自 [André Ourednik](https://github.com/aourednik/historical-basemaps/tree/2bc211ee968eef5706857a171e68c199ae47c80f)。对外分发前需复核各层授权、署名、源码交付和地图合规。
+
+- [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 公有领域底图。[10m 分层设色地形](https://www.naturalearthdata.com/downloads/10m-raster-data/10m-cross-blend-hypso/) 中的 HYP_HR_SR_OB_DR 由 [relief.cpp](tools/relief.cpp) 使用 libtiff 和 libwebp 重投影成 0–5 级金字塔。10m 指 1∶1000 万制图比例尺。
+- [Natural Earth 矢量 v5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson) 的 ne_10m_ocean、ne_10m_lakes 与 ne_10m_rivers_lake_centerlines 分别作为 `.work/ocean.json`、`.work/lakes.json` 和 `.work/rivers_lake_centerlines.json` 输入 [water.mjs](tools/water.mjs)。[ocean.cpp](tools/ocean.cpp) 用 libwebp 把输出的 `.work/sea.bits` 转为带透明度的海洋瓦片。两个 C++ 工具均使用 C++17，参数依次为输入、输出 .bin、输出 .json。
+- [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 提供可选的在线高程阴影。提供方包括 USGS、SRTM、GMTED2010 等，完整[署名清单](web/lib/Terrain-Tiles.md)随包附带。
+- [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.23.1) 使用 [BSD 三条款](web/lib/LICENSE.txt)。[H3 JS](https://github.com/uber/h3-js/tree/v4.5.0) 采用 Apache-2.0。打包时包含许可和 NOTICE。

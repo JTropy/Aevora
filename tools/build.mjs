@@ -1,0 +1,63 @@
+import {build} from 'esbuild'
+import {readFileSync as read, writeFileSync, renameSync, mkdirSync} from 'node:fs'
+import years from '../web/data/history/index.json' with {type:'json'}
+import {gunzipSync} from 'node:zlib'
+import east from '../web/data/east/index.json' with {type:'json'}
+import {locateRecords} from '../web/domain.mjs'
+import tech from '../web/data/tech.json' with {type:'json'}
+import {regions,mapKey} from '../web/core.mjs'
+
+// The delivered HTML runs offline from file: with no localhost daemon or network cache.
+const file = name=>read(name,'utf8')
+const compile = async name=>(await build({entryPoints:['web/'+name+'.mjs'],bundle:true,format:'esm',target:'chrome120',platform:'browser',write:false,minify:true,legalComments:'inline'})).outputFiles[0].contents
+const chunks=[]
+function embed(key,buf){
+  chunks.push(`<script id="data-${key}" type="application/octet-stream">${Buffer.from(buf).toString('base64')}</script>`)
+}
+const catalog={world:{},east:{},origin:{world:{},east:{}}}
+function prepare(data,frame,key,source){
+  const geo=JSON.parse(gunzipSync(data))
+  const records=tech.filter(t=>mapKey(t.year,source==='east')===key)
+  Object.assign(catalog.origin[source],locateRecords(geo,frame,records))
+  return regions(geo,frame)
+}
+for(const y of years){
+  const data=read('web/data/history/'+y+'.json.gz')
+  embed(y,data)
+  const seen=new Set()
+  for(const {label,center,raw} of prepare(data,y,y,'world')){
+    if(seen.has(label))continue
+    seen.add(label)
+    const item=catalog.world[label]??={raw,dates:{}}
+    item.dates[y]=center.map(n=>Number(n.toFixed(4)))
+  }
+}
+const included=new Set()
+for(const entry of east){
+  if(included.has(entry.file))continue
+  included.add(entry.file)
+  const data=read('web/data/east/'+entry.file+'.json.gz')
+  embed(entry.file,data)
+  const seen=new Set()
+  for(const {label,center,raw,kind} of prepare(data,entry.from,entry.file,'east')){
+    if(kind==='一级政区')continue
+    if(seen.has(label))continue
+    seen.add(label)
+    const item=catalog.east[label]??={raw,dates:{}}
+    item.dates[entry.from]=center.map(n=>Number(n.toFixed(4)))
+  }
+}
+embed('catalog',JSON.stringify(catalog))
+embed('worker',read('web/lib/maplibre-gl-worker.mjs'))
+embed('ocean',read('web/data/ocean.bin'))
+embed('water',read('web/data/water.json.gz'))
+embed('relief',read('web/data/relief.bin'))
+embed('past',await compile('past'))
+embed('licenses',['web/lib/LICENSE.txt','web/lib/Terrain-Tiles.md','node_modules/h3-js/NOTICE','node_modules/h3-js/LICENSE','web/data/history/LICENSE','web/data/east/LICENSE'].map(file).join('\n\n'))
+const app=Buffer.from(await compile('app')).toString('utf8').replace(/<\/script/gi,'<\\/script')
+const html=file('web/layout.html').replace('/* STYLE */',()=>file('web/lib/maplibre-gl.css')+'\n'+file('web/ui.css'))
+  .replace('/* APP */',()=>app).replace('<!-- PACK -->',()=>chunks.join('\n'))
+mkdirSync('.work',{recursive:true})
+writeFileSync('.work/atlas.part',html)
+renameSync('.work/atlas.part','山河纪.html')
+console.log('山河纪.html',years.length,'期全球地图',east.length,'期中国地图',Math.round(Buffer.byteLength(html)/1048576),'MiB')

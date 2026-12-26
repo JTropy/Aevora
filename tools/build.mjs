@@ -63,5 +63,5 @@ const html=file('web/layout.html').replace('/* STYLE */',()=>file('web/lib/mapli
   .replace('/* APP */',()=>app).replace('<!-- PACK -->',()=>chunks.join('\n'))
 mkdirSync('.work',{recursive:true})
 writeFileSync('.work/atlas.part',html)
-renameSync('.work/atlas.part','山河纪.html')
-console.log('山河纪.html',years.length,'期全球地图',east.length,'期中国地图',Math.round(Buffer.byteLength(html)/1048576),'MiB')
+renameSync('.work/atlas.part','Aevora.html')
+console.log('Aevora.html',years.length,'期全球地图',east.length,'期中国地图',Math.round(Buffer.byteLength(html)/1048576),'MiB')

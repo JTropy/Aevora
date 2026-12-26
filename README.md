@@ -1,6 +1,10 @@
-# 山河纪
+# Aevora
 
-一套面向历史战棋的交互地图原型。项目独立于 Kinora，在 macOS 的 Google Chrome 验证。打开本目录的 [山河纪.html](山河纪.html) 即可浏览，或双击 [打开山河纪.command](打开山河纪.command)。总览和历史图可以离线使用。默认打开全球精细地图，放大后按需请求 AWS 高程与 OpenFreeMap 矢量地图。可在图层里关闭联网。
+Aevora 是一款以全球五千年历史为背景的战棋模拟游戏。2026 年 12 月 26 日正式立项，当前可体验交互地图原型，涵盖地形、城邑、政权疆域和技术变迁。完整战棋玩法尚在规划中。
+
+已在 macOS 的 Google Chrome 验证。打开本目录的 [Aevora.html](Aevora.html) 即可浏览，或双击 [打开Aevora.command](打开Aevora.command)。总览和历史图可以离线使用。默认打开全球精细地图，放大后按需请求 AWS 高程与 OpenFreeMap 矢量地图。可在图层里关闭联网。
+
+![Aevora 全球地图](docs/Aevora.jpg)
 
 ## 全球近景
 

@@ -32,8 +32,10 @@ try {
     assert.ok((await read('#date')).includes(Math.abs(year)))
   }
   const mode=m=>click('[data-mode="'+m+'"]')
-  await page.goto(new URL('../山河纪.html#offline',import.meta.url).href)
+  await page.goto(new URL('../Aevora.html#offline',import.meta.url).href)
   await el('#atlas[data-ready=true]').waitFor()
+  assert.equal(await page.title(),'Aevora')
+  assert.equal(await read('.brand h1'),'AEVORA')
   await el('.survey b').waitFor()
   assert.match(await read('#panel'),/凤翔府/)
   assert.match(await read('.survey'),/间距约 63 米/)
@@ -159,7 +161,7 @@ try {
   // The default global entry and the manual coordinate path must also
   // work when the browser is offline. No live downloads in this test.
   await page.setViewportSize({width:1366,height:820})
-  await page.goto(new URL('../山河纪.html#world-offline',import.meta.url).href)
+  await page.goto(new URL('../Aevora.html#world-offline',import.meta.url).href)
   await page.reload()
   await el('#atlas[data-ready=true]').waitFor()
   assert.equal(await el('#explore').getAttribute('aria-expanded'),'true')

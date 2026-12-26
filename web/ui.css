@@ -26,7 +26,7 @@ header:after,footer:before{content:'';position:absolute;inset:auto 0 3px;height:
 .brand,.tools,nav,.time,.transport,.actions,.rail{display:flex;align-items:center}
 .brand{gap:13px;color:var(--gold)}
 .brand svg{width:38px}
-h1{font-size:26px;line-height:1;letter-spacing:.19em}
+h1{font-size:24px;line-height:1;letter-spacing:.1em;font-family:Georgia,serif}
 nav{position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);gap:3px}
 nav button{font-size:15px;letter-spacing:.08em;color:#cad4d1;padding:0 22px;height:100%;position:relative}
 nav button[aria-pressed=true]{background:linear-gradient(transparent 0,#e0bf7724);color:#ffdf9f}

@@ -12,6 +12,7 @@ import points from './data/point-history.json' with {type:'json'}
 import courts from './data/courts.json' with {type:'json'}
 
 const $=id=>document.getElementById(id)
+import {detailAt} from './native-dem.mjs'
 import {sheets} from './offline.mjs'
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const decode=id=>new TextDecoder().decode(bytes(pack(id)))
@@ -109,7 +110,7 @@ function updateScale(){
   const {spacing,pending,failed}=terrainStatus(map)
   const step=Math.round(spacing||terrainDensity([lng,lat]))
   const value=step<1000?step+' 米':(step/1000).toFixed(1)+' 千米'
-  const detail=(pending?'地形加载中':failed?'部分低精度':step>=3000?'粗略地形':'中心网格')+' '+value
+  const detail=(pending?'地形加载中':failed?'部分低精度':step>=3000?'粗略地形':'中心网格')+' '+value+(map.getZoom()>=12.5?'　近景建模':'')
   const river=water==='error'?'基础河网':water==='loading'?'河网加载中':water==='ready'?'精细河网':sheets.water&&s.opts.water&&map.getZoom()>=8?'离线河网':''
   $('resolution').textContent=map.getZoom()<5.7?'':[detail,river].filter(Boolean).join('　')
   $('resolution').dataset.water=water
@@ -175,7 +176,7 @@ function details(f,info,area) {
     ${oldPlace()}
     ${s.city?.kind?`<p class="intro">${esc(s.city.note)}</p><div class="source">${link(s.city.url,s.city.source)}</div>`:''}
     <div class="survey"></div>
-    ${court?`<p class="intro">${esc(court.note)}</p><div class="source">${link(court.url,court.source)}</div>`:''}
+    ${court&&s.city?.name===court.capital?`<p class="intro">${esc(court.note)}</p><div class="source">${link(court.url,court.source)}</div>`:''}
     ${point&&!court?`<p class="caption">此地记载　${esc(point.polity)}　${link(point.url,point.source)}</p>`:''}
     ${s.city?.note&&!s.city.kind&&!point&&(!court||s.city.name!==court.capital)?`<p class="caption">${esc(s.city.note)}</p>`:''}
     ${info.warning?`<p class="caution">${esc(info.warning)}</p>`:''}${multiple}
@@ -223,7 +224,7 @@ function survey(){
     if(!rec||!target.isConnected||k!==lastReading||map.getZoom()<5.65)return
     const {spacing,altitude,slope}=rec
     if(altitude<0){target.replaceChildren();return}
-    target.innerHTML=`<section><div><small>点位高程</small><b>约 ${altitude} 米</b></div><div><small>局部坡度</small><b>${slope}°</b></div></section><p>${rec.level<=7&&sheets.land?'离线网格约 '+spacing+' 米　原图 1 角分':'现代测绘　采样间距约 '+spacing+' 米'}</p>`
+    target.innerHTML=`<section><div><small>点位高程</small><b>约 ${altitude} 米</b></div><div><small>局部坡度</small><b>${slope}°</b></div></section><p>${rec.source?'离线高程　'+rec.source+' 米级':rec.level<=7&&sheets.land?'离线网格约 '+spacing+' 米　原图 1 角分':'现代测绘　采样间距约 '+spacing+' 米'}</p>`
     if(spacing>=1000&&!s.opts.dem)target.innerHTML+=`<button class="summit" data-action="detail">${icon('hills')}加载精细地形（联网）</button>`
   }).catch(error)
 }
@@ -507,7 +508,7 @@ function interfaces(){
     elevation(map,false);elevation(map,true);lastReading='';survey();updateScale()
   })
   $('clearTerrain').onclick=async()=>{await clearHeights();await showCache()}
-  $('vistaList').innerHTML=windows.map((v,i)=>`<button data-vista="${i}"><b>${v.name}</b><small>${v.continent}</small></button>`).join('')
+  $('vistaList').innerHTML=windows.map((v,i)=>`<button data-vista="${i}"><b>${v.name}</b><small>${detailAt(globalThis.AevoraHeights?.tiles,...v.at)?detailAt(globalThis.AevoraHeights.tiles,...v.at)+' 米级':v.continent}</small></button>`).join('')
   $('stopList').innerHTML=cityStops.map(([name,year],i)=>`<button data-stop="${i}"><b>${name}</b><small>${fmt(year)}</small></button>`).join('')
   $('explore').onclick=()=>$('explore').setAttribute('aria-expanded',toggle('voyage'))
   document.querySelector('[data-layer=dem]').checked=s.opts.dem
@@ -567,7 +568,7 @@ function interfaces(){
     if(d.action==='coordinates'){dismiss();$('find').click();$('query').placeholder='经度，纬度　例如 12.49, 41.89';return}
     if(d.action==='localView'){
       const vista=s.vista?.at===s.point?s.vista:{at:s.point}
-      viewAt({...vista,zoom:Math.min(13,Math.max(12.1,map.getZoom()+1)),tilt:true,east:s.east})
+      viewAt({...vista,zoom:Math.min(14.4,Math.max(12.1,map.getZoom()+1)),tilt:true,east:s.east})
       return
     }
     if(d.action==='summit'){mountain();return}
@@ -651,6 +652,11 @@ function interfaces(){
   setupTime()
 }
 async function init(){
+  const profile=globalThis.AevoraHeights
+  if(profile){
+    const ids=Object.keys(profile.tiles),fine=ids.filter(id=>id.startsWith('d30_')).length
+    $('installState').textContent=(profile.preview?'本机预览　':'')+'90 米级 '+(ids.length-fine)+' 区　30 米级 '+fine+' 区　'+(profile.used/1e9).toFixed(2)+' GB'
+  }
   const globalStart=['','#world','#world-offline'].includes(location.hash)
   const match=location.hash==='#match'
   const near=!globalStart&&location.hash!=='#overview'

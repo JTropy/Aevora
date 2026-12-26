@@ -2,7 +2,9 @@ import {heightStore,patchKeys,probeKeys} from './surface.mjs'
 import {reliefRenderer} from './paint.mjs'
 import {downloads} from './highlands.mjs'
 
-let model,paint,mesh,base,remote
+import {shapeLand} from './landforms.mjs'
+import {nativeGrid} from './native-dem.mjs'
+let model,paint,mesh,base,remote,native
 const queue=new Map(),disk=new Map()
 function fromDisk(key){
   return new Promise((resolve,reject)=>{
@@ -44,7 +46,11 @@ async function probe({id,online,point,z,controller}){
   }
   if(controller.signal.aborted)return
   const terrain=session&&remote===session?session.terrain:model
-  const reading=await terrain.measure(point,z)
+  let reading=await terrain.measure(point,z)
+  if(native&&(!session||!reading||reading.level<10)){
+    const grid=await native.measure(point)
+    if(grid&&(grid.source===30||!reading||reading.spacing>90))reading=grid
+  }
   if(!controller.signal.aborted)postMessage({id,reading})
 }
 
@@ -67,7 +73,9 @@ async function draw({id,type,z,x,y,online,level}){
   const missing=session?patchKeys(z,x,y,level).filter(key=>!base.index[key]&&!session.io.tiles.has(key)):[]
   const terrain=session?session.terrain:model
   const patch=await terrain.patch(z,x,y,shape?256:512,shape?0:16,level)
+  if(native&&(!session||missing.length)&&queue.has(id))await native.refine(patch,z,x,y,shape?256:512,shape?0:16)
   if(!queue.has(id))return
+  shapeLand(patch,z,x,y,shape?256:512,shape?0:16)
   if(!shape&&!paint)paint=reliefRenderer(512)
   const bitmap=shape?geometry(patch):paint(patch,z,x,y)
   postMessage({id,bitmap,missing},[bitmap])
@@ -95,7 +103,7 @@ self.onmessage=({data:d})=>{
     disk.delete(d.disk)
     return
   }
-  if(d.type==='init'){base=d;model=heightStore(d.index,d.pack,null,fromDisk);return}
+  if(d.type==='init'){base=d;if(d.tiles)native=nativeGrid(d.tiles,fromDisk);model=heightStore(d.index,d.pack,null,fromDisk);return}
   if(d.type==='online'){online(d.enabled,d.connected);return}
   if(d.type==='view'){watch(d);return}
   if(d.type==='cancel'){

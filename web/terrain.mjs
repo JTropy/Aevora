@@ -2,7 +2,8 @@ import index from './data/heights.json' with {type:'json'}
 import {bytes} from './core.mjs'
 import {atLevel,groundSpacing,lonLatToWorld,maxDemLevel,patchKeys,probeKeys} from './surface.mjs'
 
-import {block,sheets} from './offline.mjs'
+import {detailAt} from './native-dem.mjs'
+import {block,sheets,nativeBlock} from './offline.mjs'
 for(const key of sheets.land?.keys||[])index[key]??='disk'
 const state=new WeakMap()
 // Dedicated workers may report online even when the tab is disconnected.
@@ -21,7 +22,9 @@ export function terrainStatus(map){
   const {pending,failed,ready}=entry??{}
   const z=targetLevel(map)
   const [,y]=lonLatToWorld(point)
-  const local=terrainDensity(point)
+  const density=terrainDensity(point)
+  const source=map.getZoom()>=9&&!online?detailAt(globalThis.AevoraHeights?.tiles,lng,lat):0
+  const local=source===30?30:source?Math.min(source,density):density
   const spacing=online&&ready.has(probeKeys(point,z)[0])?Math.min(local,Math.round(groundSpacing(z,y))):local
   return {online,pending:pending?.size??0,failed:failed?.size??0,spacing}
 }
@@ -46,7 +49,7 @@ export function installRelief(gl,pack,scriptUrl,onError){
     worker=new Worker(scriptUrl('relief-worker'))
     worker.onmessage=({data:d})=>{
       if(d.disk){
-        block('land',d.disk).then(tile=>worker.postMessage({disk:d.disk,tile},tile?[tile.buffer]:[]))
+        (d.disk.startsWith('d')?nativeBlock(d.disk):block('land',d.disk)).then(tile=>worker.postMessage({disk:d.disk,tile},tile?[tile.buffer]:[]))
           .catch(()=>worker.postMessage({disk:d.disk}))
         return
       }
@@ -69,7 +72,7 @@ export function installRelief(gl,pack,scriptUrl,onError){
       onError(Error(e.message))
     }
     const data=bytes(pack('heights'))
-    worker.postMessage({type:'init',pack:data,index},[data.buffer])
+    worker.postMessage({type:'init',pack:data,index,tiles:globalThis.AevoraHeights?.tiles},[data.buffer])
     if(entry?.online)worker.postMessage(network(true))
   }
   function send(message,signal){

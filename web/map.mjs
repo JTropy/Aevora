@@ -65,7 +65,7 @@ export async function createMap(center,zoom,onError) {
   const riverColor='#397586'
   const ink='#352c21'
   const map=new gl.Map({
-    container:'map',center,zoom,minZoom:0.5,maxZoom:13,maxPitch:63,
+    container:'map',center,zoom,minZoom:0.5,maxZoom:14.4,maxPitch:63,
     renderWorldCopies:true,attributionControl:false,dragRotate:false,
     touchPitch:false,pitchWithRotate:false,fadeDuration:0,canvasContextAttributes:{antialias:true},
     style:{version:8,transition:{duration:140,delay:0},sources:{

@@ -134,7 +134,7 @@ aside{top:calc(var(--head) + 23px);left:23px;width:290px;max-height:calc(100% - 
 #sources{left:23px;display:flex;align-items:baseline;gap:14px;flex-direction:row-reverse}
 #credit{font-size:11px;letter-spacing:.04em}
 #credit.note{color:#ffe4a8;background:#13242aed;padding:3px 7px;border-radius:3px;font-size:13px}
-#scale{font-size:11px;text-align:center;border-bottom:2px solid;position:relative}
+#scale{white-space:nowrap;font-size:11px;text-align:center;border-bottom:2px solid;position:relative}
 #scale:before,#scale:after{position:absolute;content:'';bottom:0;height:6px;border-left:2px solid;left:0}
 #scale:after{left:auto;right:0}
 .popup{width:340px;top:calc(var(--head) + 10px);right:24px;z-index:8;overflow:hidden}
@@ -268,3 +268,4 @@ footer{padding:0 14px;align-items:flex-start;justify-content:space-between;gap:4
 #voyage.landing{background:linear-gradient(128deg,#1b3035,#101f26)}
 @media(max-width:385px){#sources{flex-direction:column;gap:0;line-height:1.2;align-content:flex-start}aside{bottom:calc(var(--foot) + 45px)}}
 @media(max-height:740px){#voyage.landing div button{padding:4px 8px}#voyage.landing h3{margin-bottom:6px}}
+#installState:not(:empty){font-size:12px;color:#bad0c9;text-align:center;padding:6px 0 1px;font-variant-numeric:tabular-nums}

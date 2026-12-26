@@ -109,7 +109,7 @@ void main(){
   float snowline=clamp(5400.-pow(abs(degrees(latitude))/55.,2.)*3060.,550.,4800.);
   float snow=max(polar*.94,smoothstep(snowline-620.,snowline+530.,h+variation*310.-s*800.));
   base=mix(base,vec3(.907,.923,.906),snow);
-  base=mix(base,vec3(.164,.371,.275),forest*.33);
+  base=mix(base,vec3(.164,.371,.275),forest*.33*(1.-snow));
   float scale=3.4+1.2*(1.-fidelity)+max(0.,10.-zoom)*.32;
   vec3 n=normalize(vec3(-sl*scale,1.));
   vec3 light=normalize(vec3(-.68,-.56,.76));
@@ -122,7 +122,7 @@ void main(){
   vec3 ink=mix(base,dark,clamp(-shade*1.34,0.,1.));
   ink=mix(ink,bright,clamp(.97*shade,0.,.78));
   ink+=(variation-.45)*vec3(.105,.10,.063);
-  float closeup=smoothstep(12.,15.,zoom)*fidelity;
+  float closeup=smoothstep(11.,14.5,zoom)*fidelity;
   ink+=fine*(.049+wooded*.142+rock*.045)*(1.-.61*closeup);
   if(zoom>12.&&fidelity>.1){
     vec2 p=uv*4.;
@@ -143,7 +143,7 @@ void main(){
   float delta=abs(fract(h/interval+.5)-.5);
   float fw=max(.00001,fwidth(h)/interval);
   float contour=(1.-smoothstep(.10*fw,.83*fw,delta))*(1.-smoothstep(.13,.34,fw))*smoothstep(.005,.02,fw);
-  ink=mix(ink,vec3(.202,.171,.10),(.27+.16*closeup)*contour*fidelity);
+  ink=mix(ink,vec3(.202,.171,.10),(.23-.11*closeup)*contour*fidelity);
   if(h<1.)ink=mix(base+fine*.031,ink,smoothstep(-6.,1.,h));
   color=vec4(ink,1.);
 }`

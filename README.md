@@ -4,6 +4,8 @@ Aevora 是一款以全球五千年历史为背景的战棋模拟游戏。2026 �
 
 已在 macOS 的 Google Chrome 验证。打开本目录的 [Aevora.html](Aevora.html) 即可浏览，或双击 [打开Aevora.command](打开Aevora.command)。默认离线启动。请把 [全球离线包](docs/全球离线包.md) `AtlasData/` 与 HTML 放在一起。手动开启联网精细地图后才会按视野请求 AWS 高程与 OpenFreeMap 矢量地图。
 
+「近景」入口会列出本机已有的高程档位。选勃朗峰或马丘比丘山谷，点「近看此地」继续放大，按 T 切换俯视。详见[精细地形与安装进度](docs/精细地形.md)。
+
 ![Aevora 全球地图](docs/Aevora.jpg)
 
 ## 全球近景

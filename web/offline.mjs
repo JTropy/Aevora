@@ -47,6 +47,10 @@ export async function block(kind,key){
   const raw=(await read(id))[key]
   if(raw)return bytes(raw)
 }
+export async function nativeBlock(name){
+  if(!/^d(90|30)_-?\d+_-?\d+_[012]_[012]$/.test(name))throw Error('高程索引错误')
+  return bytes(await read(name))
+}
 export async function flow({url}){
   const raw=await block('water',url.slice('rivers://'.length))
   if(!raw)return {data:new ArrayBuffer(0)}

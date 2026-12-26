@@ -31,7 +31,7 @@
     <h3>城市模型</h3><div id="stopList"></div>
     <button id="guanzhong">北宋关中</button>
     <button data-action="coordinates">输入经纬度</button>
-    <button id="netSwitch"></button>
+    <button id="netSwitch"></button><div id="installState"></div>
   </section>
   <section id="options" class="popup" hidden>
     <h3>显示图层</h3>
@@ -106,6 +106,7 @@
     <p>中国视图使用<a href="https://github.com/DeanChensj/jiangshan-map/blob/42da477e41883c320f02c636edbacbed5597b651/data/atlas/README.md" target="_blank" rel="noreferrer">江山时序 Jiangshan Atlas</a> 的政权轮廓和一级政区。© 2026 DeanChensj。原作者根据全球历史地图和史籍重绘，GPL-3.0。未收录受限的郡州府图层。</p>
     <p>默认离线运行。手动开启联网精细地图后才会请求外部数据。放大时向 AWS 和 <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> 请求当前区域的图块。高程缓存上限 128 MiB，河网仅使用浏览器正常缓存。图层中可关闭联网。全球现代水系、地表和参照地名来自 <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">© OpenMapTiles</a>，<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>。水系或高程缺失时可显示粗图。</p>
     <p>关中现代河网来自 <a href="https://download.geofabrik.de/asia/china/shaanxi.html" target="_blank" rel="noreferrer">Geofabrik 陕西 2026-01-01 快照</a>，<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>，按 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a> 单独封装。水系标注均为现代参照。</p>
+    <p>精细分区取自 Copernicus DEM GLO-90 / GLO-30。标称间距约 90 / 30 米。详见下方许可。近景生成的岩石与植被只用于显示。</p>
     <p>全球离线包采用 NOAA ETOPO1 Ice Surface，Amante &amp; Eakins (2009)，1 角分。河流中心线来自 <a href="https://www.hydrosheds.org/products/hydrorivers" target="_blank" rel="noreferrer">HydroRIVERS v1</a>，Lehner &amp; Grill (2013)，HydroSHEDS © WWF 2006–2022。完整署名见下方第三方许可。近景网格由重采样生成，实际资料精度有限。</p>
     <p>内置基础高程与可选的联网精细地形取自 <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">Terrain Tiles</a>，Mapzen / AWS，SRTM、GMTED2010 等，提供方详见许可原文。2026-12-26 取数。</p>
     <p><a href="https://github.com/aourednik/historical-basemaps/tree/2bc211ee968eef5706857a171e68c199ae47c80f" target="_blank" rel="noreferrer">André Ourednik 历史地图</a>，GPL-3.0，保留来源并整理字段、标签与几何。

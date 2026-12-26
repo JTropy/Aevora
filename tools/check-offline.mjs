@@ -20,12 +20,26 @@ try{
   for(const [n,name] of [[4,'valley'],[7,'amazon'],[0,'alps'],[3,'canyon'],[2,'africa'],[5,'nz'],[1,'asia'],[11,'polar']]){
     if(!await page.locator('#voyage').isVisible())await page.click('#explore')
     await page.click('[data-vista="'+n+'"]')
-    await page.waitForTimeout(2750)
+    await page.waitForTimeout(3600)
     const spacing=Number(await page.locator('#resolution').getAttribute('data-spacing'))
     console.log(name,spacing,chunks.size,errors.slice(0,2))
     await page.screenshot({path:'.work/atlas/'+name+'.jpg',type:'jpeg',quality:90})
     assert(spacing>0&&spacing<1300)
+    const nominal=await page.locator('[data-vista="'+n+'"] small').textContent()
+    if(nominal.endsWith('米级')){
+      assert((await page.locator('.survey').first().textContent()).includes(nominal))
+      assert([...chunks].some(path=>path.includes('/d'+parseInt(nominal)+'_')))
+    }
   }
+  await page.click('#explore')
+  await page.click('[data-vista="0"]')
+  await page.waitForTimeout(2700)
+  for(let i=0;i<2;i++){
+    await page.click('[data-action="localView"]')
+    await page.waitForTimeout(3200)
+  }
+  assert.match(await page.innerText('#resolution'),/近景建模/)
+  await page.screenshot({path:'.work/atlas/close.jpg',type:'jpeg',quality:93})
   for(const kind of ['land','water'])assert([...chunks].some(p=>p.includes('/'+kind+'-')))
   assert.deepEqual(errors,[])
 }finally{await browser.close()}

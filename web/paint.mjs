@@ -1,0 +1,174 @@
+// A cartographic relief material. Work in world coordinates, including
+// derivatives sampled across tile borders. Texture never changes the DEM.
+const vert=`#version 300 es
+void main(){
+  vec2 corner=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+  gl_Position=vec4(corner*2.-1.,0.,1.);
+}`
+
+const frag=`#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+out vec4 color;
+uniform sampler2D dem;
+uniform sampler2D resolution;
+uniform float zoom;
+uniform vec2 origin;
+uniform float side;
+uniform int pad;
+ivec2 cell;
+float elev(int x,int y){return texelFetch(dem,cell+ivec2(x,y),0).r;}
+vec2 grad(int s){
+  return vec2(elev(s,0)-elev(-s,0),elev(0,s)-elev(0,-s))/(float(s)*2.);
+}
+float hollows(int s,float h){
+  return (.25*(elev(s,0)+elev(-s,0)+elev(0,-s)+elev(0,s))-h)/float(s);
+}
+float hash(vec2 p){
+  uvec2 a=uvec2(ivec2(p))*uvec2(1597334677u,3812015801u);
+  uint n=a.x^a.y; n^=n>>16; n*=2246822519u; n^=n>>13;
+  return float(n&65535u)/65535.;
+}
+float noise(vec2 p){
+  vec2 q=floor(p),w=fract(p);
+  w=w*w*(3.-2.*w);
+  return mix(mix(hash(q),hash(q+vec2(1,0)),w.x),
+             mix(hash(q+vec2(0,1)),hash(q+vec2(1)),w.x),w.y);
+}
+// Mottled and terraced lowlands. The parcels are decorative at a view-
+// dependent frequency, without simulated roads, towns or recorded claims.
+float fields(vec2 uv){
+  vec2 block=floor(uv/112.);
+  float a=hash(block)*2.5-.6;
+  vec2 g=mod(uv,112.)*mat2(cos(a),sin(a),-sin(a),cos(a));
+  g/=vec2(9.+hash(block+1.)*10.,4.5+hash(block+2.)*4.);
+  vec2 cut=min(fract(g),1.-fract(g));
+  float edge=smoothstep(.0,.105,min(cut.x,cut.y));
+  return hash(floor(g)+17.*block)*.9-.34-(1.-edge)*.23;
+}
+// The surface pattern is locked to projected metres in close-up. Work
+// in local blocks to avoid loss of float precision near the date line.
+float fissures(vec2 p){
+  vec2 frame=vec2(.82*p.x+.56*p.y,-.56*p.x+.82*p.y);
+  frame*=vec2(.38,1.);
+  float r=noise(frame*.21);
+  float a=noise(frame*.058+1.25*r);
+  float b=noise(frame*.162+.73*a);
+  return abs(a-.5)+.55*abs(b-.5)+.17*r;
+}
+float crown(vec2 p){
+  vec2 id=floor(p);
+  vec2 uv=fract(p)-.5;
+  float best=0.;
+  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+    vec2 k=vec2(i,j);
+    float n=hash(id+k);
+    vec2 local=uv-k-(vec2(n,hash(id+k+81.))-.5)*.89;
+    float h=1.-length(local)*1.51;
+    best=max(best,h*(.67+.49*hash(id+k+198.)));
+  }
+  return best;
+}
+void main(){
+  vec2 pos=vec2(gl_FragCoord.x,side-gl_FragCoord.y);
+  cell=ivec2(pos)+pad;
+  vec2 w=origin+pos;
+  float lat=3.14159265*(1.-2.*w.y/exp2(zoom+8.));
+  float stepM=40075016.6856/(exp2(zoom+8.)*cosh(lat));
+  float h=elev(0,0);
+  float demZoom=texelFetch(resolution,cell,0).r;
+  float fidelity=smoothstep(4.1,8.5,demZoom);
+  vec2 d1=grad(1)/stepM,d4=grad(4)/stepM,d13=grad(13)/stepM;
+  vec2 sl=.46*d1+.34*d4+.20*d13;
+  float s=length(sl);
+  float curvature=(hollows(2,h)*.30+hollows(6,h)*.36+hollows(16,h)*.34)/stepM;
+  float fine=(noise(w*.31)-.5)*.64+(hash(floor(w))-.5)*.5;
+  vec2 uv=w*exp2(min(0.,13.-zoom));
+  float variation=noise(uv*.025)*.46+noise(uv*.071)*.34+noise(uv*.15)*.2;
+  // Under sparse coverage, only the appearance of the material is detailed.
+  float wooded=smoothstep(.027,.16,s+variation*.07-.036);
+  float rock=smoothstep(.27,.62,s+variation*.14-.07);
+  vec3 straw=mix(vec3(.80,.716,.50),vec3(.70,.732,.496),variation);
+  vec3 leaf=mix(vec3(.22,.359,.257),vec3(.49,.57,.368),variation);
+  vec3 base=mix(straw,leaf,wooded);
+  base=mix(base,vec3(.53,.516,.396),smoothstep(1460.,2890.,h)*.78);
+  base=mix(base,mix(vec3(.474,.453,.363),vec3(.654,.63,.54),variation),rock*.84);
+  base=mix(base,vec3(.90,.88,.80),smoothstep(2900.,4300.,h+variation*420.-s*960.));
+  float scale=3.4+1.2*(1.-fidelity)+max(0.,10.-zoom)*.32;
+  vec3 n=normalize(vec3(-sl*scale,1.));
+  vec3 light=normalize(vec3(-.68,-.56,.76));
+  float incident=dot(n,light);
+  float slopeLight=clamp((incident-.65)*.80+dot(d1-sl,vec2(.57,.5)),-.78,.44);
+  float occ=clamp(-1.38*curvature,-.29,.25);
+  float shade=clamp(slopeLight+occ,-.79,.54);
+  vec3 dark=base*vec3(.31,.415,.47)+vec3(.018,.033,.048);
+  vec3 bright=vec3(1.,.94,.762);
+  vec3 ink=mix(base,dark,clamp(-shade*1.34,0.,1.));
+  ink=mix(ink,bright,clamp(.97*shade,0.,.78));
+  ink+=(variation-.45)*vec3(.105,.10,.063);
+  float closeup=smoothstep(12.,15.,zoom)*fidelity;
+  ink+=fine*(.049+wooded*.142+rock*.045)*(1.-.61*closeup);
+  if(zoom>12.&&fidelity>.1){
+    vec2 p=uv*4.;
+    // Fine cut-stone shadows and canopy highlights are a visual material.
+    // Do not perturb the height samples used for slopes or the mesh.
+    float crag=clamp(.26+.77*rock+smoothstep(1950.,3100.,h),0.,1.);
+    float canopy=wooded*(1.-smoothstep(2010.,3150.,h))*(1.-.72*rock);
+    float ridges=fissures(p+vec2(1.,1.))-fissures(p-vec2(1.,1.));
+    ink+=closeup*crag*ridges*.78;
+    vec2 leafCoord=p*.14;
+    float leaves=crown(leafCoord+.15)-crown(leafCoord-.15);
+    ink+=closeup*canopy*(leaves*.35-vec3(.047,.01,.031));
+  }
+  ink+=fields(uv+variation*3.)*(1.-wooded)*.096*smoothstep(9.,12.,zoom);
+  // Adaptive contour spacing and a gradient-dependent ink width prevent
+  // tight stacked contours from filling steep slopes with solid colour.
+  float interval=zoom<9.5?400.:zoom<11.5?200.:zoom<13.5?100.:50.;
+  float delta=abs(fract(h/interval+.5)-.5);
+  float fw=max(.00001,fwidth(h)/interval);
+  float contour=(1.-smoothstep(.10*fw,.83*fw,delta))*(1.-smoothstep(.13,.34,fw))*smoothstep(.005,.02,fw);
+  ink=mix(ink,vec3(.202,.171,.10),(.27+.16*closeup)*contour*fidelity);
+  if(h<1.)ink=mix(vec3(.60,.66,.47)+fine*.018,ink,smoothstep(-6.,1.,h));
+  color=vec4(ink,1.);
+}`
+
+export function reliefRenderer(size){
+  const canvas=new OffscreenCanvas(size,size)
+  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false})
+  if(!gl)throw Error('地形绘制需要 WebGL 2')
+  const program=gl.createProgram()
+  for(const [type,source] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){
+    const shader=gl.createShader(type)
+    gl.shaderSource(shader,source)
+    gl.compileShader(shader)
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
+    gl.attachShader(program,shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+  gl.useProgram(program)
+  const uniform=k=>gl.getUniformLocation(program,k)
+  gl.uniform1i(uniform('dem'),0)
+  gl.uniform1i(uniform('resolution'),1)
+  gl.uniform1f(uniform('side'),size)
+  for(let i=0;i<2;i++){
+    gl.activeTexture(gl.TEXTURE0+i)
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
+    for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST)
+    for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
+  }
+  return (patch,z,x,y)=>{
+    const {dim,heights,detail}=patch
+    gl.uniform1i(uniform('pad'),(dim-size)/2)
+    gl.uniform1f(uniform('zoom'),z+Math.log2(size/256))
+    gl.uniform2f(uniform('origin'),x*size,y*size)
+    for(let i=0;i<2;i++){
+      gl.activeTexture(gl.TEXTURE0+i)
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,dim,dim,0,gl.RED,gl.FLOAT,i?detail:heights)
+    }
+    gl.drawArrays(gl.TRIANGLES,0,3)
+    return canvas.transferToImageBitmap()
+  }
+}

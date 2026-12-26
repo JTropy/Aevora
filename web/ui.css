@@ -128,10 +128,11 @@ aside{top:calc(var(--head) + 23px);left:23px;width:290px;max-height:calc(100% - 
 .rail button{width:40px;height:41px;color:#f9e6bc;border-bottom:1px solid #ccb58b43;border-radius:0}
 .rail button:hover{background:#ecd29525}
 .rail button:last-child{border:0}
-#measure,#credit{position:absolute;bottom:calc(var(--foot) + 13px);z-index:2;color:#f4edda;text-shadow:0 1px 4px #111,0 0 3px #111a}
+#measure,#sources{position:absolute;bottom:calc(var(--foot) + 13px);z-index:2;color:#f4edda;text-shadow:0 1px 4px #111,0 0 3px #111a}
 #measure{right:26px;display:flex;align-items:end;gap:15px;font-size:12px;pointer-events:none}
 #loc{font:12px/1.5 ui-monospace,monospace}
-#credit{left:23px;font-size:11px;letter-spacing:.04em}
+#sources{left:23px;display:flex;align-items:baseline;gap:14px;flex-direction:row-reverse}
+#credit{font-size:11px;letter-spacing:.04em}
 #credit.note{color:#ffe4a8;background:#13242aed;padding:3px 7px;border-radius:3px;font-size:13px}
 #scale{font-size:11px;text-align:center;border-bottom:2px solid;position:relative}
 #scale:before,#scale:after{position:absolute;content:'';bottom:0;height:6px;border-left:2px solid;left:0}
@@ -179,7 +180,7 @@ header{padding:0 8px}.brand svg{width:27px}.brand h1{display:none}.brand{margin-
 .tools button,#find{width:30px;height:30px;padding:0;background:none;border:none;margin:0}.tools svg{width:17px}
 #compass{width:54px;right:10px;top:65px}#measure{right:12px;bottom:111px}#loc{display:none}
 #restore{left:10px;top:65px;font-size:12px;padding:5px 9px}.rail{right:10px;bottom:145px}.rail button{width:33px;height:35px}
-#credit{font-size:9px;left:10px;bottom:109px}#credit.note{font-size:11px}
+#credit{font-size:9px}#credit.note{font-size:11px}
 aside{top:auto;bottom:calc(var(--foot) + 33px);max-height:46vh;width:min(315px,calc(100% - 69px));left:9px}
 .mast,.mast.paint{padding:8px 32px 8px 13px;min-height:52px}.mast h2,.mast.paint h2{font-size:21px}.mast p{font-size:12px;margin-top:1px}
 .tabs{height:33px}.summary{padding:9px 14px}.fact,.intro{font-size:13px}.locator{height:30px;font-size:11px}
@@ -214,3 +215,21 @@ footer{padding:0 14px;align-items:flex-start;justify-content:space-between;gap:4
 .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:13px 0}
 #yearForm .presets button{font-size:13px;background:#f8f8ef0a;padding:6px 3px}
 #yearForm .presets button:hover{background:#f3d99724}
+.survey section{display:flex;margin:14px 0 6px;border:1px solid #dec18b3d;border-radius:4px;background:#071f2345}
+.survey section>div{padding:9px 12px;flex:1;display:grid;gap:2px}
+.survey section>div+div{border-left:1px solid var(--rule)}
+.survey small,.survey p{font-size:12px;color:#acbdbd}
+.survey b{color:var(--gold);font:600 16px var(--serif)}
+.summit{padding:9px 12px;background:#edce8d13;color:var(--gold);width:100%;border:1px solid #edce8d49;border-radius:4px;margin-top:13px}
+#perspective{font:600 15px Georgia,serif}
+#perspective[aria-pressed=true]{color:#102327;background:var(--gold)}
+#resolution{font-size:11px}
+@media(max-width:1030px){.brand h1{display:none}.brand{gap:2px}}
+@media(max-width:739px){#resolution,.brand svg{display:none}.brand{margin:0}nav{left:53%}.scope button{padding:6px 4px}nav button{padding:0 5px}}
+@media(max-width:420px){.scope button{padding:6px 3px}nav button{padding:0 4px}.tools button,#find{width:24px}}
+@media(max-width:355px){.scope button{padding:6px 2px}nav button{padding:0 2px}.tools button,#find{width:21px}}
+#osm{font:11px/1.6 -apple-system,system-ui,sans-serif;color:#f4edda;text-decoration:none}
+#osm:hover{text-decoration:underline}
+@media(max-width:1010px){#resolution{display:none}}
+@media(max-width:859px){#loc{display:none}}
+@media(max-width:739px){#sources{flex-direction:column;gap:0;bottom:calc(var(--foot) + 3px);left:10px}#osm{font-size:9px}}

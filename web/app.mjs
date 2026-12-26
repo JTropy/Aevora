@@ -1,6 +1,8 @@
 import {east,eastYears,mapKey,phase,labelAt,years,fmt,short,period,yearValue,fc,bytes,identity,lang,hit,distance,clamp,containsYear,lonWrap} from './core.mjs'
-import {createMap,snapshot,pack,scriptUrl,showCells,setMode,elevation} from './map.mjs'
+import {createMap,snapshot,pack,scriptUrl,showCells,setMode} from './map.mjs'
 import {tech,places,labelRenderer} from './labels.mjs'
+import {townSize} from './town.mjs'
+import {tilt,probe,terrainDensity,elevation} from './terrain.mjs'
 import {cell,hex,tier} from './grid.mjs'
 import {icon,compass,landscape} from './art.mjs'
 import {domain} from './domain.mjs'
@@ -13,9 +15,38 @@ const decode=id=>new TextDecoder().decode(bytes(pack(id)))
 const catalog=JSON.parse(decode('catalog'))
 const start=[114.35,34.8]
 const s={east:true,year:1100,point:start,city:places.find(p=>p.name==='东京开封府'),tech:null,mode:'country',
-  opts:{regions:true,cities:true,water:true,sea:true,tech:false,district:true,dem:false},snap:null,tab:'main',base:null,category:'全部'}
+  opts:{regions:true,cities:true,towns:true,water:true,sea:true,tech:false,district:true,dem:false},snap:null,tab:'main',base:null,category:'全部'}
 let map,draw,pick,selected=null,request=0,compareId=0,playing=false,speed=1,timer,worker,job=0,results=[]
 let axis=eastYears(),targetMap=null
+const qin={center:[107.65,34.37],zoom:7.95}
+const taibai=places.find(p=>p.name==='太白山')
+const nearby=places.find(p=>p.name==='凤翔府'&&p.kind)
+function perspective(on){
+  if(s.tilt===on)return
+  $('perspective').setAttribute('aria-pressed',on)
+  $('perspective').textContent=on?'2D':'3D'
+  $('perspective').title=on?'俯视地图 (T)':'立体地形 (T)'
+  $('perspective').setAttribute('aria-label',on?'俯视地图':'立体地形')
+  s.tilt=on;tilt(map,on)
+}
+function guanzhong(){
+  stop();dismiss();setScope(true)
+  if(s.tilt)perspective(false)
+  s.point=nearby.at;s.city=nearby
+  changeMode('country',false)
+  map.easeTo({...qin,duration:650})
+  panel(!small())
+  changeYear(s.year>=1085&&s.year<=1103?s.year:1100)
+}
+function mountain(){
+  stop();dismiss()
+  s.point=taibai.at;s.city=taibai;$('loc').textContent=coords(s.point)
+  changeMode('terrain',false)
+  panel(!small())
+  if(!s.tilt)perspective(true)
+  focus(taibai.at,10.35)
+}
+
 const posOf=y=>axis.findLastIndex(v=>v<=y)
 const small=()=>innerWidth<740
 const shownYear=()=>s.snap.era?s.year:s.snap.year
@@ -31,6 +62,7 @@ async function scope(eastOn,reset=true){
   stop()
   setScope(eastOn)
   if(reset){
+    if(s.tilt)perspective(false)
     if(eastOn){s.point=start;s.tech=null}
     map.easeTo({...(eastOn?initialView():{center:[10,18],zoom:Math.max(.5,Math.log2(innerWidth/512)-.10)}),duration:640})
     panel(eastOn&&!small())
@@ -49,11 +81,12 @@ function initialView(){
 function coords([x,y]){
   return Math.abs(lonWrap(x)).toFixed(2)+'° '+(lonWrap(x)>=0?'E':'W')+'　'+Math.abs(y).toFixed(2)+'° '+(y>=0?'N':'S')
 }
-let hintId
+let hintId,fetching=false
 function note(t,delay=3200){clearTimeout(hintId);$('hint').textContent=t;$('hint').hidden=false;hintId=setTimeout(()=>$('hint').hidden=true,delay)}
 function error(e,heights=false){
   if(heights){
     s.opts.dem=false
+    elevation(map,false);lastReading='';survey();updateScale()
     document.querySelector('[data-layer="dem"]').checked=false
     note(e.message,5000);return
   }
@@ -63,6 +96,14 @@ function error(e,heights=false){
   else note('地图载入异常　'+msg,8000)
 }
 function updateScale(){
+  const {lng,lat}=map.getCenter()
+  const b=map.getBounds()
+  $('osm').hidden=!s.opts.water||b.getWest()>110.2||b.getEast()<106.72||b.getNorth()<33.3||b.getSouth()>34.84
+  const step=terrainDensity([lng,lat])
+  $('resolution').textContent=map.getZoom()<5.7?'':s.opts.dem?(fetching?'正在加载精细地形':'全球高程已开启'):(step<1000?'中心高程网格 '+step+' 米':'粗略地形　网格 '+(step/1000).toFixed(1)+' 千米')
+  const here=s.east&&map.getZoom()>=6.8&&lng>=105&&lng<=111&&lat>=33&&lat<=36.5
+  $('guanzhong').setAttribute('aria-pressed',here)
+  document.querySelector('[data-scope=east]').setAttribute('aria-pressed',s.east&&!here)
   const res=40075.017*Math.cos(map.getCenter().lat*Math.PI/180)/(512*2**map.getZoom())
   const km=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000].filter(x=>x/res<=108).at(-1)??.1
   $('scale').textContent=km>=1?km+' 千米':km*1000+' 米'
@@ -104,23 +145,27 @@ function oldPlace(){
 }
 function details(f,info,area) {
   const title=info.label
-  const court=shownYear()===1100&&Object.hasOwn(courts,title)?courts[title]:null
+  const court=!s.city?.kind&&shownYear()===1100&&Object.hasOwn(courts,title)?courts[title]:null
   const point=labelAt(s.point,s.year), district=hit(s.snap.districts,s.point).at(-1)
   const p=f?.properties, owner=p?.SUBJECTO&&p.SUBJECTO!==p.NAME?lang(p.SUBJECTO):''
   const same=area?.records.length
   const nearby=same?area.records.slice(0,3):localTech()
-  const facts=[['城邑',point?.label||s.city?.name],['政区',district?.properties.NAME],['都城',court?.capital!==s.city?.name?court?.capital:''],
+  const facts=[[s.city?.kind||'城邑',point?.label||s.city?.name],['政区',district?.properties.NAME],['都城',court?.capital!==s.city?.name?court?.capital:''],
     ['上级政权',!info.warning&&owner!==title?owner:''],['分布类型',info.kind==='文化与族群'?info.kind:''],
     ['地图年代',!court&&!s.snap.era?fmt(s.snap.year):''],['边界精度',!court&&!s.snap.era&&p?['未说明','概略示意','大致范围','来源标注较高'][p?.BORDERPRECISION??0]:'']].filter(a=>a[1])
   const multiple=s.hits.length>1?`<p class="caption">同一地点另有记录　${s.hits.filter(a=>a!==f).map(a=>esc(identity(a.properties,s.snap.year).label)).join('、')}</p>`:''
   return `<div class="summary">
     ${facts.map(([k,v])=>`<div class="fact"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}
     ${oldPlace()}
+    ${s.city?.kind?`<p class="intro">${esc(s.city.note)}</p><div class="source">${link(s.city.url,s.city.source)}</div>`:''}
+    <div class="survey"></div>
     ${court?`<p class="intro">${esc(court.note)}</p><div class="source">${link(court.url,court.source)}</div>`:''}
     ${point&&!court?`<p class="caption">此地记载　${esc(point.polity)}　${link(point.url,point.source)}</p>`:''}
-    ${s.city?.note&&!point&&(!court||s.city.name!==court.capital)?`<p class="caption">${esc(s.city.note)}</p>`:''}
+    ${s.city?.note&&!s.city.kind&&!point&&(!court||s.city.name!==court.capital)?`<p class="caption">${esc(s.city.note)}</p>`:''}
     ${info.warning?`<p class="caution">${esc(info.warning)}</p>`:''}${multiple}
     ${!f?'<p class="caption">本期底图未在这里记录区域。可查看此地其他年代，或选择附近的城邑。</p>':''}
+    ${townSize(s.city,s.year)?`<button class="summit" data-action="town">${icon('home')}城郭模型（示意）</button>`:''}
+    ${s.city?.kind&&s.city!==taibai?`<button class="summit" data-action="summit">${icon('hills')}太白山立体地形</button>`:''}
     ${nearby.length?`<h3>${same?'境内技术记录':'附近的技术记录'}</h3>${nearby.map(t=>techRow(t,true)).join('')}`:''}
     </div>`
 }
@@ -151,6 +196,20 @@ function gridPanel(info){
     <h3>相邻地块</h3>
     <div class="neighbors">${c.neighbors.map(id=>{const near=cell(id);const a=Math.round(Math.atan2(lonWrap(near.at[0]-c.at[0])*Math.cos(c.at[1]*Math.PI/180),near.at[1]-c.at[1])*8/Math.PI);return `<button data-cell="${id}" title="${id}">${['北','北偏东','东北','东偏北','东','东偏南','东南','南偏东','南','南偏西','西南','西偏南','西','西偏北','西北','北偏西'][(a+16)%16]}<span>${Math.round(distance(near.at,c.at))} km</span></button>`}).join('')}</div></div></div>`+foot()
 }
+let lastReading='',reading
+function survey(){
+  const target=$('panel').querySelector('.survey')
+  if(!target||map.getZoom()<5.65)return
+  const k=s.point.join()+(s.opts.dem?'remote'+Math.round(map.getZoom()):'local')
+  if(lastReading!==k){reading=probe(map,s.point);lastReading=k}
+  reading.then(rec=>{
+    if(!rec||!target.isConnected||k!==lastReading||map.getZoom()<5.65)return
+    const {spacing,altitude,slope}=rec
+    if(altitude<0){target.replaceChildren();return}
+    target.innerHTML=`<section><div><small>点位高程</small><b>约 ${altitude} 米</b></div><div><small>局部坡度</small><b>${slope}°</b></div></section><p>现代测绘　采样间距约 ${spacing} 米</p>`
+    if(spacing>=1000&&!s.opts.dem)target.innerHTML+=`<button class="summit" data-action="detail">${icon('hills')}加载精细地形（联网）</button>`
+  }).catch(error)
+}
 function renderPanel(){
   if(!s.snap)return
   s.hits=hit(s.snap.data,s.point)
@@ -164,13 +223,14 @@ function renderPanel(){
   else {
     const when=shownYear()===1100&&Object.hasOwn(courts,info.label)?courts[info.label].period:
       (s.snap.era?'地图分期　'+(s.snap.era.from===s.snap.era.to?'':short(s.snap.era.from)+'–')+fmt(s.snap.era.to):info.kind==='文化与族群'?info.kind:fmt(s.snap.year)+'疆域图')
-    const painted=shownYear()===1100&&Object.hasOwn(courts,info.label)
+    const painted=!!s.city?.kind||shownYear()===1100&&Object.hasOwn(courts,info.label)
     const source=s.snap.era?'east':'world'
     const area=info.code&&s.mode!=='grid'&&s.tab!=='past'?domain(s.snap,info.label,s.year,catalog[source][info.label]?.dates,catalog.origin[source],tech,places):null
     if(!area&&s.tab==='domain')s.tab='main'
-    el.innerHTML=s.mode==='grid'?gridPanel(info):mast(info.label,when,painted)+switcher(!!info.code)+
+    el.innerHTML=s.mode==='grid'?gridPanel(info):mast(s.city?.kind?s.city.name:info.label,s.city?.kind?info.label+'　'+fmt(s.year):when,painted)+switcher(!!info.code)+
       '<div class="body" id="body">'+(s.tab==='past'?'':s.tab==='domain'?domainPanel(area):details(f,info,area))+'</div>'+foot()
     if(s.tab==='past')historyView()
+    else survey()
   }
 }
 let priorPoint,history
@@ -205,7 +265,7 @@ function panel(on){
 }
 function focus(pt,z=map.getZoom()){
   const dx=!small()&&!$('panel').hidden?145:0
-  map.easeTo({center:pt,offset:[dx,small()&&!$('panel').hidden?-innerHeight*.22:0],zoom:z,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:650})
+  map.easeTo({center:pt,pitch:s.tilt?56:0,offset:[dx,small()&&!$('panel').hidden?-innerHeight*.22:0],zoom:z,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:650})
 }
 function changeMode(mode,update=true) {
   s.mode=mode;s.tab='main'
@@ -216,7 +276,7 @@ function changeMode(mode,update=true) {
   if(update)panel(true)
 }
 function choose(pt,city=null,move=false){
-  s.point=pt;s.city=city;s.tech=null;s.tab='main'
+  s.point=pt;s.city=city;s.tech=null;s.tab='main';$('loc').textContent=coords(pt)
   if(s.mode==='tech')changeMode('country',false)
   if(s.mode==='grid')syncGrid()
   panel(true)
@@ -237,6 +297,7 @@ function syncGrid() {
 function renderTime(){
   $('date').innerHTML=`<span>${s.year<0?'公元前':'公元'}</span><strong>${Math.abs(s.year)}</strong><span>年</span>`
   for(const b of document.querySelectorAll('[data-scope]'))b.setAttribute('aria-pressed',b.dataset.scope===(s.east?'east':'world'))
+  updateScale()
   const idx=posOf(s.year)
   $('range').value=idx
   $('range').setAttribute('aria-valuetext',fmt(s.year))
@@ -260,7 +321,7 @@ async function changeYear(y) {
     if(s.snap?.key!==base||targetMap!==base){
       targetMap=base
       $('tooltip').hidden=true;hovered=null;selected=null;map.removeFeatureState({source:'now'})
-      await Promise.all([map.getSource('now').setData(snap.data),map.getSource('district').setData(snap.districts)])
+      await Promise.all([map.getSource('now').setData(snap.data),map.getSource('district').setData(snap.districts),map.getSource('outlines').setData(snap.outlines)])
       if(seq!==request)return
       s.snap=snap
     }
@@ -372,7 +433,7 @@ async function openResult(i){
     const pt=labelAt(r.at,r.year)
     const p=r.p||(pt?{name:pt.label,at:pt.at,rank:1,from:r.year,to:r.year}:places.find(p=>containsYear(p,r.year)&&distance(p.at,r.at)<5))
     choose(p?.at||r.at,p)
-    focus(s.point,r.category==='城邑'?5:4.3)
+    focus(s.point,r.p?.minZoom?Math.max(8.3,r.p.minZoom+.8):r.category==='城邑'?5:4.3)
   }
 }
 const riverNames={'Huang':'黄河','Yangtze':'长江','Chang Jiang':'长江','Jinsha':'金沙江','Yalong':'雅砻江','Jialing':'嘉陵江','Huai':'淮河','Xiang':'湘江','Gan':'赣江','Han':'汉江','Dadu':'大渡河','Fen':'汾河','Fuchun':'富春江','Liao':'辽河','Xiliao':'西辽河','Lancang':'澜沧江','Yarlung':'雅鲁藏布江','Yalu':'鸭绿江','Yongding':'永定河','Mekong':'湄公河','Brahmaputra':'布拉马普特拉河','Ganges':'恒河','Danube':'多瑙河','Donau':'多瑙河','Nile':'尼罗河','Mississippi':'密西西比河','Amazonas':'亚马孙河','Congo':'刚果河','Euphrates':'幼发拉底河','Tigris':'底格里斯河','Volga':'伏尔加河','Rhine':'莱茵河'}
@@ -392,16 +453,23 @@ function interfaces(){
     input.onchange=e=>{
       s.opts[e.target.dataset.layer]=e.target.checked
       if(e.target.dataset.layer==='dem'){
-        elevation(map,s.opts.dem)
+        elevation(map,s.opts.dem);lastReading='';survey();updateScale()
         if(s.opts.dem && map.getZoom()<5.5)focus(s.point,6.6)
       }
-      setMode(map,s.mode,s.opts);draw()
+      setMode(map,s.mode,s.opts);updateScale();draw()
     }
   }
+  $('guanzhong').onclick=guanzhong
+  $('perspective').onclick=()=>perspective(!s.tilt)
   $('world').onclick=()=>scope(false)
   $('home').onclick=()=>{s.tab='main';scope(true)}
-  $('plus').onclick=()=>map.zoomIn()
-  $('minus').onclick=()=>map.zoomOut()
+  function zoomBy(delta){
+    const {x,y}=map.project(s.point)
+    const anchor=!$('panel').hidden&&x>innerWidth*.25&&x<innerWidth*.83&&y>innerHeight*.19&&y<innerHeight*.8
+    map.zoomTo(map.getZoom()+delta,anchor?{around:s.point}:{})
+  }
+  $('plus').onclick=()=>zoomBy(1)
+  $('minus').onclick=()=>zoomBy(-1)
   $('restore').onclick=()=>panel(true)
   $('about').addEventListener('click',e=>{if(e.target===$('about')&& !e.target.matches(':hover'))dismiss()})
   document.addEventListener('pointerdown',e=>{
@@ -413,6 +481,18 @@ function interfaces(){
     const d=b.dataset
     if(d.scope){scope(d.scope==='east');return}
     if(d.mode){changeMode(d.mode);return}
+    if(d.action==='town'){
+      stop();dismiss()
+      for(const id of ['towns','cities']){
+        s.opts[id]=true;document.querySelector('[data-layer="'+id+'"]').checked=true
+      }
+      if(!s.tilt)perspective(true)
+      if(small())panel(false)
+      focus(s.point,small()?12.25:13)
+      return
+    }
+    if(d.action==='summit'){mountain();return}
+    if(d.action==='detail'&&!s.opts.dem){document.querySelector('[data-layer="dem"]').click();return}
     if(d.action==='close')panel(false)
     if(d.action==='dismiss')dismiss()
     if(d.action==='endCompare')comparison(null)
@@ -423,7 +503,7 @@ function interfaces(){
     if(d.tech){stop();chooseTech(tech.find(t=>t.id===d.tech))}
     if(d.place){
       const p=places[+d.place]
-      choose(p.at,p);focus(p.at,Math.max(5.4,map.getZoom()))
+      choose(p.at,p);focus(p.at,Math.max(p.minZoom?p.minZoom+1:5.4,map.getZoom()))
     }
     if(d.district){
       const p=s.snap.districtLabels.find(p=>p.id===+d.district)
@@ -437,6 +517,7 @@ function interfaces(){
     if($('about').open||e.altKey||e.ctrlKey||e.metaKey)return
     if(e.key==='Escape'){if(document.querySelector('.popup:not([hidden])'))dismiss();else panel(false);return}
     if(e.target.matches('input:not([type=range]),select,textarea'))return
+    if(e.key.toLowerCase()==='t'&&!e.repeat){perspective(!s.tilt);return}
     if(e.key==='/'){e.preventDefault();$('find').click()}
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault();stop();next(e.key==='ArrowLeft'?-1:1)
@@ -458,7 +539,7 @@ function interfaces(){
     $('loc').textContent=coords([e.lngLat.lng,e.lngLat.lat])
     const target=pick(e.point),f=map.queryRenderedFeatures(e.point,{layers:['region']})[0]
     const {x,y}=e.point
-    const water=s.opts.water&&map.getZoom()>3&&!map.isMoving()?map.queryRenderedFeatures([[x-3,y-3],[x+3,y+3]],{layers:['rivers','waters']}).find(w=>w.properties.name):null
+    const water=s.opts.water&&map.getZoom()>3&&!map.isMoving()?map.queryRenderedFeatures([[x-3,y-3],[x+3,y+3]],{layers:['streams','rivers','waters']}).find(w=>w.properties.name):null
     const cursor=target||f||water||s.mode==='grid'
     map.getCanvas().style.cursor=cursor?'pointer':''
     if(map.isMoving()||!cursor){unhover();return}
@@ -476,21 +557,38 @@ function interfaces(){
     tip.style.top=Math.max(65,e.point.y-47)+'px'
   })
   map.getCanvas().addEventListener('mouseleave',unhover)
+  map.on('sourcedataloading',e=>{
+    if(s.opts.dem&&!fetching&&(e.sourceId==='model'||e.sourceId==='mesh')){
+      fetching=true;updateScale()
+    }
+  })
+  map.on('idle',()=>{if(fetching){fetching=false;updateScale()}})
+  map.on('waterready',draw)
   map.on('movestart',unhover)
   map.on('move',()=>{draw();updateScale()})
-  map.on('moveend',()=>{if(s.mode==='grid'){syncGrid();renderPanel()}})
+  map.on('moveend',()=>{
+    if(s.mode==='grid'){syncGrid();renderPanel()}
+    else if(map.getZoom()>=5.65)survey()
+    else{const el=$('panel').querySelector('.survey');if(el)el.innerHTML=''}
+    draw()
+  })
+  map.on('render',()=>{if(s.tilt)draw()})
   map.on('resize',()=>{updateScale();setupTime();renderTime();draw();if(s.base!==null)$('baseYear').value=s.base})
   setupTime()
 }
 async function init(){
-  const {center,zoom}=initialView()
+  const match=location.hash==='#match'
+  const near=location.hash!=='#overview'
+  const {center,zoom}=match?{center:[107.65,34.61],zoom:7.95}:near?qin:initialView()
+  if(near)s.point=match?[107.97,33.87]:nearby.at
   map=await createMap(center,zoom,error)
   ;({draw,pick}=labelRenderer(map,$('labels'),s))
   interfaces();updateScale()
   await changeYear(1100)
   if(!s.snap)return
-  panel(!small());draw()
+  panel(!small());updateScale();draw()
   $('boot').hidden=true
   $('atlas').dataset.ready='true'
+  if(location.hash==='#peak')mountain()
 }
 init().catch(error)

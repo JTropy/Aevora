@@ -1,6 +1,10 @@
-import places from './data/places.json' with {type:'json'}
+import {drawTown,townSize} from './town.mjs'
+import {riverLabels} from './hydro.mjs'
+import basePlaces from './data/places.json' with {type:'json'}
 import tech from './data/tech.json' with {type:'json'}
 import {clamp,containsYear,lonWrap,distance} from './core.mjs'
+import local from './data/guanzhong.json' with {type:'json'}
+const places=[...basePlaces,...local]
 export {places,tech}
 
 const seas=[
@@ -41,7 +45,27 @@ export function labelRenderer(map,canvas,s) {
   }
   function city(p,star=false) {
     const {x,y}=toScreen(p.at), r=p.rank===1?5:3
-    const size=star?15:p.rank===1?14:p.rank===2?12.5:12
+    const zoom=map.getZoom()
+    const sizeModel=zoom>10.55&&s.opts.towns&&s.opts.cities&&s.mode!=='grid'&&s.mode!=='tech'?townSize(p,s.year):0
+    if(sizeModel&&x>-320&&x<W+320&&y>-280&&y<H+280){
+      const pitch=map.getPitch()
+      const factor=clamp(1+(y-H/2)*Math.tan(pitch*Math.PI/180)/(1.5*H),.45,1.6)
+      const depth=drawTown(ctx,p,sizeModel,x,y,zoom,pitch,H,factor)
+      const radius=220*sizeModel*2**(zoom-13)*factor
+      const tagY=y-depth>90?y-depth:y+depth
+      const width=p.name.length*8+9
+      ctx.fillStyle=star?'#622818f5':'#192521ee'
+      ctx.strokeStyle=star?'#ffd481':'#eacf94'
+      ctx.lineWidth=1.25
+      ctx.beginPath();ctx.roundRect(x-width,tagY-14,width*2,28,3);ctx.fill();ctx.stroke()
+      caption(p.name,x,tagY,'bold 16px '+fontSerif,'#fff5cc','#1919138a',2)
+      boxes.push([x,y,radius,depth],[x,tagY,width,15])
+      hits.push({type:'city',data:p,x,y:tagY,w:width,h:16},{type:'city',data:p,x,y,w:radius,h:depth-12})
+      return
+    }
+    const gate=p.kind==='关隘',peak=p.kind==='山峰',land=p.kind==='地名'
+    const major=!!p.kind&&/府$|州$/.test(p.name)
+    const size=star?16:gate||peak||major||p.rank<3&&map.getZoom()>=7?15:p.rank===1?14:p.rank===2?12.5:13
     const font='600 '+size+'px '+sans
     ctx.font=font
     const w=ctx.measureText(p.name).width/2,h=size*.66
@@ -55,14 +79,22 @@ export function labelRenderer(map,canvas,s) {
     boxes.push([x,y,7,7])
     if(star)marker(p.at)
     else {
-      if(p.rank===1){
+      if(peak||gate){
+        ctx.save();ctx.translate(x,y)
+        ctx.strokeStyle='#fff2cd';ctx.lineWidth=1.3
+        ctx.fillStyle=peak?'#293f35':'#82351e'
+        ctx.beginPath()
+        if(peak){ctx.moveTo(-6,4);ctx.lineTo(0,-6);ctx.lineTo(6,4)}
+        else {ctx.rect(-5,-5,10,10);ctx.rect(-1.6,0,3.2,5)}
+        ctx.closePath();ctx.fill('evenodd');ctx.stroke();ctx.restore()
+      }else if(p.rank===1||major){
         ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4)
         ctx.fillStyle='#392719';ctx.fillRect(-5,-5,10,10)
         ctx.strokeStyle='#ffe7b5';ctx.lineWidth=1.3;ctx.strokeRect(-5,-5,10,10);ctx.restore()
       }
-      dot(x,y,r-0.6,'#fff4ce','#493627',1.5)
+      if(!peak&&!gate)dot(x,y,r-0.6,'#fff4ce','#493627',1.5)
     }
-    caption(p.name,q[0],q[1],font,star?'#ffedaa':'#fff7e3','#2e261fcf',star?4:3.3)
+    caption(p.name,q[0],q[1],font,star?'#ffedaa':gate?'#ffdbc1':peak||land?'#f2eed7':'#fff7e3',peak||land?'#122823eb':'#2e261fe0',star?4.8:3.8)
     hits.push({type:'city',data:p,x:q[0],y:q[1],w:w+3,h:h+3})
     hits.push({type:'city',data:p,x,y,w:8,h:8})
   }
@@ -86,13 +118,13 @@ export function labelRenderer(map,canvas,s) {
     }
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H)
     cx=map.getCenter().lng; hits=[];boxes=[]
-    for(const el of document.querySelectorAll('header, footer, aside:not([hidden]), #compareBar:not([hidden]), #restore:not([hidden]), #compass, .rail, #credit, #measure')){
+    for(const el of document.querySelectorAll('header, footer, aside:not([hidden]), #compareBar:not([hidden]), #restore:not([hidden]), #compass, .rail, #credit, #osm:not([hidden]), #measure')){
       const {x,y,width:w,height:h}=el.getBoundingClientRect()
       boxes.push([x+w/2,y+h/2,w/2+4,h/2+3])
     }
     ctx.textAlign='center';ctx.textBaseline='middle'
     const techMode=s.mode==='tech'
-    const activeCity=s.city&&containsYear(s.city,s.year)&&s.opts.cities
+    const activeCity=s.city&&containsYear(s.city,s.year)&&(s.city.kind==='山峰'||s.city.kind==='地名'?s.opts.sea:s.opts.cities)
     if(s.opts.tech||techMode){
       if(s.tech)symbol(s.tech,true)
       for(let i=tech.length-1;i>=0;i--) if(tech[i].year<=s.year&&s.tech!==tech[i]&&(!techMode||s.category==='全部'||s.category===tech[i].category))symbol(tech[i],false)
@@ -137,11 +169,31 @@ export function labelRenderer(map,canvas,s) {
         ctx.letterSpacing='0px'
       }
     }
-    if(s.opts.cities){
+    if(s.opts.cities||s.opts.sea){
       const rank=z<2.65?0:z<3.3?1:z<4.65?2:3
       for(let i=1;i<=rank;i++)for(const p of places) {
-        if(p.rank!==i||!containsYear(p,s.year)||techMode&&z<5.1||activeCity&&distance(p.at,s.city.at)<1.2)continue
-        city(p)
+        if(p.minZoom&&z<p.minZoom-.10||p.rank!==i||!containsYear(p,s.year)||techMode&&z<5.1||activeCity&&distance(p.at,s.city.at)<1.2)continue
+        const natural=p.kind==='山峰'||p.kind==='地名'
+        if(natural?s.opts.sea:s.opts.cities)city(p)
+      }
+    }
+    if(s.opts.water&&z>=7){
+      const used=new Set()
+      for(const p of riverLabels){
+        if(z<5.7+p.rank*.83||used.has(p.name))continue
+        const {x,y}=toScreen(p.point)
+        if(x<0||x>W||y<0||y>H)continue
+        const a=toScreen(p.before),b=toScreen(p.after)
+        let angle=Math.atan2(b.y-a.y,b.x-a.x)
+        if(Math.abs(angle)>Math.PI/2)angle+=Math.PI
+        const w=9*p.name.length
+        if(!fit(x,y,w+4,11+Math.abs(Math.sin(angle))*w))continue
+        used.add(p.name)
+        ctx.save()
+        ctx.translate(x,y);ctx.rotate(angle)
+        ctx.letterSpacing='3px'
+        caption(p.name,1.5,0,'bold 13px '+fontSerif,'#19465a','#f5eccd',3)
+        ctx.restore()
       }
     }
     if(s.opts.sea)for(const [name,lon,lat,zm=2.8,dry] of seas){

@@ -43,3 +43,16 @@ test('岩面和林冠几何可复现，不改变原测点或平原',()=>{
   shapeLand(a,13,4300,3100,256,0)
   assert(a.heights.every(h=>h===150))
 })
+
+test('跨一度边界读取对岸采样点，不能把接缝两边的高程夹平',async()=>{
+  const strip=new Uint8Array(1200*1200)
+  strip.fill(2,1,1200)
+  const high=new Uint8Array(strip.length+1)
+  high.set([224,18]);high.set(strip.subarray(1),2)
+  const grid=nativeGrid({d90_0_0:[1200],d90_1_0:[1200]},async name=>gzipSync(name.startsWith('d90_1_')?high:strip))
+  for(const x of [1-1.5/1200,1-.5/1200,1,1+.5/1200]){
+    const v=await grid.measure([x,.5])
+    assert(Math.abs(v.altitude-x*3600)<=.501)
+    assert.equal(v.slope,2)
+  }
+})

@@ -31,8 +31,24 @@ export async function unpack(data,cols,q){
 }
 const curve=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)))
 function row(a,i,u){return curve(a[i-1],a[i],a[i+1],a[i+2],u)}
-function sample(a,w,u,v){
-  u=clamp(u,1,w-2.001);v=clamp(v,1,1197.999)
+function sample(a,w,u,v,halo){
+  // Continue the cubic stencil across partition boundaries. Clamping the
+  // stencil inside a file would duplicate up to three posts on either side.
+  if(u<1||u>=w-2||v<1||v>=1198){
+    const x=Math.floor(u),y=Math.floor(v)
+    function at(c,r){
+      const dx=c<0?-1:c>=w?1:0,dy=r<0?-1:r>=1200?1:0
+      if(!dx&&!dy)return a[r*w+c]
+      const grid=halo?.[4+dx+dy*3]
+      if(!grid?.a)return a[clamp(r,0,1199)*w+clamp(c,0,w-1)]
+      const col=clamp((c-dx*w)*grid.w/w,0,grid.w-1)
+      const offset=(r-dy*1200)*grid.w,lo=Math.floor(col)
+      const p=grid.a[offset+lo]
+      return p+(col-lo)*(grid.a[offset+Math.min(lo+1,grid.w-1)]-p)
+    }
+    const line=r=>curve(at(x-1,r),at(x,r),at(x+1,r),at(x+2,r),u-x)
+    return curve(line(y-1),line(y),line(y+1),line(y+2),v-y)
+  }
   const x=Math.floor(u),y=Math.floor(v),i=y*w+x,t=u-x
   return curve(row(a,i-w,t),row(a,i,t),row(a,i+w,t),row(a,i+2*w,t),v-y)
 }
@@ -47,6 +63,18 @@ export function nativeGrid(tiles,read){
     if(cache.size>28)cache.delete(cache.keys().next().value)
     return {a:await task,w}
   }
+  async function neighbours(res,a,b,west,east,north,south){
+    const m=res===30?3:1,halo=[],tasks=[]
+    for(let dx=west?-1:0;dx<=(east?1:0);dx++)
+      for(let dy=north?-1:0;dy<=(south?1:0);dy++){
+        if(!dx&&!dy)continue
+        const c=a+dx,r=b-dy,X=Math.floor(c/m),Y=Math.floor(r/m)
+        const key=id(res,X,Y)
+        if(tiles[key])tasks.push(load(key,c-X*m,(Y+1)*m-r-1).then(g=>{halo[4+dx+dy*3]=g}))
+      }
+    if(tasks.length)await Promise.all(tasks)
+    return halo
+  }
   async function measure([lng,latitude]){
     const lon=wrap(lng),x=Math.floor(lon),y=Math.ceil(latitude)-1
     for(const n of [30,90]){
@@ -57,9 +85,10 @@ export function nativeGrid(tiles,read){
       const {a,w}=await load(name,i,j)
       if(!a)continue
       const u=(U-i)*w,v=(V-j)*1200,dy=111195/(m*1200),dx=111195*Math.cos(latitude*Math.PI/180)/(m*w)
-      const gx=(sample(a,w,u+1,v)-sample(a,w,u-1,v))/(2*dx)
-      const gy=(sample(a,w,u,v+1)-sample(a,w,u,v-1))/(2*dy)
-      return {altitude:Math.round(sample(a,w,u,v)),spacing:n,source:n,slope:Math.round(Math.atan(Math.hypot(gx,gy))*180/Math.PI)}
+      const halo=await neighbours(n,x*m+i,(y+1)*m-j-1,u<2,u>=w-3,v<2,v>=1197)
+      const gx=(sample(a,w,u+1,v,halo)-sample(a,w,u-1,v,halo))/(2*dx)
+      const gy=(sample(a,w,u,v+1,halo)-sample(a,w,u,v-1,halo))/(2*dy)
+      return {altitude:Math.round(sample(a,w,u,v,halo)),spacing:n,source:n,slope:Math.round(Math.atan(Math.hypot(gx,gy))*180/Math.PI)}
     }
   }
   async function refine(field,z,x,y,n,pad){
@@ -75,8 +104,10 @@ export function nativeGrid(tiles,read){
         for(let b=Math.ceil(south*m)-1;b<Math.ceil(north*m);b++){
           const X=Math.floor(a/m),Y=Math.floor(b/m),name=id(res,X,Y)
           if(!tiles[name])continue
-          parts.push(load(name,a-X*m,(Y+1)*m-b-1).then(({a:data,w})=>{
+          parts.push(load(name,a-X*m,(Y+1)*m-b-1).then(async ({a:data,w})=>{
             if(!data)return
+            const halo=await neighbours(res,a,b,(west*m-a)*w<1,(east*m-a)*w>=w-2,
+              (b+1-north*m)*1200<1,(b+1-south*m)*1200>=1198)
             const edgeW=!tiles[id(res,X-1,Y)],edgeE=!tiles[id(res,X+1,Y)]
             const edgeN=!tiles[id(res,X,Y+1)],edgeS=!tiles[id(res,X,Y-1)]
             const start=clamp(Math.ceil((a/m-west)*S/360),0,dim)
@@ -90,7 +121,7 @@ export function nativeGrid(tiles,read){
                 const l=lon(i),u=(l*m-a)*w
                 const blend=clamp(45*Math.min(vy,edgeW?l-X:1,edgeE?X+1-l:1),0,1)
                 const f=blend*blend*(3-2*blend)
-                heights[k]+=f*(sample(data,w,u,v)-heights[k])
+                heights[k]+=f*(sample(data,w,u,v,halo)-heights[k])
                 detail[k]+=f*((res===30?12:10.75)-detail[k])
               }
             }

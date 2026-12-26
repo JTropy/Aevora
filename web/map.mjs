@@ -2,6 +2,7 @@ import * as gl from './lib/maplibre-gl.mjs'
 import {bytes,fc,unzip,identity,regions,years,east} from './core.mjs'
 import ocean from './data/ocean.json' with {type:'json'}
 import index from './data/relief.json' with {type:'json'}
+import {installLandscape} from './world-water.mjs'
 import {installRelief} from './terrain.mjs'
 import {districtLines,waterLines} from './lines.mjs'
 import {hydrology,clipOverview,waterways} from './hydro.mjs'
@@ -129,11 +130,11 @@ function opacity(mode){
   const opacityAt=strength=>['case',selected,v?(v+.10)*strength:0,hover,v?(v+.16)*strength:0,['==',['get','level'],1],v*.54*strength,v*strength]
   return ramp(4.85,opacityAt(1),6.4,opacityAt(.53),7.6,opacityAt(.22),10,opacityAt(.12))
 }
+export const landscapeLayer=(map,opts,refresh)=>installLandscape(gl,map,opts,refresh)
 export function setMode(map,m,opts){
   map.setPaintProperty('region','fill-opacity',opacity(m))
   for(const id of ['political','shadow','cultural','rim','focus']) map.setLayoutProperty(id,'visibility',m==='terrain'?'none':'visible')
   for(const id of ['districts','district-edge'])map.setLayoutProperty(id,'visibility',opts.district&&m!=='terrain'?'visible':'none')
-  for(const id of ['waters','rivers','bank','streams','stream-bank']) map.setLayoutProperty(id,'visibility',opts.water?'visible':'none')
   for(const id of ['grid','cells'])map.setLayoutProperty(id,'visibility',m==='grid'?'visible':'none')
   map.setPaintProperty('relief','raster-saturation',m==='terrain'?.12:-.1)
 }

@@ -1,8 +1,10 @@
 import {east,eastYears,mapKey,phase,labelAt,years,fmt,short,period,yearValue,fc,bytes,identity,lang,hit,distance,clamp,containsYear,lonWrap} from './core.mjs'
-import {createMap,snapshot,pack,scriptUrl,showCells,setMode} from './map.mjs'
+import {coordinate,windows,cityStops} from './destinations.mjs'
+import {cacheInfo,clearHeights} from './tile-cache.mjs'
+import {createMap,landscapeLayer,snapshot,pack,scriptUrl,showCells,setMode} from './map.mjs'
 import {tech,places,labelRenderer} from './labels.mjs'
-import {townSize} from './town.mjs'
-import {tilt,probe,terrainDensity,elevation} from './terrain.mjs'
+import {townSize,townStyle} from './town.mjs'
+import {tilt,probe,terrainDensity,elevation,terrainStatus} from './terrain.mjs'
 import {cell,hex,tier} from './grid.mjs'
 import {icon,compass,landscape} from './art.mjs'
 import {domain} from './domain.mjs'
@@ -15,9 +17,10 @@ const decode=id=>new TextDecoder().decode(bytes(pack(id)))
 const catalog=JSON.parse(decode('catalog'))
 const start=[114.35,34.8]
 const s={east:true,year:1100,point:start,city:places.find(p=>p.name==='东京开封府'),tech:null,mode:'country',
-  opts:{regions:true,cities:true,towns:true,water:true,sea:true,tech:false,district:true,dem:false},snap:null,tab:'main',base:null,category:'全部'}
+  opts:{regions:true,cities:true,towns:true,water:true,sea:true,tech:false,district:true,modern:false,dem:!location.hash.includes('offline')},snap:null,tab:'main',base:null,category:'全部'}
 let map,draw,pick,selected=null,request=0,compareId=0,playing=false,speed=1,timer,worker,job=0,results=[]
 let axis=eastYears(),targetMap=null
+const worldView=()=>({center:[10,18],zoom:Math.max(.5,Math.log2(innerWidth/512)-.055)})
 const qin={center:[107.65,34.37],zoom:7.95}
 const taibai=places.find(p=>p.name==='太白山')
 const nearby=places.find(p=>p.name==='凤翔府'&&p.kind)
@@ -64,7 +67,7 @@ async function scope(eastOn,reset=true){
   if(reset){
     if(s.tilt)perspective(false)
     if(eastOn){s.point=start;s.tech=null}
-    map.easeTo({...(eastOn?initialView():{center:[10,18],zoom:Math.max(.5,Math.log2(innerWidth/512)-.10)}),duration:640})
+    map.easeTo({...(eastOn?initialView():worldView()),duration:640})
     panel(eastOn&&!small())
   }
   if(eastOn&&!phase(s.year)){
@@ -81,7 +84,7 @@ function initialView(){
 function coords([x,y]){
   return Math.abs(lonWrap(x)).toFixed(2)+'° '+(lonWrap(x)>=0?'E':'W')+'　'+Math.abs(y).toFixed(2)+'° '+(y>=0?'N':'S')
 }
-let hintId,fetching=false
+let hintId
 function note(t,delay=3200){clearTimeout(hintId);$('hint').textContent=t;$('hint').hidden=false;hintId=setTimeout(()=>$('hint').hidden=true,delay)}
 function error(e,heights=false){
   if(heights){
@@ -98,12 +101,23 @@ function error(e,heights=false){
 function updateScale(){
   const {lng,lat}=map.getCenter()
   const b=map.getBounds()
-  $('osm').hidden=!s.opts.water||b.getWest()>110.2||b.getEast()<106.72||b.getNorth()<33.3||b.getSouth()>34.84
-  const step=terrainDensity([lng,lat])
-  $('resolution').textContent=map.getZoom()<5.7?'':s.opts.dem?(fetching?'正在加载精细地形':'全球高程已开启'):(step<1000?'中心高程网格 '+step+' 米':'粗略地形　网格 '+(step/1000).toFixed(1)+' 千米')
-  const here=s.east&&map.getZoom()>=6.8&&lng>=105&&lng<=111&&lat>=33&&lat<=36.5
-  $('guanzhong').setAttribute('aria-pressed',here)
-  document.querySelector('[data-scope=east]').setAttribute('aria-pressed',s.east&&!here)
+  const water=s.live?.phase||'off',live=water==='ready'||water==='loading'
+  const local=!(b.getWest()>110.2||b.getEast()<106.72||b.getNorth()<33.3||b.getSouth()>34.84)
+  $('osm').hidden=!s.opts.water||!live&&!local
+  $('omt').hidden=!live
+  const {spacing,pending,failed}=terrainStatus(map)
+  const step=Math.round(spacing||terrainDensity([lng,lat]))
+  const value=step<1000?step+' 米':(step/1000).toFixed(1)+' 千米'
+  const detail=(pending?'地形加载中':failed?'部分低精度':step>=1000?'粗略地形':'中心网格')+' '+value
+  const river=water==='error'?'基础河网':water==='loading'?'河网加载中':water==='ready'?'精细河网':''
+  $('resolution').textContent=map.getZoom()<5.7?'':[detail,river].filter(Boolean).join('　')
+  $('resolution').dataset.water=water
+  $('resolution').dataset.spacing=step
+  $('resolution').dataset.pending=pending||0
+  $('coverage').textContent=map.getZoom()<5.7?'放大后查看数据精度':[detail,river].filter(Boolean).join('　')
+  $('explore').setAttribute('aria-pressed',map.getZoom()>=7.5)
+  document.querySelector('[data-scope=east]').setAttribute('aria-pressed',s.east)
+  document.querySelector('[data-scope=world]').setAttribute('aria-pressed',!s.east)
   const res=40075.017*Math.cos(map.getCenter().lat*Math.PI/180)/(512*2**map.getZoom())
   const km=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000].filter(x=>x/res<=108).at(-1)??.1
   $('scale').textContent=km>=1?km+' 千米':km*1000+' 米'
@@ -156,6 +170,7 @@ function details(f,info,area) {
   const multiple=s.hits.length>1?`<p class="caption">同一地点另有记录　${s.hits.filter(a=>a!==f).map(a=>esc(identity(a.properties,s.snap.year).label)).join('、')}</p>`:''
   return `<div class="summary">
     ${facts.map(([k,v])=>`<div class="fact"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}
+    ${s.vista?.at===s.point?`<div class="fact"><span>地理参照</span><b>${esc(s.vista.name)}</b></div>`:''}
     ${oldPlace()}
     ${s.city?.kind?`<p class="intro">${esc(s.city.note)}</p><div class="source">${link(s.city.url,s.city.source)}</div>`:''}
     <div class="survey"></div>
@@ -164,7 +179,8 @@ function details(f,info,area) {
     ${s.city?.note&&!s.city.kind&&!point&&(!court||s.city.name!==court.capital)?`<p class="caption">${esc(s.city.note)}</p>`:''}
     ${info.warning?`<p class="caution">${esc(info.warning)}</p>`:''}${multiple}
     ${!f?'<p class="caption">本期底图未在这里记录区域。可查看此地其他年代，或选择附近的城邑。</p>':''}
-    ${townSize(s.city,s.year)?`<button class="summit" data-action="town">${icon('home')}城郭模型（示意）</button>`:''}
+    ${townSize(s.city,s.year)?`<button class="summit" data-action="town">${icon('home')}城郭示意　${esc(townStyle(s.city,s.year))}</button>`:''}
+    ${!s.city?.kind&&!townSize(s.city,s.year)?`<button class="summit" data-action="localView">${icon('hills')}近看此地</button>`:''}
     ${s.city?.kind&&s.city!==taibai?`<button class="summit" data-action="summit">${icon('hills')}太白山立体地形</button>`:''}
     ${nearby.length?`<h3>${same?'境内技术记录':'附近的技术记录'}</h3>${nearby.map(t=>techRow(t,true)).join('')}`:''}
     </div>`
@@ -200,7 +216,7 @@ let lastReading='',reading
 function survey(){
   const target=$('panel').querySelector('.survey')
   if(!target||map.getZoom()<5.65)return
-  const k=s.point.join()+(s.opts.dem?'remote'+Math.round(map.getZoom()):'local')
+  const k=s.point.join()+(s.opts.dem?(s.tilt?'tilt'+Math.floor(map.getZoom()):'flat'+Math.round(map.getZoom())):'local')
   if(lastReading!==k){reading=probe(map,s.point);lastReading=k}
   reading.then(rec=>{
     if(!rec||!target.isConnected||k!==lastReading||map.getZoom()<5.65)return
@@ -394,7 +410,13 @@ function setupTime(){
   }
 }
 
-function dismiss(){
+function dismiss(recenter=true){
+  $('explore').setAttribute('aria-expanded','false')
+  if($('voyage').classList.contains('landing')){
+    $('voyage').classList.remove('landing')
+    $('restore').hidden=!$('panel').hidden
+    if(recenter&&map&&!s.east&&map.getZoom()<2.6&&!map.isMoving())map.jumpTo(worldView())
+  }
   for(const el of document.querySelectorAll('.popup'))el.hidden=true
   $('about').close()
 }
@@ -404,10 +426,35 @@ function toggle(id) {
   if(show){$(id).hidden=false;stop()}
   return show
 }
+async function viewAt(target){
+  stop();dismiss()
+  const {at,zoom,tilt:angled,year=s.year}=target
+  setScope(target.east===true)
+  changeMode(target.city?'country':'terrain',false)
+  s.point=at;s.city=null;s.vista=target.category==='地理'?target:null
+  panel(false)
+  const task=changeYear(year)
+  if(!!s.tilt!==!!angled)perspective(!!angled)
+  map.jumpTo({center:at,zoom,pitch:angled?56:0})
+  await task
+  if(s.point!==at||s.year!==year)return
+  if(target.category==='地理')s.city=null
+  panel(!small())
+  if(!small())focus(at,zoom)
+  draw()
+}
+async function showCache(){
+  const info=await cacheInfo()
+  $('clearTerrain').disabled=!info?.count
+  $('clearTerrain').textContent=info?`清除高程缓存（${((info.bytes||0)/1048576).toFixed(1)} MiB）`:'高程缓存不可用'
+}
 function find(query) {
   const text=query.toLowerCase().trim(), has=t=>t.toLowerCase().includes(text)
   const items=[]
   if(text){
+    const at=coordinate(text)
+    if(at)items.push({at,year:s.year,name:coords(at),category:'坐标',zoom:12,tilt:false,exact:true})
+    for(const item of windows)if(has(item.name))items.push({...item,year:s.year})
     for(const source of s.east?['east','world']:['world','east'])for(const [name,{raw,dates}] of Object.entries(catalog[source])){
       if(!has(name)&&!has(raw))continue
       const live=source==='east'?phase(s.year)?.from:period(s.year)
@@ -424,6 +471,7 @@ function find(query) {
 async function openResult(i){
   const r=results[i]
   if(!r)return
+  if(r.zoom)return viewAt(r)
   dismiss()
   setScope(r.source?r.source==='east':!!phase(r.year)&&focusInAsia(r.at))
   await changeYear(r.year)
@@ -443,20 +491,34 @@ function interfaces(){
   for(const el of document.querySelectorAll('[data-icon]'))el.innerHTML=icon(el.dataset.icon)
   $('info').innerHTML=`<p>${years.length} 期全球疆域图，${east.length} 个中国历史阶段，${places.length} 条地名时段，${tech.length} 处技术记录。离线地图从公元前 3000 年延伸至 2012 年。</p>`
   $('licenses').textContent=decode('licenses')
-  $('find').onclick=()=>{if(toggle('results')){$('query').value='';find('');$('query').focus()}}
+  $('find').onclick=()=>{if(toggle('results')){$('query').value='';$('query').placeholder='地点、技术或经度，纬度';find('');$('query').focus()}}
   $('query').oninput=e=>find(e.target.value)
   $('query').onkeydown=e=>{if(e.key==='Enter')openResult(0)}
-  $('layers').onclick=()=>toggle('options')
+  $('layers').onclick=()=>{if(toggle('options'))showCache()}
+  $('netSwitch').onclick=()=>document.querySelector('[data-layer=dem]').click()
+  function netStatus(){
+    $('netSwitch').setAttribute('aria-pressed',s.opts.dem)
+    $('netSwitch').textContent=s.opts.dem?'已开启联网精细地图':'仅用离线地图'
+  }
+  netStatus()
+  window.addEventListener('online',()=>{
+    if(!s.opts.dem)return
+    elevation(map,false);elevation(map,true);lastReading='';survey();updateScale()
+  })
+  $('clearTerrain').onclick=async()=>{await clearHeights();await showCache()}
+  $('vistaList').innerHTML=windows.map((v,i)=>`<button data-vista="${i}"><b>${v.name}</b><small>${v.continent}</small></button>`).join('')
+  $('stopList').innerHTML=cityStops.map(([name,year],i)=>`<button data-stop="${i}"><b>${name}</b><small>${fmt(year)}</small></button>`).join('')
+  $('explore').onclick=()=>$('explore').setAttribute('aria-expanded',toggle('voyage'))
+  document.querySelector('[data-layer=dem]').checked=s.opts.dem
   $('help').onclick=$('credit').onclick=()=>{stop();dismiss();$('about').showModal()}
   $('date').onclick=()=>{if(toggle('yearForm')){$('yearValue').value=String(s.year);$('yearValue').select()}}
   for(const input of document.querySelectorAll('[data-layer]')){
     input.onchange=e=>{
       s.opts[e.target.dataset.layer]=e.target.checked
       if(e.target.dataset.layer==='dem'){
-        elevation(map,s.opts.dem);lastReading='';survey();updateScale()
-        if(s.opts.dem && map.getZoom()<5.5)focus(s.point,6.6)
+        netStatus();elevation(map,s.opts.dem);lastReading='';survey();updateScale()
       }
-      setMode(map,s.mode,s.opts);updateScale();draw()
+      setMode(map,s.mode,s.opts);s.live.sync(true);updateScale();draw()
     }
   }
   $('guanzhong').onclick=guanzhong
@@ -473,7 +535,7 @@ function interfaces(){
   $('restore').onclick=()=>panel(true)
   $('about').addEventListener('click',e=>{if(e.target===$('about')&& !e.target.matches(':hover'))dismiss()})
   document.addEventListener('pointerdown',e=>{
-    if(!e.target.closest('.popup,#find,#layers,#date,dialog, #help, #credit')&&!$('about').open)dismiss()
+    if(!e.target.closest('.popup,#explore,#find,#layers,#date,dialog, #help, #credit')&&!$('about').open)dismiss(!e.target.closest('#map'))
   })
   document.addEventListener('click',e=>{
     const b=e.target.closest('button')
@@ -489,6 +551,22 @@ function interfaces(){
       if(!s.tilt)perspective(true)
       if(small())panel(false)
       focus(s.point,small()?12.25:13)
+      return
+    }
+    if('vista' in d){viewAt(windows[+d.vista]);return}
+    if('stop' in d){
+      const [name,year]=cityStops[+d.stop]
+      const p=places.find(p=>p.name===name&&containsYear(p,year))
+      if(p){
+        for(const key of ['towns','cities']){s.opts[key]=true;document.querySelector('[data-layer="'+key+'"]').checked=true}
+        viewAt({at:p.at,year,zoom:small()?12.2:13,tilt:true,city:true})
+      }
+      return
+    }
+    if(d.action==='coordinates'){dismiss();$('find').click();$('query').placeholder='经度，纬度　例如 12.49, 41.89';return}
+    if(d.action==='localView'){
+      const vista=s.vista?.at===s.point?s.vista:{at:s.point}
+      viewAt({...vista,zoom:Math.min(13,Math.max(12.1,map.getZoom()+1)),tilt:true,east:s.east})
       return
     }
     if(d.action==='summit'){mountain();return}
@@ -539,7 +617,7 @@ function interfaces(){
     $('loc').textContent=coords([e.lngLat.lng,e.lngLat.lat])
     const target=pick(e.point),f=map.queryRenderedFeatures(e.point,{layers:['region']})[0]
     const {x,y}=e.point
-    const water=s.opts.water&&map.getZoom()>3&&!map.isMoving()?map.queryRenderedFeatures([[x-3,y-3],[x+3,y+3]],{layers:['streams','rivers','waters']}).find(w=>w.properties.name):null
+    const water=s.opts.water&&map.getZoom()>3&&!map.isMoving()?map.queryRenderedFeatures([[x-3,y-3],[x+3,y+3]],{layers:['streams','rivers','waters','live-flow','live-lakenames','live-places','live-peaks']}).find(w=>w.properties.name):null
     const cursor=target||f||water||s.mode==='grid'
     map.getCanvas().style.cursor=cursor?'pointer':''
     if(map.isMoving()||!cursor){unhover();return}
@@ -549,7 +627,7 @@ function interfaces(){
     }
     const district=s.opts.district&&s.mode!=='terrain'?map.queryRenderedFeatures(e.point,{layers:['district-hit']})[0]:null
     const region=f?identity(f.properties,s.snap.year).label+(district?'　'+district.properties.NAME:''):''
-    const name=water?.properties.name
+    const name=water?.properties['name:zh']||water?.properties.name
     const hydro=water?(riverNames[name]||name)+'（今）':''
     tip.textContent=target?.data.name||[region,hydro].filter(Boolean).join('　')||(s.mode==='grid'?'选取地块':'')
     tip.hidden=!tip.textContent
@@ -557,14 +635,9 @@ function interfaces(){
     tip.style.top=Math.max(65,e.point.y-47)+'px'
   })
   map.getCanvas().addEventListener('mouseleave',unhover)
-  map.on('sourcedataloading',e=>{
-    if(s.opts.dem&&!fetching&&(e.sourceId==='model'||e.sourceId==='mesh')){
-      fetching=true;updateScale()
-    }
-  })
-  map.on('idle',()=>{if(fetching){fetching=false;updateScale()}})
+  map.on('terrainstatus',updateScale)
   map.on('waterready',draw)
-  map.on('movestart',unhover)
+  map.on('movestart',()=>{unhover();if(!$('voyage').hidden&&map.isMoving())dismiss(false)})
   map.on('move',()=>{draw();updateScale()})
   map.on('moveend',()=>{
     if(s.mode==='grid'){syncGrid();renderPanel()}
@@ -573,20 +646,35 @@ function interfaces(){
     draw()
   })
   map.on('render',()=>{if(s.tilt)draw()})
-  map.on('resize',()=>{updateScale();setupTime();renderTime();draw();if(s.base!==null)$('baseYear').value=s.base})
+  map.on('resize',()=>{if(!s.east&&map.getZoom()<2.6)map.jumpTo(worldView());updateScale();setupTime();renderTime();draw();if(s.base!==null)$('baseYear').value=s.base})
   setupTime()
 }
 async function init(){
+  const globalStart=['','#world','#world-offline'].includes(location.hash)
   const match=location.hash==='#match'
-  const near=location.hash!=='#overview'
+  const near=!globalStart&&location.hash!=='#overview'
+  if(globalStart){
+    s.east=false;axis=years;s.point=[12.49,41.89];s.city=null
+  }
   const {center,zoom}=match?{center:[107.65,34.61],zoom:7.95}:near?qin:initialView()
   if(near)s.point=match?[107.97,33.87]:nearby.at
-  map=await createMap(center,zoom,error)
+  const tray=innerWidth>980?415:0
+  const worldZoom=Math.max(.5,Math.log2((innerWidth-tray)/512))
+  map=await createMap(globalStart?[10-180*tray/(512*2**worldZoom),18]:center,globalStart?worldZoom:zoom,error)
   ;({draw,pick}=labelRenderer(map,$('labels'),s))
-  interfaces();updateScale()
+  s.live=landscapeLayer(map,s.opts,()=>{updateScale();draw()})
+  interfaces()
+  s.live.sync()
+  elevation(map,s.opts.dem)
+  updateScale()
   await changeYear(1100)
   if(!s.snap)return
-  panel(!small());updateScale();draw()
+  panel(!small()&&!globalStart);updateScale();draw()
+  if(globalStart&&tray){
+    $('explore').click()
+    $('voyage').classList.add('landing')
+    $('restore').hidden=true
+  }
   $('boot').hidden=true
   $('atlas').dataset.ready='true'
   if(location.hash==='#peak')mountain()

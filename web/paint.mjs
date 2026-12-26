@@ -1,3 +1,5 @@
+import surfaceTints from './data/biomes.bin'
+
 // A cartographic relief material. Work in world coordinates, including
 // derivatives sampled across tile borders. Texture never changes the DEM.
 const vert=`#version 300 es
@@ -13,6 +15,7 @@ precision highp sampler2D;
 out vec4 color;
 uniform sampler2D dem;
 uniform sampler2D resolution;
+uniform sampler2D palette;
 uniform float zoom;
 uniform vec2 origin;
 uniform float side;
@@ -87,14 +90,26 @@ void main(){
   vec2 uv=w*exp2(min(0.,13.-zoom));
   float variation=noise(uv*.025)*.46+noise(uv*.071)*.34+noise(uv*.15)*.2;
   // Under sparse coverage, only the appearance of the material is detailed.
-  float wooded=smoothstep(.027,.16,s+variation*.07-.036);
+  float latitude=atan(sinh(lat));
+  vec2 land=texture(palette,vec2(w.x/exp2(zoom+8.),.5-latitude/3.14159265)).rg;
+  float sand=smoothstep(.18,.89,land.g);
+  float forest=smoothstep(.62,.94,land.r)*(1.-smoothstep(1550.,3800.,h));
+  float polar=max(smoothstep(61.,68.,-degrees(latitude)),smoothstep(69.,82.,degrees(latitude)));
+  float wooded=max(.9*forest,smoothstep(.027,.16,s+variation*.07-.036))*(1.-sand*.87)*(1.-polar*.91);
   float rock=smoothstep(.27,.62,s+variation*.14-.07);
   vec3 straw=mix(vec3(.80,.716,.50),vec3(.70,.732,.496),variation);
   vec3 leaf=mix(vec3(.22,.359,.257),vec3(.49,.57,.368),variation);
   vec3 base=mix(straw,leaf,wooded);
   base=mix(base,vec3(.53,.516,.396),smoothstep(1460.,2890.,h)*.78);
   base=mix(base,mix(vec3(.474,.453,.363),vec3(.654,.63,.54),variation),rock*.84);
-  base=mix(base,vec3(.90,.88,.80),smoothstep(2900.,4300.,h+variation*420.-s*960.));
+  // A coarse Natural Earth land colour reference, independent of the height
+  // field. Temperature and canopy are visual choices, not historical land use.
+  vec3 dune=mix(vec3(.74,.53,.335),vec3(.95,.831,.578),variation);
+  base=mix(base,dune,sand*(1.-rock*.32));
+  float snowline=clamp(5400.-pow(abs(degrees(latitude))/55.,2.)*3060.,550.,4800.);
+  float snow=max(polar*.94,smoothstep(snowline-620.,snowline+530.,h+variation*310.-s*800.));
+  base=mix(base,vec3(.907,.923,.906),snow);
+  base=mix(base,vec3(.164,.371,.275),forest*.33);
   float scale=3.4+1.2*(1.-fidelity)+max(0.,10.-zoom)*.32;
   vec3 n=normalize(vec3(-sl*scale,1.));
   vec3 light=normalize(vec3(-.68,-.56,.76));
@@ -114,14 +129,14 @@ void main(){
     // Fine cut-stone shadows and canopy highlights are a visual material.
     // Do not perturb the height samples used for slopes or the mesh.
     float crag=clamp(.26+.77*rock+smoothstep(1950.,3100.,h),0.,1.);
-    float canopy=wooded*(1.-smoothstep(2010.,3150.,h))*(1.-.72*rock);
+    float canopy=wooded*(1.-snow)*(1.-smoothstep(2010.,3150.,h))*(1.-.72*rock);
     float ridges=fissures(p+vec2(1.,1.))-fissures(p-vec2(1.,1.));
     ink+=closeup*crag*ridges*.78;
     vec2 leafCoord=p*.14;
     float leaves=crown(leafCoord+.15)-crown(leafCoord-.15);
     ink+=closeup*canopy*(leaves*.35-vec3(.047,.01,.031));
   }
-  ink+=fields(uv+variation*3.)*(1.-wooded)*.096*smoothstep(9.,12.,zoom);
+  ink+=fields(uv+variation*3.)*(1.-wooded)*(1.-snow)*(1.-sand)*(1.-forest)*.082*smoothstep(9.,12.,zoom);
   // Adaptive contour spacing and a gradient-dependent ink width prevent
   // tight stacked contours from filling steep slopes with solid colour.
   float interval=zoom<9.5?400.:zoom<11.5?200.:zoom<13.5?100.:50.;
@@ -129,7 +144,7 @@ void main(){
   float fw=max(.00001,fwidth(h)/interval);
   float contour=(1.-smoothstep(.10*fw,.83*fw,delta))*(1.-smoothstep(.13,.34,fw))*smoothstep(.005,.02,fw);
   ink=mix(ink,vec3(.202,.171,.10),(.27+.16*closeup)*contour*fidelity);
-  if(h<1.)ink=mix(vec3(.60,.66,.47)+fine*.018,ink,smoothstep(-6.,1.,h));
+  if(h<1.)ink=mix(base+fine*.031,ink,smoothstep(-6.,1.,h));
   color=vec4(ink,1.);
 }`
 
@@ -152,6 +167,14 @@ export function reliefRenderer(size){
   const uniform=k=>gl.getUniformLocation(program,k)
   gl.uniform1i(uniform('dem'),0)
   gl.uniform1i(uniform('resolution'),1)
+  gl.uniform1i(uniform('palette'),2)
+  gl.activeTexture(gl.TEXTURE2)
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,1024,512,0,gl.RG,gl.UNSIGNED_BYTE,surfaceTints)
   gl.uniform1f(uniform('side'),size)
   for(let i=0;i<2;i++){
     gl.activeTexture(gl.TEXTURE0+i)

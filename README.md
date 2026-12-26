@@ -1,10 +1,18 @@
 # 山河纪
 
-一套面向历史战棋的交互地图原型。项目独立于 Kinora，在 macOS 的 Google Chrome 验证。打开本目录的 [山河纪.html](山河纪.html) 即可浏览，或双击 [打开山河纪.command](打开山河纪.command)。首次打开也无需联网。可选的高清地形会请求当前视野的高程瓦片，点资料链接会打开对应网站。
+一套面向历史战棋的交互地图原型。项目独立于 Kinora，在 macOS 的 Google Chrome 验证。打开本目录的 [山河纪.html](山河纪.html) 即可浏览，或双击 [打开山河纪.command](打开山河纪.command)。总览和历史图可以离线使用。默认打开全球精细地图，放大后按需请求 AWS 高程与 OpenFreeMap 矢量地图。可在图层里关闭联网。
+
+## 全球近景
+
+打开后先看 1100 年世界地图。点「近景」跳到山谷、河口或城市。地形快捷项沿用当前年份，城市快捷项会切换到标出的年份。也可以直接滚轮放大，或按 `/` 输入十进制经度和纬度，例如 `18.41, -33.96`。西经和南纬取负值。右侧 3D 或 T 键切换俯视和倾斜视角。桌面右下角和「图层」中可查看当前网格与河网加载状态。
+
+![马丘比丘山谷](docs/马丘比丘山谷.jpg)
+
+更多实机图有[勃朗峰雪脊](docs/勃朗峰.jpg)、[亚马孙河支汊](docs/亚马孙河.jpg)与[罗马城郭](docs/罗马近景.jpg)。参见[全球高程](docs/全球高程.md)、[全球水系](docs/全球水系.md)、[地表色调](docs/地表色调.md)与[全球城邑棋子](docs/全球城邑.md)。高程网格间距随纬度和缩放变化，数据源的测量误差还取决于当地原始资料。
 
 ## 近看关中与秦岭
 
-打开后定位 1100 年的凤翔府。点「城郭模型（示意）」看城门和街坊，点「太白山立体地形」看山脊和河谷。右侧 3D 或 T 键切换俯视和倾斜视角。点「关中」回到局部总图，点「中国」回到开封所在的东亚视图。
+「近景」里的「北宋关中」可回到凤翔府。点城郭示意看城门和街坊，点「太白山立体地形」看山脊和河谷。点「中国」回到开封所在的东亚视图。
 
 ![太白山立体地形](docs/太白山立体.jpg)
 
@@ -12,7 +20,7 @@
 
 ## 看开封一百年间的变化
 
-1. 先点「中国」回到 [1100 年的东京开封府](docs/地图预览.jpg)。在左侧点“境内”，可以定位城邑和一级政区，也可以看水运仪象台等技术记录。
+1. 在 1100 年点「中国」回到 [1100 年的东京开封府](docs/地图预览.jpg)。在左侧点“境内”，可以定位城邑和一级政区，也可以看水运仪象台等技术记录。
 2. 点左下角年份，选 1200 年，再点“对照”。白色虚线是 1100 年的边界。左边会列出开封在两期的政权、政区和城名。对照框可另选年份。
 3. 点“此地沿革”，查看同一坐标历期的记录。第一遍会在后台解压，之后点别处能复用空间索引。点一行就能跳到那一期。
 4. 点“地块”，观察选中格和相邻格。放大后格子变细，切换政权与年份不改变同一层级的地块编号。
@@ -49,6 +57,7 @@
 
 - [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 公有领域底图。[10m 分层设色地形](https://www.naturalearthdata.com/downloads/10m-raster-data/10m-cross-blend-hypso/) 中的 HYP_HR_SR_OB_DR 由 [relief.cpp](tools/relief.cpp) 使用 libtiff 和 libwebp 重投影成 0–5 级金字塔。10m 指 1∶1000 万制图比例尺。
 - [Natural Earth 矢量 v5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson) 的 ne_10m_ocean、ne_10m_lakes 与 ne_10m_rivers_lake_centerlines 分别作为 `.work/ocean.json`、`.work/lakes.json` 和 `.work/rivers_lake_centerlines.json` 输入 [water.mjs](tools/water.mjs)。[ocean.cpp](tools/ocean.cpp) 用 libwebp 把输出的 `.work/sea.bits` 转为带透明度的海洋瓦片。两个 C++ 工具均使用 C++17，参数依次为输入、输出 .bin、输出 .json。
-- [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 提供[离线高程](docs/离线高程.md)和可选的全球在线高程。提供方包括 USGS、SRTM、GMTED2010 等，完整[署名清单](web/lib/Terrain-Tiles.md)随包附带。
+- [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 提供[离线高程](docs/离线高程.md)和按视野读取的全球在线高程。提供方包括 USGS、SRTM、GMTED2010 等，完整[署名清单](web/lib/Terrain-Tiles.md)随包附带。
+- [Natural Earth I](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/) 为游戏提供地表色调参考。[OpenFreeMap](https://openfreemap.org/) 供交互浏览，使用 [© OpenMapTiles](https://openmaptiles.org/) 和 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 数据。未将在线矢量图块打进应用。
 - [关中河网](docs/关中河网.md) 取自 [Geofabrik 陕西快照](https://download.geofabrik.de/asia/china/shaanxi.html)，[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，以 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 许可单独保存为 `web/data/streams.json.gz`。近景海洋轮廓从上述 Natural Earth 海洋矢量经 [coast.mjs](tools/coast.mjs) 整理。
 - [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.23.1) 使用 [BSD 三条款](web/lib/LICENSE.txt)。[H3 JS](https://github.com/uber/h3-js/tree/v4.5.0) 采用 Apache-2.0。打包时包含许可和 NOTICE。

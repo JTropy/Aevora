@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { gzipSync } from 'node:zlib';
 import {
-  atLevel, decodeHeights, groundSpacing, heightStore, lonLatToWorld,
+  atLevel, decodeHeights, groundSpacing, heightStore, lonLatToWorld, patchKeys, probeKeys,
 } from '../web/surface.mjs';
 
 const data = name => readFile(new URL('../web/data/' + name, import.meta.url));
@@ -136,4 +136,58 @@ test('关中山地和府城读数存在明显高差，远区放大仍使用真�
   const [x,y] = lonLatToWorld(far).map(v => Math.floor(v * 2**14));
   const enlarged = await terrain.patch(14, x, y, 256, 16);
   assert.ok(enlarged.detail.every(v => v === 4));
+});
+
+test('联网只取视野和必要补边，第 13 级跨日期线与极地停在有效地址', () => {
+  assert.deepEqual(patchKeys(5, 2, 3), []);
+  assert.equal(patchKeys(13, 11, 11).length, 9);
+  assert.equal(patchKeys(14, 22, 22).length, 4);
+  assert.equal(patchKeys(12, 1, 1, 11)[0], '11/0/0');
+  assert.deepEqual(probeKeys([180, 90], 14), ['13/0/0', '13/8191/0']);
+  assert.deepEqual(probeKeys([-180, -90], 13), ['13/0/8191', '13/8191/8191']);
+  assert.equal(Math.round(groundSpacing(13, .5)), 19);
+});
+
+test('失去单片只回退该处，补齐后测点和着色恢复到第 13 级', async () => {
+  const point = [138.73, 35.36];
+  const [center] = probeKeys(point, 13);
+  const [,x,y] = center.split('/').map(Number);
+  const remote = new Map();
+  const model = heightStore(index, await data('heights.bin'), remote);
+  const offline = await terrain.measure(point);
+  assert.deepEqual(await model.measure(point, 13), offline);
+  const high = new Int16Array(65536).fill(3000);
+  for (const key of patchKeys(13, x, y)) if (key !== center) remote.set(key, high);
+  const patch = await model.patch(13, x, y, 512, 16);
+  const east = await model.patch(13, x+1, y, 512, 16);
+  sameRect(patch, 512, 0, east, 0, 0, 32, patch.dim);
+  assert.equal(sample(east, 256, 256), 3000);
+  assert.deepEqual(await model.measure(point, 13), offline);
+  remote.set(center, high);
+  const reading = await model.measure(point, 13);
+  assert.deepEqual(reading, {level:13, spacing:16, altitude:3000, slope:0});
+  const filled = await model.patch(14, 2*x, 2*y, 512, 16);
+  assert.ok(filled.heights.every(h => h === 3000));
+  assert.ok(filled.detail.every(z => z === 13));
+});
+
+test('近景与相差三级的远景立体网格共用 DEM，稀疏采样保持连续', async () => {
+  const tile = new Int16Array(65536);
+  for (let i=0; i<tile.length; i++) tile[i] = 1000 + (i%256) + (i>>8);
+  const remote = new Map(patchKeys(10, 500, 400, 13).map(k => [k,tile]));
+  const model = heightStore({}, null, remote);
+  for (const [z,x,y] of [[10,500,400], [11,1000,800], [12,2000,1600]]) {
+    const level = 13;
+    const p = await model.patch(z, x, y, 256, 0, level);
+    const step = 2**(level-z);
+    assert.ok(p.detail.every(v => v === level));
+    const samples = step === 2 ? [1,15,38,254] : [0,15,38,255];
+    for (const j of samples) for (const i of samples) {
+      const within = k => ((k+.5)*step)%256-.5;
+      assert.equal(sample(p,i,j), 1000+within(i)+within(j));
+    }
+  }
+  const large = await model.patch(10,500,400,512,16,13);
+  const small = await model.patch(11,1001,801,256,8,13);
+  sameRect(large,264,264,small,0,0,272,272);
 });

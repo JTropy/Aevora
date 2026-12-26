@@ -9,7 +9,7 @@ import {regions,mapKey} from '../web/core.mjs'
 
 // The delivered HTML runs offline from file: with no localhost daemon or network cache.
 const file = name=>read(name,'utf8')
-const compile = async name=>(await build({entryPoints:['web/'+name+'.mjs'],bundle:true,format:'esm',target:'chrome120',platform:'browser',write:false,minify:true,legalComments:'inline'})).outputFiles[0].contents
+const compile = async name=>(await build({entryPoints:['web/'+name+'.mjs'],bundle:true,loader:{'.bin':'binary'},format:'esm',target:'chrome120',platform:'browser',write:false,minify:true,legalComments:'inline'})).outputFiles[0].contents
 const chunks=[]
 function embed(key,buf){
   chunks.push(`<script id="data-${key}" type="application/octet-stream">${Buffer.from(buf).toString('base64')}</script>`)

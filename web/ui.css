@@ -233,3 +233,38 @@ footer{padding:0 14px;align-items:flex-start;justify-content:space-between;gap:4
 @media(max-width:1010px){#resolution{display:none}}
 @media(max-width:859px){#loc{display:none}}
 @media(max-width:739px){#sources{flex-direction:column;gap:0;bottom:calc(var(--foot) + 3px);left:10px}#osm{font-size:9px}}
+#voyage{left:clamp(12px,10vw,190px);right:auto;width:min(405px,calc(100vw - 24px));max-height:calc(100% - var(--head) - 30px);padding:17px;overflow:auto}
+#voyage h3{margin:0 3px 9px}
+#vistaList,#stopList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:17px}
+#voyage button{border-radius:3px;padding:8px 9px;color:#edf0e1;background:#c4c6b40c;font-size:13px;gap:4px}
+#voyage button:hover,#explore[aria-expanded=true]{color:var(--gold);background:#edcc8f20}
+#voyage div button{justify-content:space-between;text-align:left}
+#voyage small{color:#a5b4b6;white-space:nowrap;font-size:11px}
+#voyage button b{font-weight:500}
+#voyage #guanzhong,#voyage [data-action=coordinates]{width:49%;color:var(--gold);border:1px solid var(--rule)}
+#options{width:249px}
+#coverage,#clearTerrain{color:#edcc8f;font-size:12px;margin-top:10px}
+#clearTerrain{text-decoration:underline;text-underline-offset:4px}
+#omt{font:11px/1.6 -apple-system,system-ui,sans-serif;color:#f4edda;text-decoration:none}
+#omt:hover{text-decoration:underline}
+#sources{gap:9px}
+@media(max-width:1120px){#loc{display:none}}
+@media(max-width:1010px){#resolution{display:inline}}
+@media(max-width:925px){#resolution{display:none}}
+@media(max-width:739px){
+  #voyage{left:12px;padding:11px}
+  #voyage div button{padding:7px}
+  #sources{display:flex;flex-direction:row;flex-wrap:wrap;max-width:calc(100% - 130px);gap:0 6px;align-content:end}
+  #omt{font-size:9px}
+  #credit{flex-basis:100%;justify-content:start}
+}
+#voyage.landing{left:23px;top:calc(var(--head) + 23px);max-height:calc(100% - var(--foot) - var(--head) - 72px)}
+@media(max-height:765px){#voyage.landing{top:calc(var(--head) + 12px);padding:12px}#voyage.landing div button{padding:5px 8px}#voyage.landing #vistaList,#voyage.landing #stopList{margin-bottom:12px}}
+#voyage #netSwitch{font-size:12px;color:#b5c2be;width:100%;padding:9px 0 0;background:none;gap:7px}
+#netSwitch:before{content:'';width:6px;height:6px;background:#ad9f87;border-radius:50%}
+#netSwitch[aria-pressed=true]:before{background:#89c3a3}
+#voyage #netSwitch:hover{color:var(--gold)}
+#explore[aria-expanded=false][aria-pressed=true]{background:transparent;color:#bbc9c6}
+#voyage.landing{background:linear-gradient(128deg,#1b3035,#101f26)}
+@media(max-width:385px){#sources{flex-direction:column;gap:0;line-height:1.2;align-content:flex-start}aside{bottom:calc(var(--foot) + 45px)}}
+@media(max-height:740px){#voyage.landing div button{padding:4px 8px}#voyage.landing h3{margin-bottom:6px}}

@@ -1,59 +1,166 @@
 import index from './data/heights.json' with {type:'json'}
 import {bytes} from './core.mjs'
-import {atLevel,groundSpacing,lonLatToWorld} from './surface.mjs'
+import {atLevel,groundSpacing,lonLatToWorld,maxDemLevel,patchKeys,probeKeys} from './surface.mjs'
 
 const state=new WeakMap()
+// Dedicated workers may report online even when the tab is disconnected.
+const network=enabled=>({type:'online',enabled,connected:globalThis.navigator?.onLine!==false})
+const targetLevel=map=>Math.min(maxDemLevel,Math.max(6,state.get(map)?.tilted?Math.floor(map.getZoom()):Math.round(map.getZoom())+1))
+const tileId=({type,z,x,y})=>[type,z,x,y].join('/')
 export function terrainDensity(point){
   const [x,y]=lonLatToWorld(point)
   return Math.round(groundSpacing(atLevel(index,x,y),y))
 }
+export function terrainStatus(map){
+  const entry=state.get(map)
+  const {lng,lat}=map.getCenter()
+  const point=[lng,lat]
+  const online=!!entry?.online
+  const {pending,failed,ready}=entry??{}
+  const z=targetLevel(map)
+  const [,y]=lonLatToWorld(point)
+  const local=terrainDensity(point)
+  const spacing=online&&ready.has(probeKeys(point,z)[0])?Math.min(local,Math.round(groundSpacing(z,y))):local
+  return {online,pending:pending?.size??0,failed:failed?.size??0,spacing}
+}
+
+// A pitched map renders multiple shade and mesh zooms simultaneously.
+// Cover its footprint once with one shared grid, then invalidate the
+// actual protocol tile IDs, including variable-zoom horizon tiles.
+function viewport(map,tilted,level){
+  const keys=new Set()
+  if(map.getZoom()<5.15)return keys
+  const options={tileSize:tilted?512:256,minzoom:6,maxzoom:level,roundZoom:!tilted}
+  for(const {canonical:{x,y,z}} of map.coveringTiles(options)){
+    for(const key of patchKeys(z,x,y,level))if(!index[key])keys.add(key)
+  }
+  return keys
+}
+
 export function installRelief(gl,pack,scriptUrl,onError){
-  let worker,seq=0
-  const pending=new Map()
+  let worker,seq=0,entry
+  const jobs=new Map()
   function start(){
     worker=new Worker(scriptUrl('relief-worker'))
     worker.onmessage=({data:d})=>{
-      if(d.failed){
-        onError(Error('在线高程暂不可用，已回到离线地形。'),true);return
+      if(d.view!=null){entry?.progress(d);return}
+      // A wide viewport may outlive a decoded tile. Do not refresh it in a loop.
+      if(d.evicted){entry?.ready.delete(d.evicted);return}
+      const job=jobs.get(d.id)
+      if(!job){d.bitmap?.close();return}
+      jobs.delete(d.id)
+      job.detach()
+      if(d.error)job.reject(Error(d.error))
+      else{
+        if(job.message.online&&d.bitmap)entry?.rendered(job.message,d.missing)
+        job.resolve(d.bitmap??d.reading)
       }
-      const entry=pending.get(d.id)
-      if(!entry){d.bitmap?.close();return}
-      pending.delete(d.id)
-      if(d.error)entry.reject(Error(d.error))
-      else entry.resolve(d.reading??d.bitmap)
     }
     worker.onerror=e=>{
-      for(const entry of pending.values())entry.reject(Error(e.message))
-      pending.clear()
+      for(const job of jobs.values()){job.detach();job.reject(Error(e.message))}
+      jobs.clear()
+      onError(Error(e.message))
     }
     const data=bytes(pack('heights'))
     worker.postMessage({type:'init',pack:data,index},[data.buffer])
+    if(entry?.online)worker.postMessage(network(true))
   }
   function send(message,signal){
     if(!worker)start()
     const id=++seq
     return new Promise((resolve,reject)=>{
-      if(signal?.aborted)return reject(signal.reason)
-      pending.set(id,{resolve,reject})
-      signal?.addEventListener('abort',()=>{
-        if(!pending.delete(id))return
+      function abort(){
+        if(!jobs.delete(id))return
         worker.postMessage({type:'cancel',id})
-        reject(signal.reason)
-      },{once:true})
+        if(message.type==='probe')resolve(null)
+        else reject(signal.reason)
+      }
+      if(signal?.aborted)return reject(signal.reason)
+      jobs.set(id,{resolve,reject,message,detach:()=>signal?.removeEventListener('abort',abort)})
+      signal?.addEventListener('abort',abort,{once:true})
       worker.postMessage({...message,id})
     })
   }
   gl.addProtocol('model',async ({url},controller)=>{
     const [kind,z,x,y]=url.slice('model://'.length).split('/')
-    return {data:await send({type:kind.replace('world-',''),online:kind.startsWith('world-'),z:+z,x:+x,y:+y},controller?.signal)}
+    return {data:await send({type:kind.replace('world-',''),online:kind.startsWith('world-'),level:entry?.level,z:+z,x:+x,y:+y},controller?.signal)}
   })
   return map=>{
-    const entry={online:false,
-      query:point=>send({type:'probe',point,online:entry.online,z:Math.min(12,Math.max(6,Math.round(map.getZoom())+1))}),
-      toggle:enabled=>{if(enabled&&!worker)start();worker?.postMessage({type:'online',enabled});entry.online=enabled}
+    let view=0,timer,pointRequest
+    const stale=new Map()
+    const ready=new Set(),failed=new Set()
+    // Refresh only tiles that were actually drawn without a newly available
+    // sample. A local preview can complete after the first disk hits arrive.
+    function flush(){
+      clearTimeout(timer);timer=null
+      if(!entry.online||map.isMoving())return
+      const batches={model:[],mesh:[]}
+      const loaded={model:map.isSourceLoaded('model'),mesh:entry.tilted&&map.getSource('mesh')&&map.isSourceLoaded('mesh')}
+      for(const rec of stale.values()){
+        const {tile,missing}=rec
+        if(rec.refreshed===view)continue
+        if(tile.level===entry.level&&!missing.some(key=>ready.has(key)))continue
+        const source=tile.type==='mesh'?'mesh':'model'
+        if(!loaded[source])continue
+        rec.refreshed=view
+        batches[source].push(tile)
+      }
+      for(const [id,tiles] of Object.entries(batches))if(tiles.length)map.refreshTiles(id,tiles)
+    }
+    function schedule(){
+      if(!timer)timer=setTimeout(flush,220)
+    }
+    function watch(){
+      if(!entry.online)return
+      entry.level=targetLevel(map)
+      const keys=viewport(map,entry.tilted,entry.level)
+      entry.pending=keys
+      ready.clear();failed.clear()
+      view++
+      if(keys.size&&!worker)start()
+      worker?.postMessage({type:'view',view,keys:[...keys]})
+      map.fire('terrainstatus')
+    }
+    entry={online:false,tilted:false,ready,failed,pending:new Set(),
+      query(point){
+        pointRequest?.abort()
+        pointRequest=new AbortController()
+        return send({type:'probe',point,online:entry.online,z:targetLevel(map)},pointRequest.signal)
+      },
+      rendered(tile,missing){
+        const id=tileId(tile)
+        stale.delete(id)
+        if(entry.online){
+          stale.set(id,{tile,missing})
+          if(stale.size>768)stale.delete(stale.keys().next().value)
+          if(tile.level!==entry.level||missing.some(key=>ready.has(key)))schedule()
+        }
+      },
+      progress(d){
+        if(d.view!==view||!entry.pending.delete(d.key))return
+        if(d.available){ready.add(d.key);schedule()}
+        else failed.add(d.key)
+        map.fire('terrainstatus')
+      },
+      toggle(enabled){
+        pointRequest?.abort()
+        view++
+        entry.online=enabled
+        entry.pending.clear();stale.clear();ready.clear();failed.clear()
+        worker?.postMessage(network(enabled))
+        if(enabled)watch()
+        else map.fire('terrainstatus')
+      }
     }
     state.set(map,entry)
-    map.on('remove',()=>worker?.terminate())
+    map.on('moveend',watch)
+    map.on('idle',()=>{if(!timer)flush()})
+    map.on('remove',()=>{
+      clearTimeout(timer)
+      pointRequest?.abort()
+      worker?.terminate()
+      state.delete(map)
+    })
   }
 }
 export const probe=(map,pt)=>state.get(map).query(pt)
@@ -66,8 +173,9 @@ export function elevation(map,enabled){
   map.getSource('mesh')?.setTiles(urls(enabled,'mesh'))
 }
 export function tilt(map,enable){
+  state.get(map).tilted=enable
   if(enable){
-    if(!map.getSource('mesh'))map.addSource('mesh',{type:'raster-dem',tiles:urls(state.get(map).online,'mesh'),tileSize:256,minzoom:4,maxzoom:12,encoding:'terrarium'})
+    if(!map.getSource('mesh'))map.addSource('mesh',{type:'raster-dem',tiles:urls(state.get(map).online,'mesh'),tileSize:256,minzoom:4,maxzoom:maxDemLevel,encoding:'terrarium'})
     map.setTerrain({source:'mesh',exaggeration:1.65})
     map.easeTo({pitch:56,zoom:Math.max(7.8,map.getZoom()),duration:700})
   }else{

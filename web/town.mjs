@@ -1,10 +1,23 @@
 // Parametric map pieces, in model space. Buildings are illustrative. The
 // ground plane is tangent at the settlement marker, not a surveyed footprint.
+import places from './data/places.json' with {type:'json'}
+import {styleKey,titles} from './town-style.mjs'
+import {worldTown} from './town-world.mjs'
+
 const cache=new Map()
-export function townSize(place,year){
-  if(!place||year<1085||year>1103)return 0
-  if(['东京开封府','京兆府','凤翔府','兴元府'].includes(place.name))return 1
-  return place.kind==='城邑'&&!place.name.endsWith('镇')?(place.name.endsWith('州')?.8:.57):0
+const defaultYear=p=>Math.max(p?.from??-3000,Math.min(p?.to??2012,1100))
+export function townSize(place,year=defaultYear(place)){
+  if(!place?.name || !year || year<place.from || year>place.to || (place.kind && place.kind!=='城邑'))return 0
+  if(place.kind==='城邑'){
+    if(place.name.endsWith('府'))return 1
+    return place.name.endsWith('镇')?.46:place.name.endsWith('州')?.8:.57
+  }
+  if(place.name==='京兆府'||place.name==='东京开封府')return 1
+  return place.rank===3?.62:place.rank===2?.82:1
+}
+
+export function townStyle(place,year=defaultYear(place)){
+  return townSize(place,year)?titles[styleKey(place,year)]:''
 }
 
 function random(name){
@@ -22,7 +35,13 @@ const lime=['#634535','#ddc7a0','#947c60','#eed8b1']
 const turn=-.204
 const C=Math.cos(turn),S=Math.sin(turn)
 const point=(x,y,z)=>[x*C-y*S,x*S+y*C,z]
-export function townModel(name,major){
+export function townModel(place,major,year=defaultYear(place)){
+  if(typeof place==='string'){
+    const name=place
+    place=places.find(p=>p.name===name && p.from<=year && year<=p.to) || places.find(p=>p.name===name) || {name}
+  }
+  const {name}=place
+  const style=styleKey(place,year)
   const rand=random(name),ground=[],shadows=[],blocks=[]
   let batch=ground
   function group(x,y,order=0){
@@ -97,6 +116,12 @@ export function townModel(name,major){
     poly('#fed369',[x+.3,y,z+19],[x+8,y,z+17.1],[x+.3,y,z+17.5])
     box(x,y,z+20,1.5,1.5,1.7,gold)
   }
+  const finish=()=>ground.concat(shadows,...blocks.sort((a,b)=>a.order-b.order).map(b=>b.batch))
+  if(style!=='walled'){
+    worldTown(style,major,{quad,group,box,tree,shadow,hip,poly,rand,floor:()=>{batch=ground}})
+    return finish()
+  }
+
   // Outer moat, banks, main streets and causeways.
   for(const [offset,pal] of [[16,'#43372042'],[13,'#716b4385'],[10,'#426960'],[8,'#5b8980'],[4,'#c4a269'],[1,'#967e51'],[-3,'#c7ae7e']])
     quad(offset>14?3:0,offset>14?4:0,0,144+offset,108+offset,pal)
@@ -191,15 +216,17 @@ export function townModel(name,major){
       else tree((164+rand()*7)*sign,a*107,3+rand()*2)
     }
   }
-  return ground.concat(shadows,...blocks.sort((a,b)=>a.order-b.order).map(b=>b.batch))
+  return finish()
 }
 
-export function drawTown(ctx,place,size,x,y,zoom,pitch,viewport,factor){
-  let model=cache.get(place.name)
+export function drawTown(ctx,place,size,x,y,zoom,pitch,viewport,factor=1,year=defaultYear(place)){
+  if(!size)return 0
+  const key=styleKey(place,year)+'/'+place.name+'/'+(size>.7)
+  let model=cache.get(key)
   if(!model){
-    model=townModel(place.name,size>.7)
+    model=townModel(place,size>.7,year)
     if(cache.size>=5)cache.delete(cache.keys().next().value)
-    cache.set(place.name,model)
+    cache.set(key,model)
   }
   const scale=1.38*size*2**(zoom-13)*factor
   const cos=Math.cos(pitch*Math.PI/180),sin=Math.sin(pitch*Math.PI/180)

@@ -50,7 +50,7 @@ export function labelRenderer(map,canvas,s) {
     if(sizeModel&&x>-320&&x<W+320&&y>-280&&y<H+280){
       const pitch=map.getPitch()
       const factor=clamp(1+(y-H/2)*Math.tan(pitch*Math.PI/180)/(1.5*H),.45,1.6)
-      const depth=drawTown(ctx,p,sizeModel,x,y,zoom,pitch,H,factor)
+      const depth=drawTown(ctx,p,sizeModel,x,y,zoom,pitch,H,factor,s.year)
       const radius=220*sizeModel*2**(zoom-13)*factor
       const tagY=y-depth>90?y-depth:y+depth
       const width=p.name.length*8+9
@@ -118,7 +118,7 @@ export function labelRenderer(map,canvas,s) {
     }
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H)
     cx=map.getCenter().lng; hits=[];boxes=[]
-    for(const el of document.querySelectorAll('header, footer, aside:not([hidden]), #compareBar:not([hidden]), #restore:not([hidden]), #compass, .rail, #credit, #osm:not([hidden]), #measure')){
+    for(const el of document.querySelectorAll('header, footer, aside:not([hidden]), #compareBar:not([hidden]), #restore:not([hidden]), #compass, .rail, #sources, #measure')){
       const {x,y,width:w,height:h}=el.getBoundingClientRect()
       boxes.push([x+w/2,y+h/2,w/2+4,h/2+3])
     }
@@ -130,7 +130,11 @@ export function labelRenderer(map,canvas,s) {
       for(let i=tech.length-1;i>=0;i--) if(tech[i].year<=s.year&&s.tech!==tech[i]&&(!techMode||s.category==='全部'||s.category===tech[i].category))symbol(tech[i],false)
     }
     if(activeCity&&!techMode)city(s.city,true)
-    if(!activeCity&&!s.tech&&s.mode!=='grid')marker(s.point)
+    if(!activeCity&&!s.tech&&s.mode!=='grid'){
+      marker(s.point)
+      const pt=toScreen(s.point)
+      boxes.push([pt.x,pt.y,17,17])
+    }
     if(s.opts.regions&&s.mode!=='terrain'&&s.mode!=='grid'){
       const used=new Set()
       for(const item of s.snap.labels) {
@@ -177,7 +181,44 @@ export function labelRenderer(map,canvas,s) {
         if(natural?s.opts.sea:s.opts.cities)city(p)
       }
     }
-    if(s.opts.water&&z>=7){
+    if(s.vista?.at===s.point&&!activeCity&&s.opts.sea&&s.mode!=='grid'){
+      const {x,y}=toScreen(s.point)
+      const w=9*s.vista.name.length+3
+      if(fit(x,y-35,w,12))caption(s.vista.name,x,y-35,'bold 17px '+fontSerif,'#fff4c7','#30261d',4)
+    }
+    if(s.live?.phase==='ready'&&s.opts.water){
+      const taken=new Set(places.filter(p=>containsYear(p,s.year)).map(p=>p.name))
+      if(s.vista?.at===s.point)taken.add(s.vista.name)
+      let peakCount=0
+      const limit=Math.max(3,Math.floor((W-150)*H/81000))
+      const focus=toScreen(s.point)
+      for(const p of s.live.labels){
+        if(taken.has(p.name))continue
+        const {x,y}=toScreen(p.at),name=p.name
+        const peak=p.kind==='peaks',settlement=p.kind==='places'
+        if(peak&&!s.opts.sea||settlement&&!s.opts.modern)continue
+        const font=(peak?'600 12px ':settlement?'12px ':'bold 13px ')+sans
+        ctx.font=font
+        const half=ctx.measureText(name).width*.5+8
+        if(peak||settlement){
+          if(peak&&(peakCount>=limit||Math.hypot(x-focus.x,y-focus.y)<85))continue
+          if(!fit(x,y-10,half+(peak?38:17),peak?30:21))continue
+          if(peak)peakCount++
+          caption(peak?'△ '+name:name,x,y-10,font,peak?'#f3eddb':'#bcf1ed','#182723cf',3)
+        }else{
+          let angle=0
+          if(p.before){
+            const a=toScreen(p.before),b=toScreen(p.after)
+            angle=Math.atan2(b.y-a.y,b.x-a.x)
+            if(Math.abs(angle)>Math.PI/2)angle+=Math.PI
+          }
+          if(!fit(x,y,half,12+Math.abs(Math.sin(angle))*half))continue
+          ctx.save();ctx.translate(x,y);ctx.rotate(angle)
+          caption(name,0,0,font,'#185168','#f2edd8',3.3)
+          ctx.restore()
+        }
+      }
+    }else if(s.opts.water&&z>=7){
       const used=new Set()
       for(const p of riverLabels){
         if(z<5.7+p.rank*.83||used.has(p.name))continue

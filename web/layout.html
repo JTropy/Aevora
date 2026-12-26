@@ -9,7 +9,7 @@
   <main id="map" aria-label="世界地图"></main><div id="shade"></div>
   <canvas id="labels" aria-hidden="true"></canvas>
   <header>
-    <div class="brand"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><path d="M2 12 23 2l21 10v21L23 44 2 33Z"/><circle cx="28" cy="13" r="4" fill="currentColor" stroke="none"/><path d="m2 29 8-7 4 2 6-12 10 14 5-7 9 10M4 33l9-3 7-12 6 9 4 1 5-4 7 9M11 36l11-5 12 3m-19 4 7-3 8 2"/></svg><h1>山河纪</h1><div class="scope" aria-label="历史地图范围"><button data-scope="world">全球</button><button data-scope="east" aria-pressed="true">中国</button><button id="guanzhong" title="定位关中近景">关中</button></div></div>
+    <div class="brand"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><path d="M2 12 23 2l21 10v21L23 44 2 33Z"/><circle cx="28" cy="13" r="4" fill="currentColor" stroke="none"/><path d="m2 29 8-7 4 2 6-12 10 14 5-7 9 10M4 33l9-3 7-12 6 9 4 1 5-4 7 9M11 36l11-5 12 3m-19 4 7-3 8 2"/></svg><h1>山河纪</h1><div class="scope" aria-label="历史地图范围"><button data-scope="world">全球</button><button data-scope="east" aria-pressed="true">中国</button><button id="explore" aria-expanded="false" aria-controls="voyage" title="全球近景">近景</button></div></div>
     <nav aria-label="地图模式">
       <button data-mode="country" aria-pressed="true"><i data-icon="flag"></i>疆域</button>
       <button data-mode="terrain"><i data-icon="hills"></i>地形</button>
@@ -23,8 +23,15 @@
     </div>
   </header>
   <section id="results" class="popup" hidden>
-    <div class="input"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" placeholder="搜地区、城邑或技术" aria-label="搜索所有年代"><button data-action="dismiss" aria-label="关闭搜索"><i data-icon="x"></i></button></div>
+    <div class="input"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" placeholder="地点、技术或经度，纬度" aria-label="搜索所有年代"><button data-action="dismiss" aria-label="关闭搜索"><i data-icon="x"></i></button></div>
     <div id="list"></div>
+  </section>
+  <section id="voyage" class="popup" hidden>
+    <h3>全球近景</h3><div id="vistaList"></div>
+    <h3>城市模型</h3><div id="stopList"></div>
+    <button id="guanzhong">北宋关中</button>
+    <button data-action="coordinates">输入经纬度</button>
+    <button id="netSwitch"></button>
   </section>
   <section id="options" class="popup" hidden>
     <h3>显示图层</h3>
@@ -35,8 +42,11 @@
     <label><input type="checkbox" data-layer="sea" checked>自然地名</label>
     <label><input type="checkbox" data-layer="tech">技术记录</label>
     <label><input type="checkbox" data-layer="district" checked>中国一级政区</label>
-    <label><input type="checkbox" data-layer="dem">全球精细地形（联网）</label>
-    <p class="caption">地形模型已随地图离线提供。开启后从 AWS 补充当前视野缺少的高程数据。</p>
+    <label><input type="checkbox" data-layer="dem" checked>全球精细地图（联网）</label>
+    <label><input type="checkbox" data-layer="modern">现代聚落名</label>
+    <p class="caption">近景按视野读取高程与现代河网。现代聚落名用浅青色标注，需开启水系和联网。</p>
+    <p id="coverage" class="caption"></p>
+    <button id="clearTerrain">清除高程缓存</button>
   </section>
   <aside id="panel" hidden></aside>
   <button id="restore" class="glass" title="展开选中地点" hidden><i data-icon="book"></i>地点详情</button>
@@ -53,6 +63,7 @@
   <div id="hint" class="glass" hidden></div>
   <div id="measure"><span id="resolution"></span><span id="loc"></span><span id="scale"></span></div>
   <div id="sources">
+  <a id="omt" href="https://openmaptiles.org/" target="_blank" rel="noreferrer" hidden>© OpenMapTiles</a>
   <a id="osm" href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank" hidden>© OpenStreetMap contributors</a>
   <button id="credit">疆域示意　Natural Earth / Ourednik</button>
   </div>
@@ -86,17 +97,18 @@
     <h3>浏览地图</h3>
     <p>拖动地图或滚轮缩放，点选位置查看当地沿革。按左右键切换有图的年份，空格播放或暂停。点击年份可输入任意一年，公元前用“前”或负号表示。</p>
     <p>全球和中国使用不同底图。中国分为 233 期，从公元前 403 年到 1948 年，覆盖范围随时期变化。世界各地的对照请用全球视图。时间轴按有图的年份等距排列。对照时白色虚线为固定参考年的疆界，彩色区域随时间轴变化。地块模式中，放大会展开更小的网格。</p>
-    <p>点击关中可查看局部细图。点击 3D 或按 T 倾斜视角，再点一次俯视。山体垂直放大 1.65 倍。放大到近景可查看中心点的离线高程采样间距。关中历史地名主要按 1085–1103 年绘制，来自《元丰九域志》《宋史》和地方志等，点选查看出处。</p>
+    <p>点「近景」可跨洲跳转。搜索框支持十进制度，按经度、纬度输入，例如 12.49, 41.89。西经与南纬取负值。点击 3D 或按 T 倾斜视角，再点一次俯视。山体垂直放大 1.65 倍。放大到近景可查看中心点的离线高程采样间距。关中历史地名主要按 1085–1103 年绘制，来自《元丰九域志》《宋史》和地方志等，点选查看出处。</p>
     <h3>如何读图</h3>
-    <p>山体由现代高程网格计算，地表纹理用于区分平原与山坡。高程和坡度为所选坐标的采样估算。纹理不代表真实田界或林地，网格细度随地点变化。近看部分北宋城邑可见游戏模型，城墙、街坊、建筑与树木均为示意。政区线仅做平滑显示，沿革查询仍使用原始面。</p>
+    <p>山体由现代高程网格计算，地表纹理用于区分平原与山坡。高程和坡度为所选坐标的采样估算。纹理不代表真实田界或林地，网格细度随地点变化。近看历史城邑可见按地区和时代变化的游戏模型，城墙、街坊、建筑与树木均为示意。政区线仅做平滑显示，沿革查询仍使用原始面。</p>
     <p>疆域仅作示意。早期混合政权、文化与人群分布，可能重叠。虚线也用于标识推测的文化区。无色处可能缺少记录，不能推定无人居住。部分年代有明显错置，已知冲突做了标记，尚未逐区校勘。地点与轮廓可能不完全吻合。</p>
     <p>地形水系取自现代测绘。技术按实物、文献或工程的代表地点与时间标出，不能据此推断发明权或传遍整个区域。地块为现代数学网格。地图没有审图号，仅供本地研究和游戏原型使用。</p>
     <h3>数据与许可</h3>
     <p>中国视图使用<a href="https://github.com/DeanChensj/jiangshan-map/blob/42da477e41883c320f02c636edbacbed5597b651/data/atlas/README.md" target="_blank" rel="noreferrer">江山时序 Jiangshan Atlas</a> 的政权轮廓和一级政区。© 2026 DeanChensj。原作者根据全球历史地图和史籍重绘，GPL-3.0。未收录受限的郡州府图层。</p>
+    <p>全球精细地图默认联网。放大时向 AWS 和 <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> 请求当前区域的图块。高程缓存上限 128 MiB，河网仅使用浏览器正常缓存。图层中可关闭联网。全球现代水系、地表和参照地名来自 <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">© OpenMapTiles</a>，<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>。水系或高程缺失时可显示粗图。</p>
     <p>关中现代河网来自 <a href="https://download.geofabrik.de/asia/china/shaanxi.html" target="_blank" rel="noreferrer">Geofabrik 陕西 2026-01-01 快照</a>，<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>，按 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a> 单独封装。水系标注均为现代参照。</p>
     <p>离线高程与可选的全球精细地形取自 <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">Terrain Tiles</a>，Mapzen / AWS，SRTM、GMTED2010 等，提供方详见许可原文。2026-12-26 取数。</p>
     <p><a href="https://github.com/aourednik/historical-basemaps/tree/2bc211ee968eef5706857a171e68c199ae47c80f" target="_blank" rel="noreferrer">André Ourednik 历史地图</a>，GPL-3.0，保留来源并整理字段、标签与几何。
-    <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> 地形与水系。
+    <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> 地形、水系和全球地表色调。
     <a href="https://github.com/maplibre/maplibre-gl-js" target="_blank" rel="noreferrer">MapLibre GL JS</a> 和 <a href="https://github.com/uber/h3-js" target="_blank" rel="noreferrer">H3</a>。</p>
     <details><summary>第三方许可原文</summary><pre id="licenses"></pre></details>
   </dialog>

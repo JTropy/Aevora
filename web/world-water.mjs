@@ -2,7 +2,7 @@
 // service worker or persistent tile store. Each request originates in MapLibre.
 const host='https://tiles.openfreemap.org'
 const source='landscape'
-const baseWater=['waters','rivers','bank','streams','stream-bank']
+const baseWater=['tributaries','waters','rivers','bank','streams','stream-bank']
 const shore=['shelf','littoral','shore']
 const ramp=(...stops)=>['interpolate',['linear'],['zoom'],...stops]
 const cls=['get','class']

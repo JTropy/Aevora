@@ -2,6 +2,8 @@ import index from './data/heights.json' with {type:'json'}
 import {bytes} from './core.mjs'
 import {atLevel,groundSpacing,lonLatToWorld,maxDemLevel,patchKeys,probeKeys} from './surface.mjs'
 
+import {block,sheets} from './offline.mjs'
+for(const key of sheets.land?.keys||[])index[key]??='disk'
 const state=new WeakMap()
 // Dedicated workers may report online even when the tab is disconnected.
 const network=enabled=>({type:'online',enabled,connected:globalThis.navigator?.onLine!==false})
@@ -43,6 +45,11 @@ export function installRelief(gl,pack,scriptUrl,onError){
   function start(){
     worker=new Worker(scriptUrl('relief-worker'))
     worker.onmessage=({data:d})=>{
+      if(d.disk){
+        block('land',d.disk).then(tile=>worker.postMessage({disk:d.disk,tile},tile?[tile.buffer]:[]))
+          .catch(()=>worker.postMessage({disk:d.disk}))
+        return
+      }
       if(d.view!=null){entry?.progress(d);return}
       // A wide viewport may outlive a decoded tile. Do not refresh it in a loop.
       if(d.evicted){entry?.ready.delete(d.evicted);return}

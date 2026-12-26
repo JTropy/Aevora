@@ -3,7 +3,13 @@ import {reliefRenderer} from './paint.mjs'
 import {downloads} from './highlands.mjs'
 
 let model,paint,mesh,base,remote
-const queue=new Map()
+const queue=new Map(),disk=new Map()
+function fromDisk(key){
+  return new Promise((resolve,reject)=>{
+    if(!disk.has(key)){disk.set(key,[]);postMessage({disk:key})}
+    disk.get(key).push({resolve,reject})
+  })
+}
 let active=0
 
 function online(enabled,connected){
@@ -12,7 +18,7 @@ function online(enabled,connected){
   remote=null
   if(enabled){
     const io=downloads({connected,onEvict:evicted=>postMessage({evicted})})
-    remote={io,terrain:heightStore(base.index,base.pack,io.tiles)}
+    remote={io,terrain:heightStore(base.index,base.pack,io.tiles,fromDisk)}
   }
 }
 
@@ -84,7 +90,12 @@ function pump(){
 }
 
 self.onmessage=({data:d})=>{
-  if(d.type==='init'){base=d;model=heightStore(d.index,d.pack);return}
+  if(d.disk){
+    for(const p of disk.get(d.disk)||[])d.tile?p.resolve(d.tile):p.reject(Error('离线高程缺失 '+d.disk))
+    disk.delete(d.disk)
+    return
+  }
+  if(d.type==='init'){base=d;model=heightStore(d.index,d.pack,null,fromDisk);return}
   if(d.type==='online'){online(d.enabled,d.connected);return}
   if(d.type==='view'){watch(d);return}
   if(d.type==='cancel'){

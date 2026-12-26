@@ -83,13 +83,13 @@ async function downsample(plan,heights,detail,dim){
 
 // Decode only tiles touching the requested footprint, including the halo for
 // finite differences. Blend border strips into the next coarser available level.
-export function heightStore(index,pack,tilesOnline){
+export function heightStore(index,pack,tilesOnline,fromDisk){
   const cache=new Map()
   function load(key){
     const local=index[key]
     if(!local)return tilesOnline.get(key)
     let task=cache.get(key)
-    if(!task)task=decodeHeights(pack.subarray(local[0],local[0]+local[1]))
+    if(!task)task=local==='disk'?fromDisk(key).then(decodeHeights):decodeHeights(pack.subarray(local[0],local[0]+local[1]))
     else cache.delete(key)
     cache.set(key,task)
     if(cache.size>192)cache.delete(cache.keys().next().value)

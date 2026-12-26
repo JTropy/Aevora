@@ -2,7 +2,7 @@
 
 Aevora 是一款以全球五千年历史为背景的战棋模拟游戏。2026 年 12 月 26 日正式立项，当前可体验交互地图原型，涵盖地形、城邑、政权疆域和技术变迁。完整战棋玩法尚在规划中。
 
-已在 macOS 的 Google Chrome 验证。打开本目录的 [Aevora.html](Aevora.html) 即可浏览，或双击 [打开Aevora.command](打开Aevora.command)。总览和历史图可以离线使用。默认打开全球精细地图，放大后按需请求 AWS 高程与 OpenFreeMap 矢量地图。可在图层里关闭联网。
+已在 macOS 的 Google Chrome 验证。打开本目录的 [Aevora.html](Aevora.html) 即可浏览，或双击 [打开Aevora.command](打开Aevora.command)。默认离线启动。请把 [全球离线包](docs/全球离线包.md) `AtlasData/` 与 HTML 放在一起。手动开启联网精细地图后才会按视野请求 AWS 高程与 OpenFreeMap 矢量地图。
 
 ![Aevora 全球地图](docs/Aevora.jpg)
 

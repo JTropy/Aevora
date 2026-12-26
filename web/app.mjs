@@ -12,12 +12,13 @@ import points from './data/point-history.json' with {type:'json'}
 import courts from './data/courts.json' with {type:'json'}
 
 const $=id=>document.getElementById(id)
+import {sheets} from './offline.mjs'
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const decode=id=>new TextDecoder().decode(bytes(pack(id)))
 const catalog=JSON.parse(decode('catalog'))
 const start=[114.35,34.8]
 const s={east:true,year:1100,point:start,city:places.find(p=>p.name==='东京开封府'),tech:null,mode:'country',
-  opts:{regions:true,cities:true,towns:true,water:true,sea:true,tech:false,district:true,modern:false,dem:!location.hash.includes('offline')},snap:null,tab:'main',base:null,category:'全部'}
+  opts:{regions:true,cities:true,towns:true,water:true,sea:true,tech:false,district:true,modern:false,dem:false},snap:null,tab:'main',base:null,category:'全部'}
 let map,draw,pick,selected=null,request=0,compareId=0,playing=false,speed=1,timer,worker,job=0,results=[]
 let axis=eastYears(),targetMap=null
 const worldView=()=>({center:[10,18],zoom:Math.max(.5,Math.log2(innerWidth/512)-.055)})
@@ -108,8 +109,8 @@ function updateScale(){
   const {spacing,pending,failed}=terrainStatus(map)
   const step=Math.round(spacing||terrainDensity([lng,lat]))
   const value=step<1000?step+' 米':(step/1000).toFixed(1)+' 千米'
-  const detail=(pending?'地形加载中':failed?'部分低精度':step>=1000?'粗略地形':'中心网格')+' '+value
-  const river=water==='error'?'基础河网':water==='loading'?'河网加载中':water==='ready'?'精细河网':''
+  const detail=(pending?'地形加载中':failed?'部分低精度':step>=3000?'粗略地形':'中心网格')+' '+value
+  const river=water==='error'?'基础河网':water==='loading'?'河网加载中':water==='ready'?'精细河网':sheets.water&&s.opts.water&&map.getZoom()>=8?'离线河网':''
   $('resolution').textContent=map.getZoom()<5.7?'':[detail,river].filter(Boolean).join('　')
   $('resolution').dataset.water=water
   $('resolution').dataset.spacing=step
@@ -222,7 +223,7 @@ function survey(){
     if(!rec||!target.isConnected||k!==lastReading||map.getZoom()<5.65)return
     const {spacing,altitude,slope}=rec
     if(altitude<0){target.replaceChildren();return}
-    target.innerHTML=`<section><div><small>点位高程</small><b>约 ${altitude} 米</b></div><div><small>局部坡度</small><b>${slope}°</b></div></section><p>现代测绘　采样间距约 ${spacing} 米</p>`
+    target.innerHTML=`<section><div><small>点位高程</small><b>约 ${altitude} 米</b></div><div><small>局部坡度</small><b>${slope}°</b></div></section><p>${rec.level<=7&&sheets.land?'离线网格约 '+spacing+' 米　原图 1 角分':'现代测绘　采样间距约 '+spacing+' 米'}</p>`
     if(spacing>=1000&&!s.opts.dem)target.innerHTML+=`<button class="summit" data-action="detail">${icon('hills')}加载精细地形（联网）</button>`
   }).catch(error)
 }
@@ -676,6 +677,7 @@ async function init(){
     $('restore').hidden=true
   }
   $('boot').hidden=true
+  if(!sheets.land||!sheets.water)note('未找到完整 AtlasData，当前使用内置地图',6500)
   $('atlas').dataset.ready='true'
   if(location.hash==='#peak')mountain()
 }

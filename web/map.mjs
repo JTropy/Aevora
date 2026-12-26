@@ -1,3 +1,4 @@
+import {flow,sheets} from './offline.mjs'
 import * as gl from './lib/maplibre-gl.mjs'
 import {bytes,fc,unzip,identity,regions,years,east} from './core.mjs'
 import ocean from './data/ocean.json' with {type:'json'}
@@ -59,6 +60,7 @@ export async function createMap(center,zoom,onError) {
     const [off,n]=table[path.join('/')]
     return {data:base.buffer.slice(off,off+n)}
   })
+  gl.addProtocol('rivers',flow)
   const attach=installRelief(gl,pack,scriptUrl,onError)
   const riverColor='#397586'
   const ink='#352c21'
@@ -69,6 +71,7 @@ export async function createMap(center,zoom,onError) {
     style:{version:8,transition:{duration:140,delay:0},sources:{
       relief:tiles('relief'),coast:{...geo(),tolerance:.12},outlines:{...geo(),tolerance:.05},
       model:{type:'raster',tiles:['model://shade/{z}/{x}/{y}'],tileSize:256,minzoom:6,maxzoom:14},
+      basin:{type:'vector',tiles:['rivers://{z}/{x}/{y}'],minzoom:8,maxzoom:8},
       now:geo(),past:geo(),hex:geo(),water:geo(),streams:{...geo(),tolerance:.075},ocean:tiles('ocean'),district:geo()
     },layers:[
       {id:'sea',type:'background',paint:{'background-color':'#244451'}},
@@ -82,9 +85,13 @@ export async function createMap(center,zoom,onError) {
       {id:'districts',type:'line',source:'outlines',minzoom:3.5,layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#493122','line-width':ramp(3.5,.42,6,1.12,9,1.65),'line-opacity':ramp(3.5,.12,4.6,.46,6.5,.92),'line-dasharray':[5,3]}},
       {id:'waters',type:'fill',source:'water',filter:['==',['geometry-type'],'Polygon'],
         paint:{'fill-color':'#4f8397','fill-opacity':.88}},
-      {id:'bank',type:'line',source:'water',minzoom:6,layout:{'line-join':'round','line-cap':'round'},filter:['==',['geometry-type'],'LineString'],
+      {id:'tributaries',type:'line',source:'basin','source-layer':'flow',minzoom:8,
+        layout:{'line-join':'round','line-cap':'round'},
+        paint:{'line-color':'#30657a','line-opacity':ramp(8,['match',['get','size'],0,.02,1,.25,.94],9,['match',['get','size'],0,.18,1,.58,.96],12,.92),
+          'line-width':ramp(8,['match',['get','size'],0,.45,1,.7,2],10,['match',['get','size'],0,.85,1,1.6,4.2],13,['match',['get','size'],0,1.3,1,3,8])}},
+      {id:'bank',...sheets.water?{maxzoom:8}:{},type:'line',source:'water',minzoom:6,layout:{'line-join':'round','line-cap':'round'},filter:['==',['geometry-type'],'LineString'],
         paint:{'line-color':'#ede4b6','line-opacity':ramp(6,0,8,.72),'line-width':ramp(6,2.5,9,4.9,13,10)}},
-      {id:'rivers',type:'line',source:'water',layout:{'line-join':'round','line-cap':'round'},filter:['==',['geometry-type'],'LineString'],
+      {id:'rivers',...sheets.water?{maxzoom:8}:{},type:'line',source:'water',layout:{'line-join':'round','line-cap':'round'},filter:['==',['geometry-type'],'LineString'],
         paint:{'line-color':riverColor,'line-opacity':ramp(2,.22,4,.7,7,.9),'line-width':ramp(2,.25,5,['case',['<',['get','rank'],4],1.25,.55],8,['case',['<',['get','rank'],4],3.4,2.4],13,['case',['<',['get','rank'],4],9,6])}},
       ...hydrology,
       {id:'shadow',type:'line',source:'now',filter:['==',['get','level'],2],paint:{'line-color':ink,'line-width':ramp(1,2,5,5,8,9),'line-blur':3,'line-opacity':.52}},

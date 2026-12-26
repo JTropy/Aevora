@@ -161,7 +161,7 @@ try {
   // The default global entry and the manual coordinate path must also
   // work when the browser is offline. No live downloads in this test.
   await page.setViewportSize({width:1366,height:820})
-  await page.goto(new URL('../Aevora.html#world-offline',import.meta.url).href)
+  await page.goto(new URL('../Aevora.html',import.meta.url).href)
   await page.reload()
   await el('#atlas[data-ready=true]').waitFor()
   assert.equal(await el('#explore').getAttribute('aria-expanded'),'true')

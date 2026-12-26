@@ -1,5 +1,5 @@
 import {build} from 'esbuild'
-import {readFileSync as read, writeFileSync, renameSync, mkdirSync} from 'node:fs'
+import {existsSync,readFileSync as read, writeFileSync, renameSync, mkdirSync} from 'node:fs'
 import years from '../web/data/history/index.json' with {type:'json'}
 import {gunzipSync} from 'node:zlib'
 import east from '../web/data/east/index.json' with {type:'json'}
@@ -57,9 +57,19 @@ embed('relief',read('web/data/relief.bin'))
 embed('past',await compile('past'))
 embed('heights',read('web/data/heights.bin'))
 embed('relief-worker',await compile('relief-worker'))
-embed('licenses',['web/lib/LICENSE.txt','web/lib/Terrain-Tiles.md','node_modules/h3-js/NOTICE','node_modules/h3-js/LICENSE','web/data/history/LICENSE','web/data/east/LICENSE'].map(file).join('\n\n'))
+embed('licenses',['web/lib/HydroSHEDS.txt','web/lib/LICENSE.txt','web/lib/Terrain-Tiles.md','node_modules/h3-js/NOTICE','node_modules/h3-js/LICENSE','web/data/history/LICENSE','web/data/east/LICENSE'].map(file).join('\n\n'))
 const app=Buffer.from(await compile('app')).toString('utf8').replace(/<\/script/gi,'<\\/script')
-const html=file('web/layout.html').replace('/* STYLE */',()=>file('web/lib/maplibre-gl.css')+'\n'+file('web/ui.css'))
+const offline={}
+for(const kind of ['land','water']){
+  const path='AtlasData/'+kind+'.json'
+  if(existsSync(path))offline[kind]=JSON.parse(file(path))
+}
+let directory=''
+if(Object.keys(offline).length){
+  writeFileSync('AtlasData/index.js','window.AevoraSheets='+JSON.stringify(offline)+'\n')
+  directory='<script id="offline-index" src="AtlasData/index.js"></script>'
+}
+const html=file('web/layout.html').replace('<!-- INDEX -->',()=>directory).replace('/* STYLE */',()=>file('web/lib/maplibre-gl.css')+'\n'+file('web/ui.css'))
   .replace('/* APP */',()=>app).replace('<!-- PACK -->',()=>chunks.join('\n'))
 mkdirSync('.work',{recursive:true})
 writeFileSync('.work/atlas.part',html)

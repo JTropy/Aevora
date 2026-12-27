@@ -66,14 +66,15 @@ export function waterways(data){
 const rank=['get','rank']
 const byRank=(a,b,c,d)=>['step',rank,a,4,b,6,c,8,d]
 const levels=(...v)=>['interpolate',['linear'],['zoom'],...v]
+// From here on the live ground in land/ draws the water itself.
 const line={source:'streams',type:'line',layout:{'line-cap':'round','line-join':'round'}}
 export const hydrology=[
   {...line,id:'stream-bank',minzoom:6,paint:{
     'line-width':levels(6,1,8,byRank(4.5,2.4,1.5,.75),11,byRank(9,5.5,3,2),13,byRank(24,12,6,3.5)),
     'line-color':'#f7edc2',
-    'line-opacity':levels(6,0,8,byRank(.86,.38,.14,0),11,byRank(.95,.65,.46,.25))}},
+    'line-opacity':levels(6,0,8,byRank(.86,.38,.14,0),10.1,byRank(.92,.57,.36,.17),10.9,0)}},
   {...line,id:'streams',paint:{
     'line-color':byRank('#2a718e','#377d92','#3b7786','#467e89'),
     'line-width':levels(3,.5,6,byRank(1.35,.8,.45,0),8,byRank(2.9,1.42,.92,.4),11,byRank(7,3.7,2,1.1),13,byRank(20,9,4.5,2.2)),
-    'line-opacity':levels(3,byRank(.5,0,0,0),6,byRank(.94,.42,0,0),8,byRank(1,.88,.66,0),10,byRank(1,.94,.92,.63),12,1)}}
+    'line-opacity':levels(3,byRank(.5,0,0,0),6,byRank(.94,.42,0,0),8,byRank(1,.88,.66,0),10.1,byRank(1,.94,.92,.63),10.9,0)}}
 ]

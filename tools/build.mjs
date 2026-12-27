@@ -1,4 +1,5 @@
 import {build} from 'esbuild'
+import {readMods,bundleMods} from './mods.mjs'
 import {existsSync,readFileSync as read, writeFileSync, renameSync, mkdirSync} from 'node:fs'
 import years from '../web/data/history/index.json' with {type:'json'}
 import {gunzipSync} from 'node:zlib'
@@ -9,7 +10,12 @@ import {regions,mapKey} from '../web/core.mjs'
 
 // The delivered HTML runs offline from file: with no localhost daemon or network cache.
 const file = name=>read(name,'utf8')
-const compile = async name=>(await build({entryPoints:['web/'+name+'.mjs'],bundle:true,loader:{'.bin':'binary'},format:'esm',target:'chrome120',platform:'browser',write:false,minify:true,legalComments:'inline'})).outputFiles[0].contents
+// `--also <folder>` adds mods from elsewhere and `--out <file>` names the page;
+// the check of the mods uses both.
+const option=k=>{const i=process.argv.indexOf(k);return i>0?process.argv[i+1]:null},OUT=option('--out')??'Aevora.html'
+const {list,status,faults}=readMods(['mods',option('--also')].filter(Boolean))
+if(faults.length){console.error('模组有问题\n　'+faults.join('\n　'));process.exit(1)}
+const compile = async name=>(await build({plugins:[bundleMods(list,status)],entryPoints:['web/'+name+'.mjs'],bundle:true,loader:{'.bin':'binary'},format:'esm',target:'chrome120',platform:'browser',write:false,minify:true,legalComments:'inline'})).outputFiles[0].contents
 const chunks=[]
 function embed(key,buf){
   chunks.push(`<script id="data-${key}" type="application/octet-stream">${Buffer.from(buf).toString('base64')}</script>`)
@@ -71,8 +77,11 @@ if(Object.keys(offline).length){
 }
 if(existsSync('AtlasData/coverage.js'))directory+='<script src="AtlasData/coverage.js"></script>'
 const html=file('web/layout.html').replace('<!-- INDEX -->',()=>directory).replace('/* STYLE */',()=>file('web/lib/maplibre-gl.css')+'\n'+file('web/ui.css'))
+  .replace('href="aevora.png"',()=>`href="data:image/png;base64,${read('web/aevora.png').toString('base64')}"`)
+  .replace('href="aevora.svg"',()=>`href="data:image/svg+xml;base64,${read('web/aevora.svg').toString('base64')}"`)
   .replace('/* APP */',()=>app).replace('<!-- PACK -->',()=>chunks.join('\n'))
 mkdirSync('.work',{recursive:true})
-writeFileSync('.work/atlas.part',html)
-renameSync('.work/atlas.part','Aevora.html')
-console.log('Aevora.html',years.length,'期全球地图',east.length,'期中国地图',Math.round(Buffer.byteLength(html)/1048576),'MiB')
+const PART='.work/atlas'+process.pid+'.part'
+writeFileSync(PART,html)
+renameSync(PART,OUT)
+console.log(OUT,years.length,'期全球地图',east.length,'期中国地图',Math.round(Buffer.byteLength(html)/1048576),'MiB')

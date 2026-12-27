@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { gunzipSync } from 'node:zlib'
-import { districtLines, waterLines } from '../web/lines.mjs'
+import { districtLines, territoryPolygons, waterLines } from '../web/lines.mjs'
 
 const fixture = async name => JSON.parse(gunzipSync(await readFile(new URL('../web/data/'+name+'.json.gz',import.meta.url))))
 const feature = (type,coordinates,properties={}) => ({type:'Feature',geometry:{type,coordinates},properties})
@@ -84,4 +84,46 @@ test('河流转弯平滑，支流汇合点与起止点不动，水面及属性�
   assert.ok(line.some(p=>same(p,[.1,.1])))
   assert.ok(!line.some(p=>same(p,[.1,0])))
   assert.ok(nearest([.1,0],line)<.006)
+})
+
+test('疆域显示平滑：相邻政权共边完全重合、三岔口固定、长直边与尖角自然过渡',()=>{
+  const a=feature('Polygon',[[[0,0],[4,0],[4,4],[0,4],[0,0]]],{NAME:'A',BORDERPRECISION:1})
+  const b=feature('Polygon',[[[4,0],[8,0],[8,4],[4,4],[4,0]]],{NAME:'B',BORDERPRECISION:1})
+  const c=feature('Polygon',[[[0,4],[4,4],[8,4],[4,7],[0,4]]],{NAME:'C',BORDERPRECISION:1})
+  const data=fc([a,b,c]), before=structuredClone(data)
+  const out=territoryPolygons(data)
+  assert.deepEqual(data,before)
+  const [ra,rb,rc]=out.features.map(f=>f.geometry.coordinates[0])
+  // 三岔口 [4,4] 在三个面中保持精确固定
+  for(const ring of [ra,rb,rc]) assert.ok(ring.some(p=>same(p,[4,4])))
+  // A 与 B 的共享边（[4,0] -> [4,4]）在两个多边形中逐点逆序完全一致
+  const sliceBetween=(ring,from,to)=>{
+    const pts=ring.slice(0,-1), i=pts.findIndex(p=>same(p,from)), j=pts.findIndex(p=>same(p,to))
+    const seg=[]
+    for(let k=i;;k=(k+1)%pts.length){seg.push(pts[k]);if(k===j)break}
+    return seg
+  }
+  const abA=sliceBetween(ra,[4,0],[4,4])
+  const abB=sliceBetween(rb,[4,4],[4,0]).reverse()
+  assert.deepEqual(abA,abB)
+  assert.ok(abA.length>2)
+  // C 顶部的尖角 [4,7] 已被圆角柔化，不再保留原尖点
+  assert.ok(!rc.some(p=>same(p,[4,7])))
+})
+
+test('疆域显示平滑：现代精确国界(BP=3)与精细短边保持原样，800 年全图快速完成',async()=>{
+  const modern=feature('Polygon',[[[0,0],[5,0],[5,5],[0,5],[0,0]]],{NAME:'Modern',BORDERPRECISION:3})
+  const fine=feature('Polygon',[[[0,0],[.1,0],[.1,.1],[0,.1],[0,0]]],{NAME:'Fine',BORDERPRECISION:1})
+  const out=territoryPolygons(fc([modern,fine]))
+  assert.deepEqual(out.features[0].geometry,modern.geometry)
+  assert.deepEqual(out.features[1].geometry,fine.geometry)
+
+  const y800=await fixture('history/800')
+  const t0=performance.now()
+  const smoothed=territoryPolygons(y800)
+  const dt=performance.now()-t0
+  assert.ok(dt<1000,`800 年平滑耗时过长: ${dt.toFixed(1)}ms`)
+  const rawCh=y800.features.find(f=>f.properties.NAME==='Chauhans')
+  const smCh=smoothed.features.find(f=>f.properties.NAME==='Chauhans')
+  assert.ok(smCh.geometry.coordinates[0][0].length > rawCh.geometry.coordinates[0][0].length*3)
 })

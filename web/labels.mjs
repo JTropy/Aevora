@@ -3,6 +3,7 @@ import {riverLabels} from './hydro.mjs'
 import basePlaces from './data/places.json' with {type:'json'}
 import tech from './data/tech.json' with {type:'json'}
 import {clamp,containsYear,lonWrap,distance} from './core.mjs'
+import {getMapStyle} from './styles.mjs'
 import local from './data/guanzhong.json' with {type:'json'}
 const places=[...basePlaces,...local]
 export {places,tech}
@@ -17,7 +18,7 @@ const seas=[
 const fontSerif='"Songti SC","STSong","Noto Serif CJK SC",serif',sans='"PingFang SC",sans-serif'
 export function labelRenderer(map,canvas,s) {
   const ctx=canvas.getContext('2d')
-  let hits=[],W,H,cx,boxes
+  let hits=[],W,H,cx,boxes,theme=getMapStyle(s.style).labels
   const toScreen=([x,y])=>map.project([cx+lonWrap(x-cx),y])
   function fit(x,y,w,h,force=false){
     if(x-w<2||x+w>W-2||y-h<0||y+h>H)return false
@@ -46,7 +47,28 @@ export function labelRenderer(map,canvas,s) {
   function city(p,star=false) {
     const {x,y}=toScreen(p.at), r=p.rank===1?5:3
     const zoom=map.getZoom()
+    // A tilted camera also projects what lies far behind it onto the screen.
+    if(zoom>11){const c=map.getCenter(),d=Math.abs(p.at[0]-c.lng)%360;if(Math.min(d,360-d)>3||Math.abs(p.at[1]-c.lat)>3)return}
     const sizeModel=zoom>10.55&&s.opts.towns&&s.opts.cities&&s.mode!=='grid'&&s.mode!=='tech'?townSize(p,s.year):0
+    // The playable city stands on the map itself, so it only needs its name.
+    const walls=sizeModel&&s.live?.walls?.(p)
+    // The playable pass stands on the ground and names its own parts.
+    if(p.kind==='关隘'&&zoom>13.2&&s.live?.walls?.(p))return
+    if(walls){
+      // Inside the walls there is no outline to label.
+      if(zoom>14.6||!walls.length)return
+      const [x0,y0,x1,y1]=walls
+      hits.push({type:'city',data:p,x:(x0+x1)/2,y:(y0+y1)/2,w:(x1-x0)/2,h:(y1-y0)/2})
+      const tagX=(x0+x1)/2,tagY=y0-24,width=p.name.length*8+9
+      ctx.fillStyle=star?theme.townBgStar:theme.townBg
+      ctx.strokeStyle=star?theme.townEdgeStar:theme.townEdge
+      ctx.lineWidth=1.25
+      ctx.beginPath();ctx.roundRect(tagX-width,tagY-14,width*2,28,3);ctx.fill();ctx.stroke()
+      caption(p.name,tagX,tagY,'bold 16px '+fontSerif,theme.townText,theme.townTextHalo,2)
+      boxes.push([(x0+x1)/2,(y0+y1)/2,(x1-x0)/2,(y1-y0)/2],[tagX,tagY,width,15])
+      hits.push({type:'city',data:p,x:tagX,y:tagY,w:width,h:16})
+      return
+    }
     if(sizeModel&&x>-320&&x<W+320&&y>-280&&y<H+280){
       const pitch=map.getPitch()
       const factor=clamp(1+(y-H/2)*Math.tan(pitch*Math.PI/180)/(1.5*H),.45,1.6)
@@ -54,11 +76,11 @@ export function labelRenderer(map,canvas,s) {
       const radius=220*sizeModel*2**(zoom-13)*factor
       const tagY=y-depth>90?y-depth:y+depth
       const width=p.name.length*8+9
-      ctx.fillStyle=star?'#622818f5':'#192521ee'
-      ctx.strokeStyle=star?'#ffd481':'#eacf94'
+      ctx.fillStyle=star?theme.townBgStar:theme.townBg
+      ctx.strokeStyle=star?theme.townEdgeStar:theme.townEdge
       ctx.lineWidth=1.25
       ctx.beginPath();ctx.roundRect(x-width,tagY-14,width*2,28,3);ctx.fill();ctx.stroke()
-      caption(p.name,x,tagY,'bold 16px '+fontSerif,'#fff5cc','#1919138a',2)
+      caption(p.name,x,tagY,'bold 16px '+fontSerif,theme.townText,theme.townTextHalo,2)
       boxes.push([x,y,radius,depth],[x,tagY,width,15])
       hits.push({type:'city',data:p,x,y:tagY,w:width,h:16},{type:'city',data:p,x,y,w:radius,h:depth-12})
       return
@@ -89,12 +111,12 @@ export function labelRenderer(map,canvas,s) {
         ctx.closePath();ctx.fill('evenodd');ctx.stroke();ctx.restore()
       }else if(p.rank===1||major){
         ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4)
-        ctx.fillStyle='#392719';ctx.fillRect(-5,-5,10,10)
-        ctx.strokeStyle='#ffe7b5';ctx.lineWidth=1.3;ctx.strokeRect(-5,-5,10,10);ctx.restore()
+        ctx.fillStyle=theme.cityDiamondFill;ctx.fillRect(-5,-5,10,10)
+        ctx.strokeStyle=theme.cityDiamondEdge;ctx.lineWidth=1.3;ctx.strokeRect(-5,-5,10,10);ctx.restore()
       }
-      if(!peak&&!gate)dot(x,y,r-0.6,'#fff4ce','#493627',1.5)
+      if(!peak&&!gate)dot(x,y,r-0.6,theme.cityDotFill,theme.cityDotEdge,1.5)
     }
-    caption(p.name,q[0],q[1],font,star?'#ffedaa':gate?'#ffdbc1':peak||land?'#f2eed7':'#fff7e3',peak||land?'#122823eb':'#2e261fe0',star?4.8:3.8)
+    caption(p.name,q[0],q[1],font,star?theme.cityStarFill:gate?theme.cityGateFill:peak||land?theme.cityPeakFill:theme.cityFill,peak||land?theme.cityPeakHalo:theme.cityHalo,star?4.8:3.8)
     hits.push({type:'city',data:p,x:q[0],y:q[1],w:w+3,h:h+3})
     hits.push({type:'city',data:p,x,y,w:8,h:8})
   }
@@ -111,6 +133,7 @@ export function labelRenderer(map,canvas,s) {
   }
   function draw() {
     if(!s.snap)return
+    theme=getMapStyle(s.style).labels
     const z=map.getZoom(),px=512*2**z/360, dpr=Math.min(2,devicePixelRatio||1)
     W=canvas.clientWidth;H=canvas.clientHeight
     if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
@@ -155,8 +178,8 @@ export function labelRenderer(map,canvas,s) {
         if(dx!==undefined){
           used.add(label)
           ctx.save()
-          ctx.shadowColor='#22140877';ctx.shadowOffsetY=2;ctx.shadowBlur=4
-          caption(label,x+dx+spacing*.5,y,font,'#fff2cb','#3a271fba',Math.max(2.3,size*.1))
+          ctx.shadowColor=theme.regionShadow;ctx.shadowOffsetY=2;ctx.shadowBlur=4
+          caption(label,x+dx+spacing*.5,y,font,theme.regionFill,theme.regionHalo,Math.max(2.3,size*.1))
           ctx.restore()
         }
         ctx.letterSpacing='0px'
@@ -169,7 +192,7 @@ export function labelRenderer(map,canvas,s) {
         ctx.letterSpacing='2px'
         const font='bold '+clamp(12+(z-4.8)*1.2,12,17)+'px '+fontSerif
         ctx.font=font
-        if(fit(x,y,ctx.measureText(label).width/2+4,10))caption(label,x,y,font,'#402b1e','#fff0c596',3)
+        if(fit(x,y,ctx.measureText(label).width/2+4,10))caption(label,x,y,font,theme.districtFill,theme.districtHalo,3)
         ctx.letterSpacing='0px'
       }
     }
@@ -184,7 +207,7 @@ export function labelRenderer(map,canvas,s) {
     if(s.vista?.at===s.point&&!activeCity&&s.opts.sea&&s.mode!=='grid'){
       const {x,y}=toScreen(s.point)
       const w=9*s.vista.name.length+3
-      if(fit(x,y-35,w,12))caption(s.vista.name,x,y-35,'bold 17px '+fontSerif,'#fff4c7','#30261d',4)
+      if(fit(x,y-35,w,12))caption(s.vista.name,x,y-35,'bold 17px '+fontSerif,theme.vistaFill,theme.vistaHalo,4)
     }
     if(s.live?.phase==='ready'&&s.opts.water){
       const taken=new Set(places.filter(p=>containsYear(p,s.year)).map(p=>p.name))
@@ -214,7 +237,7 @@ export function labelRenderer(map,canvas,s) {
           }
           if(!fit(x,y,half,12+Math.abs(Math.sin(angle))*half))continue
           ctx.save();ctx.translate(x,y);ctx.rotate(angle)
-          caption(name,0,0,font,'#185168','#f2edd8',3.3)
+          caption(name,0,0,font,theme.liveRiverFill,theme.liveRiverHalo,3.3)
           ctx.restore()
         }
       }
@@ -233,7 +256,7 @@ export function labelRenderer(map,canvas,s) {
         ctx.save()
         ctx.translate(x,y);ctx.rotate(angle)
         ctx.letterSpacing='3px'
-        caption(p.name,1.5,0,'bold 13px '+fontSerif,'#19465a','#f5eccd',3)
+        caption(p.name,1.5,0,'bold 13px '+fontSerif,theme.riverFill,theme.riverHalo,3)
         ctx.restore()
       }
     }
@@ -242,7 +265,7 @@ export function labelRenderer(map,canvas,s) {
       const {x,y}=toScreen([lon,lat])
       if(fit(x,y,10*name.length,12)){
         ctx.letterSpacing='3px'
-        caption(name,x,y,'bold 15px '+fontSerif,dry?'#f0deb3dd':'#d8eceadb',dry?'#564834aa':'#18374666',2)
+        caption(name,x,y,'bold 15px '+fontSerif,dry?theme.dryFill:theme.seaFill,dry?theme.dryHalo:theme.seaHalo,2)
         ctx.letterSpacing='0px'
       }
     }

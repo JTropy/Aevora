@@ -2,8 +2,9 @@ import {heightStore,patchKeys,probeKeys} from './surface.mjs'
 import {reliefRenderer} from './paint.mjs'
 import {downloads} from './highlands.mjs'
 
-import {shapeLand} from './landforms.mjs'
+import {shapeLand,settlePlains} from './landforms.mjs'
 import {nativeGrid} from './native-dem.mjs'
+import {carve} from './land/rock.mjs'
 let model,paint,mesh,base,remote,native
 const queue=new Map(),disk=new Map()
 function fromDisk(key){
@@ -67,7 +68,20 @@ function geometry(field){
   return mesh.transferToImageBitmap()
 }
 
-async function draw({id,type,z,x,y,online,level}){
+// Heights for the live ground. The halo feeds slopes and the plain filter.
+const FIELD=256,HALO=20
+async function field({id,z,x,y,online}){
+  const terrain=online&&remote?remote.terrain:model
+  const patch=await terrain.patch(z,x,y,FIELD,HALO,Math.min(z,13))
+  if(native&&queue.has(id))await native.refine(patch,z,x,y,FIELD,HALO)
+  if(!queue.has(id))return
+  settlePlains(patch,z,y,FIELD,HALO)
+  carve(patch.heights,z,x,y)
+  postMessage({id,reading:patch.heights},[patch.heights.buffer])
+}
+
+async function draw({id,type,z,x,y,online,level,style=0}){
+  if(type==='field')return field({id,z,x,y,online})
   const shape=type==='mesh'
   const session=online&&remote
   const missing=session?patchKeys(z,x,y,level).filter(key=>!base.index[key]&&!session.io.tiles.has(key)):[]
@@ -77,7 +91,7 @@ async function draw({id,type,z,x,y,online,level}){
   if(!queue.has(id))return
   shapeLand(patch,z,x,y,shape?256:512,shape?0:16)
   if(!shape&&!paint)paint=reliefRenderer(512)
-  const bitmap=shape?geometry(patch):paint(patch,z,x,y)
+  const bitmap=shape?geometry(patch):paint(patch,z,x,y,style)
   postMessage({id,bitmap,missing},[bitmap])
 }
 

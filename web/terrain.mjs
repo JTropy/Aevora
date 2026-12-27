@@ -93,7 +93,11 @@ export function installRelief(gl,pack,scriptUrl,onError){
   }
   gl.addProtocol('model',async ({url},controller)=>{
     const [kind,z,x,y]=url.slice('model://'.length).split('/')
-    return {data:await send({type:kind.replace('world-',''),online:kind.startsWith('world-'),level:entry?.level,z:+z,x:+x,y:+y},controller?.signal)}
+    const match=kind.match(/^(world-)?(shade|mesh)(?:-s(\d+))?$/)
+    const online=match?!!match[1]:kind.startsWith('world-')
+    const type=match?match[2]:kind.replace('world-','')
+    const style=match&&match[3]?+match[3]:entry?.style??0
+    return {data:await send({type,online,style,level:entry?.level,z:+z,x:+x,y:+y},controller?.signal)}
   })
   return map=>{
     let view=0,timer,pointRequest
@@ -131,12 +135,13 @@ export function installRelief(gl,pack,scriptUrl,onError){
       worker?.postMessage({type:'view',view,keys:[...keys]})
       map.fire('terrainstatus')
     }
-    entry={online:false,tilted:false,ready,failed,pending:new Set(),
+    entry={online:false,tilted:false,style:0,ready,failed,pending:new Set(),
       query(point){
         pointRequest?.abort()
         pointRequest=new AbortController()
         return send({type:'probe',point,online:entry.online,z:targetLevel(map)},pointRequest.signal)
       },
+      field:(z,x,y)=>send({type:'field',online:entry.online,z,x,y}),
       rendered(tile,missing){
         const id=tileId(tile)
         stale.delete(id)
@@ -173,23 +178,31 @@ export function installRelief(gl,pack,scriptUrl,onError){
     })
   }
 }
+export const heightField=(map,z,x,y)=>state.get(map).field(z,x,y)
 export const probe=(map,pt)=>state.get(map).query(pt)
-const urls=(online,type)=>['model://'+(online?'world-':'')+type+'/{z}/{x}/{y}']
+const urls=(online,type,style=0)=>['model://'+(online?'world-':'')+type+(type==='shade'&&style?'-s'+style:'')+'/{z}/{x}/{y}']
 export function elevation(map,enabled){
   const entry=state.get(map)
   if(entry.online===enabled)return
   entry.toggle(enabled)
-  map.getSource('model').setTiles(urls(enabled,'shade'))
+  map.getSource('model').setTiles(urls(enabled,'shade',entry.style))
   map.getSource('mesh')?.setTiles(urls(enabled,'mesh'))
 }
-export function tilt(map,enable){
+export function setTerrainStyle(map,style=0){
+  const entry=state.get(map)
+  if(!entry||entry.style===style)return
+  entry.style=style
+  map.getSource('model')?.setTiles(urls(entry.online,'shade',style))
+}
+// Raise or flatten the ground itself, leaving the camera where it is.
+export function raise(map,enable){
   state.get(map).tilted=enable
-  if(enable){
-    if(!map.getSource('mesh'))map.addSource('mesh',{type:'raster-dem',tiles:urls(state.get(map).online,'mesh'),tileSize:256,minzoom:4,maxzoom:maxDemLevel,encoding:'terrarium'})
-    map.setTerrain({source:'mesh',exaggeration:1.65})
-    map.easeTo({pitch:56,zoom:Math.max(7.8,map.getZoom()),duration:700})
-  }else{
-    map.jumpTo({pitch:0})
-    map.setTerrain(null)
-  }
+  if(!enable){map.setTerrain(null);return}
+  if(!map.getSource('mesh'))map.addSource('mesh',{type:'raster-dem',tiles:urls(state.get(map).online,'mesh'),tileSize:256,minzoom:4,maxzoom:maxDemLevel,encoding:'terrarium'})
+  map.setTerrain({source:'mesh',exaggeration:1.65})
+}
+export function tilt(map,enable){
+  if(!enable)map.jumpTo({pitch:0,bearing:0})
+  raise(map,enable)
+  if(enable)map.easeTo({pitch:56,zoom:Math.max(7.8,map.getZoom()),duration:700})
 }

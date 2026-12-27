@@ -1,12 +1,45 @@
 # Aevora
 
+[English](README.en.md)
+
 Aevora 是一款以全球五千年历史为背景的战棋模拟游戏。2026 年 12 月 26 日正式立项，当前可体验交互地图原型，涵盖地形、城邑、政权疆域和技术变迁。完整战棋玩法尚在规划中。
 
-已在 macOS 的 Google Chrome 验证。打开本目录的 [Aevora.html](Aevora.html) 即可浏览，或双击 [打开Aevora.command](打开Aevora.command)。默认离线启动。请把 [全球离线包](docs/全球离线包.md) `AtlasData/` 与 HTML 放在一起。手动开启联网精细地图后才会按视野请求 AWS 高程与 OpenFreeMap 矢量地图。
+Aevora 按 [GPL v3](LICENSE) 开源，欢迎一起创作。改代码、校勘史料、做模型、提玩法都可以，先看[参与创作](CONTRIBUTING.md)。新玩法做成可开关的模组，见[模组指南](docs/模组指南.md)。
+
+## 运行
+
+需要 Node.js 22.12 以上版本和 Google Chrome，已在 macOS 验证。
+
+```bash
+npm ci
+npm run build
+```
+
+然后用 Chrome 打开生成的 `Aevora.html`。macOS 也可以双击 [打开Aevora.command](打开Aevora.command)，它会自动安装依赖并构建。
+
+默认离线启动。仓库不含[全球离线包](docs/全球离线包.md) `AtlasData/`，没有它也能运行，只是关中以外的近景较粗。已有离线包时，把它与 HTML 放在一起。手动开启联网精细地图后才会按视野请求 AWS 高程与 OpenFreeMap 矢量地图。
 
 「近景」入口会列出本机已有的高程档位。选勃朗峰或马丘比丘山谷，点「近看此地」继续放大，按 T 切换俯视。详见[精细地形与安装进度](docs/精细地形.md)。
 
 ![Aevora 全球地图](docs/Aevora.jpg)
+
+## 功能模组
+
+凤翔府、大散关、关中村县和名木都是模组，在「图层」→「功能模组」里开关。关掉后存档保留。别人新做的模组先进实验区，默认关闭。
+
+## 凤翔府城原型
+
+在大地图上对准凤翔府一直放大，就到街坊和院落，城和河、路、田野建在同一片地形上。也可以点「近景」里的「北宋关中」，再点「近看城中街坊」。可以点选每座民居，断粮、放火、建仓并看到后果。详见[凤翔府城原型](docs/凤翔府原型.md)。
+
+![凤翔府全城](docs/凤翔府全城.jpg)
+
+## 大散关攻防
+
+搜索「大散关」，点「指挥大散关攻防」，或在大地图上一直放大到关城。守关或攻关任选，守军要撑到第四日攻军退走。山谷是真实地形，战事是虚构的。详见[大散关攻防](docs/大散关攻防.md)。
+
+![大散关攻城](docs/大散关攻城.jpg)
+
+凤翔府可以送粮、出兵支援大散关，队伍沿路走约 56 公里，步兵次日到，粮车第三日到。胜负会影响府城。详见[两地相连](docs/两地相连.md)。沿路的村可以征粮、驻兵、设伏和烧毁，渭河可以架桥，见[沿路山河村落](docs/沿路山河村落.md)。树木随地方和季节变化，险段的林子可以伐、可以烧，见[树木山林](docs/树木山林.md)。关中各州县和村子也能调粮调兵，民房可以揭开屋顶看，见[关中村县](docs/关中村县.md)。
 
 ## 全球近景
 
@@ -18,7 +51,7 @@ Aevora 是一款以全球五千年历史为背景的战棋模拟游戏。2026 �
 
 ## 近看关中与秦岭
 
-「近景」里的「北宋关中」可回到凤翔府。点城郭示意看城门和街坊，点「太白山立体地形」看山脊和河谷。点「中国」回到开封所在的东亚视图。
+「近景」里的「北宋关中」可回到凤翔府。点「太白山立体地形」看山脊和河谷。点「中国」回到开封所在的东亚视图。
 
 ![太白山立体地形](docs/太白山立体.jpg)
 
@@ -46,7 +79,7 @@ Aevora 是一款以全球五千年历史为背景的战棋模拟游戏。2026 �
 | [技术记录](docs/技术史.md) | 64 条。按年代、类别和地点筛选，含来源。境内列表要求记录当年与当前的地图标注相符。 |
 | [地图精度](docs/校勘.md) | 早期可能仅有文化区或聚落。点位考证不替代对边界的校勘。地形、水系和海岸线取自现代测绘。 |
 
-本版已实现地图、空间查询、按年回放和地块邻接。地块细度只表示空间划分能力。完整的政权继承关系、技术树与扩散、道路通行、战斗和玩家改写历史尚未实现。没有审图号，供本地开发和研究使用。
+本版已实现地图、空间查询、按年回放和地块邻接。地块细度只表示空间划分能力。战斗只在大散关一处。完整的政权继承关系、技术树与扩散、道路通行和玩家改写历史尚未实现。没有审图号，历史边界为近似示意，见[地图说明](docs/数据许可.md#地图说明)。
 
 ## 工程
 
@@ -59,7 +92,7 @@ Aevora 是一款以全球五千年历史为背景的战棋模拟游戏。2026 �
 
 ## 地形、代码与许可
 
-数据核对日为 2026-12-26。全球历史图和中国历史图的来源清单及 GPL v3 许可分别在 [history](web/data/history) 与 [east](web/data/east)。中国图来自 [江山时序](https://github.com/DeanChensj/jiangshan-map/tree/42da477e41883c320f02c636edbacbed5597b651)，© 2026 DeanChensj。只取政权和一级政区，未引入受限的 prefecture 层。全球图来自 [André Ourednik](https://github.com/aourednik/historical-basemaps/tree/2bc211ee968eef5706857a171e68c199ae47c80f)。对外分发前需复核各层授权、署名、源码交付和地图合规。
+数据核对日为 2026-12-26。全球历史图和中国历史图的来源清单及 GPL v3 许可分别在 [history](web/data/history) 与 [east](web/data/east)。中国图来自 [江山时序](https://github.com/DeanChensj/jiangshan-map/tree/42da477e41883c320f02c636edbacbed5597b651)，© 2026 DeanChensj。只取政权和一级政区，未引入受限的 prefecture 层。全球图来自 [André Ourednik](https://github.com/aourednik/historical-basemaps/tree/2bc211ee968eef5706857a171e68c199ae47c80f)。各份数据的许可汇总在[数据许可](docs/数据许可.md)。
 
 - [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 公有领域底图。[10m 分层设色地形](https://www.naturalearthdata.com/downloads/10m-raster-data/10m-cross-blend-hypso/) 中的 HYP_HR_SR_OB_DR 由 [relief.cpp](tools/relief.cpp) 使用 libtiff 和 libwebp 重投影成 0–5 级金字塔。10m 指 1∶1000 万制图比例尺。
 - [Natural Earth 矢量 v5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson) 的 ne_10m_ocean、ne_10m_lakes 与 ne_10m_rivers_lake_centerlines 分别作为 `.work/ocean.json`、`.work/lakes.json` 和 `.work/rivers_lake_centerlines.json` 输入 [water.mjs](tools/water.mjs)。[ocean.cpp](tools/ocean.cpp) 用 libwebp 把输出的 `.work/sea.bits` 转为带透明度的海洋瓦片。两个 C++ 工具均使用 C++17，参数依次为输入、输出 .bin、输出 .json。

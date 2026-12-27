@@ -2,6 +2,78 @@ import surfaceTints from './data/biomes.bin'
 
 // A cartographic relief material. Work in world coordinates, including
 // derivatives sampled across tile borders. Texture never changes the DEM.
+// Colours shared with the live ground in land/ground.mjs. Needs `variation`
+// and `styleMode` in scope.
+export const PALETTE=`  vec3 straw=mix(vec3(.80,.716,.50),vec3(.70,.732,.496),variation);
+  vec3 leaf=mix(vec3(.22,.359,.257),vec3(.49,.57,.368),variation);
+  vec3 alpine=vec3(.53,.516,.396);
+  vec3 cragBase=mix(vec3(.474,.453,.363),vec3(.654,.63,.54),variation);
+  vec3 dune=mix(vec3(.74,.53,.335),vec3(.95,.831,.578),variation);
+  vec3 snowCol=vec3(.907,.923,.906);
+  vec3 deepForest=vec3(.164,.371,.275);
+  vec3 shadowTint=vec3(.31,.415,.47);
+  vec3 shadowLift=vec3(.018,.033,.048);
+  vec3 bright=vec3(1.,.94,.762);
+  vec3 contourCol=vec3(.202,.171,.10);
+  float contourBoost=1.;
+  if(styleMode==1){
+    // Parchment: warm antique paper lowlands, sepia foliage and etched ridges
+    straw=mix(vec3(.85,.78,.60),vec3(.80,.74,.55),variation);
+    leaf=mix(vec3(.56,.54,.39),vec3(.69,.65,.47),variation);
+    alpine=vec3(.64,.56,.42);
+    cragBase=mix(vec3(.53,.45,.34),vec3(.70,.61,.48),variation);
+    dune=mix(vec3(.80,.68,.48),vec3(.90,.82,.64),variation);
+    snowCol=vec3(.94,.91,.84);
+    deepForest=vec3(.46,.47,.33);
+    shadowTint=vec3(.42,.33,.23);
+    shadowLift=vec3(.028,.018,.008);
+    bright=vec3(.99,.95,.83);
+    contourCol=vec3(.34,.23,.13);
+    contourBoost=1.45;
+  }else if(styleMode==2){
+    // Celadon: Song dynasty mineral green-and-azurite landscape painting
+    straw=mix(vec3(.85,.82,.69),vec3(.77,.80,.67),variation);
+    leaf=mix(vec3(.22,.49,.42),vec3(.44,.65,.51),variation);
+    alpine=vec3(.26,.47,.52);
+    cragBase=mix(vec3(.20,.39,.47),vec3(.36,.56,.58),variation);
+    dune=mix(vec3(.78,.66,.46),vec3(.88,.80,.62),variation);
+    snowCol=vec3(.95,.96,.92);
+    deepForest=vec3(.16,.43,.37);
+    shadowTint=vec3(.18,.34,.38);
+    shadowLift=vec3(.015,.032,.036);
+    bright=vec3(.97,.95,.85);
+    contourCol=vec3(.14,.25,.25);
+    contourBoost=1.25;
+  }else if(styleMode==3){
+    // Obsidian: dark tactical relief with cool slate ridges and amber contours
+    straw=mix(vec3(.15,.19,.22),vec3(.18,.22,.24),variation);
+    leaf=mix(vec3(.11,.20,.19),vec3(.16,.26,.23),variation);
+    alpine=vec3(.23,.26,.30);
+    cragBase=mix(vec3(.20,.24,.28),vec3(.32,.36,.41),variation);
+    dune=mix(vec3(.26,.22,.17),vec3(.34,.29,.22),variation);
+    snowCol=vec3(.62,.68,.73);
+    deepForest=vec3(.09,.18,.17);
+    shadowTint=vec3(.18,.24,.30);
+    shadowLift=vec3(.004,.008,.012);
+    bright=vec3(.66,.74,.78);
+    contourCol=vec3(.84,.66,.34);
+    contourBoost=1.35;
+  }else if(styleMode==4){
+    // Modern Atlas: crisp, bright natural cartography
+    straw=mix(vec3(.78,.85,.63),vec3(.71,.82,.58),variation);
+    leaf=mix(vec3(.28,.54,.35),vec3(.48,.69,.44),variation);
+    alpine=vec3(.68,.64,.50);
+    cragBase=mix(vec3(.56,.54,.48),vec3(.74,.72,.66),variation);
+    dune=mix(vec3(.88,.73,.48),vec3(.96,.87,.65),variation);
+    snowCol=vec3(.97,.98,.99);
+    deepForest=vec3(.22,.48,.31);
+    shadowTint=vec3(.38,.48,.58);
+    shadowLift=vec3(.025,.038,.052);
+    bright=vec3(1.,.99,.94);
+    contourCol=vec3(.30,.33,.34);
+    contourBoost=.92;
+  }
+`
 const vert=`#version 300 es
 void main(){
   vec2 corner=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
@@ -20,6 +92,7 @@ uniform float zoom;
 uniform vec2 origin;
 uniform float side;
 uniform int pad;
+uniform int styleMode;
 ivec2 cell;
 float elev(int x,int y){return texelFetch(dem,cell+ivec2(x,y),0).r;}
 vec2 grad(int s){
@@ -97,19 +170,16 @@ void main(){
   float polar=max(smoothstep(61.,68.,-degrees(latitude)),smoothstep(69.,82.,degrees(latitude)));
   float wooded=max(.9*forest,smoothstep(.027,.16,s+variation*.07-.036))*(1.-sand*.87)*(1.-polar*.91);
   float rock=smoothstep(.27,.62,s+variation*.14-.07);
-  vec3 straw=mix(vec3(.80,.716,.50),vec3(.70,.732,.496),variation);
-  vec3 leaf=mix(vec3(.22,.359,.257),vec3(.49,.57,.368),variation);
-  vec3 base=mix(straw,leaf,wooded);
-  base=mix(base,vec3(.53,.516,.396),smoothstep(1460.,2890.,h)*.78);
-  base=mix(base,mix(vec3(.474,.453,.363),vec3(.654,.63,.54),variation),rock*.84);
+${PALETTE}  vec3 base=mix(straw,leaf,wooded);
+  base=mix(base,alpine,smoothstep(1460.,2890.,h)*.78);
+  base=mix(base,cragBase,rock*.84);
   // A coarse Natural Earth land colour reference, independent of the height
   // field. Temperature and canopy are visual choices, not historical land use.
-  vec3 dune=mix(vec3(.74,.53,.335),vec3(.95,.831,.578),variation);
   base=mix(base,dune,sand*(1.-rock*.32));
   float snowline=clamp(5400.-pow(abs(degrees(latitude))/55.,2.)*3060.,550.,4800.);
   float snow=max(polar*.94,smoothstep(snowline-620.,snowline+530.,h+variation*310.-s*800.));
-  base=mix(base,vec3(.907,.923,.906),snow);
-  base=mix(base,vec3(.164,.371,.275),forest*.33*(1.-snow));
+  base=mix(base,snowCol,snow);
+  base=mix(base,deepForest,forest*.33*(1.-snow));
   float scale=3.4+1.2*(1.-fidelity)+max(0.,10.-zoom)*.32;
   vec3 n=normalize(vec3(-sl*scale,1.));
   vec3 light=normalize(vec3(-.68,-.56,.76));
@@ -117,13 +187,12 @@ void main(){
   float slopeLight=clamp((incident-.65)*.80+dot(d1-sl,vec2(.57,.5)),-.78,.44);
   float occ=clamp(-1.38*curvature,-.29,.25);
   float shade=clamp(slopeLight+occ,-.79,.54);
-  vec3 dark=base*vec3(.31,.415,.47)+vec3(.018,.033,.048);
-  vec3 bright=vec3(1.,.94,.762);
+  vec3 dark=base*shadowTint+shadowLift;
   vec3 ink=mix(base,dark,clamp(-shade*1.34,0.,1.));
-  ink=mix(ink,bright,clamp(.97*shade,0.,.78));
-  ink+=(variation-.45)*vec3(.105,.10,.063);
+  ink=mix(ink,bright,clamp((styleMode==3?.45:.97)*shade,0.,.78));
+  ink+=(variation-.45)*(styleMode==3?vec3(.04,.045,.05):vec3(.105,.10,.063));
   float closeup=smoothstep(11.,14.5,zoom)*fidelity;
-  ink+=fine*(.049+wooded*.142+rock*.045)*(1.-.61*closeup);
+  ink+=fine*(.049+wooded*.142+rock*.045)*(1.-.61*closeup)*(styleMode==3?.45:1.);
   if(zoom>12.&&fidelity>.1){
     vec2 p=uv*4.;
     // Fine cut-stone shadows and canopy highlights are a visual material.
@@ -131,19 +200,19 @@ void main(){
     float crag=clamp(.26+.77*rock+smoothstep(1950.,3100.,h),0.,1.);
     float canopy=wooded*(1.-snow)*(1.-smoothstep(2010.,3150.,h))*(1.-.72*rock);
     float ridges=fissures(p+vec2(1.,1.))-fissures(p-vec2(1.,1.));
-    ink+=closeup*crag*ridges*.78;
+    ink+=closeup*crag*ridges*(styleMode==3?.42:.78);
     vec2 leafCoord=p*.14;
     float leaves=crown(leafCoord+.15)-crown(leafCoord-.15);
-    ink+=closeup*canopy*(leaves*.35-vec3(.047,.01,.031));
+    ink+=closeup*canopy*(leaves*.35-vec3(.047,.01,.031))*(styleMode==3?.45:1.);
   }
-  ink+=fields(uv+variation*3.)*(1.-wooded)*(1.-snow)*(1.-sand)*(1.-forest)*.082*smoothstep(9.,12.,zoom);
+  ink+=fields(uv+variation*3.)*(1.-wooded)*(1.-snow)*(1.-sand)*(1.-forest)*.082*smoothstep(9.,12.,zoom)*(styleMode==3?.35:1.);
   // Adaptive contour spacing and a gradient-dependent ink width prevent
   // tight stacked contours from filling steep slopes with solid colour.
   float interval=zoom<9.5?400.:zoom<11.5?200.:zoom<13.5?100.:50.;
   float delta=abs(fract(h/interval+.5)-.5);
   float fw=max(.00001,fwidth(h)/interval);
   float contour=(1.-smoothstep(.10*fw,.83*fw,delta))*(1.-smoothstep(.13,.34,fw))*smoothstep(.005,.02,fw);
-  ink=mix(ink,vec3(.202,.171,.10),(.23-.11*closeup)*contour*fidelity);
+  ink=mix(ink,contourCol,clamp((.23-.11*closeup)*contourBoost,0.,.55)*contour*fidelity);
   if(h<1.)ink=mix(base+fine*.031,ink,smoothstep(-6.,1.,h));
   color=vec4(ink,1.);
 }`
@@ -182,9 +251,10 @@ export function reliefRenderer(size){
     for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST)
     for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
   }
-  return (patch,z,x,y)=>{
+  return (patch,z,x,y,style=0)=>{
     const {dim,heights,detail}=patch
     gl.uniform1i(uniform('pad'),(dim-size)/2)
+    gl.uniform1i(uniform('styleMode'),style)
     gl.uniform1f(uniform('zoom'),z+Math.log2(size/256))
     gl.uniform2f(uniform('origin'),x*size,y*size)
     for(let i=0;i<2;i++){

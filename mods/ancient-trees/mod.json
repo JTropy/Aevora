@@ -1,0 +1,26 @@
+{
+  "id": "ancient-trees",
+  "name": {
+    "zh": "名木",
+    "en": "Ancient Trees"
+  },
+  "about": {
+    "zh": "在地图上近看黄帝手植柏等有名字的古树。",
+    "en": "See named ancient trees up close, such as the Yellow Emperor’s cypress."
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "authors": [
+    "JTropy"
+  ],
+  "ai": [
+    "未记录"
+  ],
+  "history": "sourced",
+  "years": [
+    -3000,
+    2012
+  ],
+  "requires": [],
+  "provides": []
+}

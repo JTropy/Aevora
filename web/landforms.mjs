@@ -45,3 +45,31 @@ export function shapeLand({heights,detail,dim},z,x,y,n,pad){
     }
   }
 }
+
+// The elevation model still shows modern villages, embankments and road cuts
+// as small bumps on the plain. Keep valley edges and hills, and replace only
+// gentle ground by its local mean.
+export function settlePlains({heights,dim},z,y,n,pad){
+  if(z<10)return
+  const side=n*2**z,lat=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/2**z)))
+  const step=40075016.686/side*Math.cos(lat)
+  const r=Math.min(Math.floor(pad*.45),Math.round(125/step))
+  if(r<1)return
+  const wide=heights.slice(),row=new Float32Array(dim)
+  for(let pass=0;pass<2;pass++)for(const across of [1,dim]){
+    const along=across===1?dim:1
+    for(let j=0;j<dim;j++){
+      let sum=0
+      const at=i=>wide[j*along+Math.max(0,Math.min(dim-1,i))*across]
+      for(let i=-r;i<=r;i++)sum+=at(i)
+      for(let i=0;i<dim;i++){row[i]=sum/(2*r+1);sum+=at(i+r+1)-at(i-r)}
+      for(let i=0;i<dim;i++)wide[j*along+i*across]=row[i]
+    }
+  }
+  for(let j=0;j<dim;j++)for(let i=0;i<dim;i++){
+    const k=j*dim+i,a=Math.max(0,i-r),b=Math.min(dim-1,i+r),c=Math.max(0,j-r),d=Math.min(dim-1,j+r)
+    const slope=Math.hypot((wide[j*dim+b]-wide[j*dim+a])/(b-a),(wide[d*dim+i]-wide[c*dim+i])/(d-c))/step
+    const t=unit((slope-.035)/.055)
+    heights[k]=wide[k]+(heights[k]-wide[k])*t*t*(3-2*t)
+  }
+}

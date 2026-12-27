@@ -1,0 +1,26 @@
+{
+  "id": "fengxiang",
+  "name": {
+    "zh": "凤翔府城",
+    "en": "Fengxiang City"
+  },
+  "about": {
+    "zh": "经营北宋凤翔府城：粮价、税率、营造、火灾和民心。",
+    "en": "Run the Song city of Fengxiang: grain, taxes, building, fire and mood."
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "authors": [
+    "JTropy"
+  ],
+  "ai": [
+    "未记录"
+  ],
+  "history": "mixed",
+  "years": [
+    1085,
+    1103
+  ],
+  "requires": [],
+  "provides": []
+}

@@ -2,10 +2,13 @@
   "name": "aevora",
   "version": "0.1.0",
   "private": true,
+  "license": "GPL-3.0-only",
+  "repository": "github:JTropy/Aevora",
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "node --test tests/*.mjs",
+    "test": "node --test tests/*.mjs \"mods/**/*.test.mjs\"",
+    "mods": "node tools/lint-mods.mjs",
     "smoke": "node tools/smoke.mjs"
   },
   "devDependencies": {

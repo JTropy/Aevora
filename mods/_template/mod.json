@@ -1,0 +1,13 @@
+{
+  "id": "my-mod",
+  "name": {"zh": "我的模组", "en": "My Mod"},
+  "about": {"zh": "一句话说明玩家能做什么。", "en": "One sentence on what the player can do."},
+  "version": "0.1.0",
+  "api": 1,
+  "authors": ["你的 GitHub 用户名"],
+  "ai": ["使用的模型，纯手写就留空列表"],
+  "history": "fiction",
+  "years": [1085, 1103],
+  "requires": [],
+  "provides": []
+}

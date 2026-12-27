@@ -4,3 +4,7 @@ node_modules/
 *.log
 Aevora.html
 AtlasData/
+
+# 模组检查时临时生成
+.trial/
+.trial.html

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Aevora</title>
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff1bf"/>
+      <stop offset="1" stop-color="#e7ad52"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".35" y2="1">
+      <stop stop-color="#20545a"/>
+      <stop offset="1" stop-color="#09202a"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round" d="M32 3 59 17v30L32 61 5 47V17Z"/>
+  <circle fill="#ffdb85" cx="43" cy="21" r="5.5"/>
+  <path fill="url(#gold)" d="M7 42 28 14 42 36 49 28 57 39V46L49 37 41 46 28 26 15 45 7 47Z"/>
+  <path fill="#8ad6ca" d="m18 47 11-10 8 10-8-3Z"/>
+  <path fill="#f4cc7e" d="m21 51 12-2 10 2-11 5Z"/>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "id": "sanguan",
+  "name": {
+    "zh": "大散关攻防",
+    "en": "Battle of Dasan Pass"
+  },
+  "about": {
+    "zh": "指挥大散关的守军或攻军。战事为假想。",
+    "en": "Lead the defenders or the attackers of Dasan Pass. The battle is invented."
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "authors": [
+    "JTropy"
+  ],
+  "ai": [
+    "未记录"
+  ],
+  "history": "mixed",
+  "years": [
+    1085,
+    1103
+  ],
+  "requires": [],
+  "provides": []
+}

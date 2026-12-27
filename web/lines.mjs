@@ -144,3 +144,175 @@ export function waterLines(data) {
     return {...f,geometry:{...g,coordinates}}
   })}
 }
+
+// Display-only topological smoothing for coarse historical territories
+// (BORDERPRECISION !== 3). Shared borders between adjacent polities are
+// extracted as canonical undirected arcs between fixed junctions so that
+// neighbouring polygons deform identically with zero gaps or overlaps.
+// Fine coastlines (short segments) and modern legal borders (BP === 3) are kept.
+const vkey = p => Math.round(p[0]*1e5) + ',' + Math.round(p[1]*1e5)
+
+function hashPair(ka, kb) {
+  let h = 2166136261
+  const s = ka + '|' + kb
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return (h >>> 0) / 4294967296
+}
+
+function subdivideSegment(a, b) {
+  const len = length(a, b)
+  if (len <= 0.48) return [a, b]
+  const ka = vkey(a), kb = vkey(b)
+  const flip = kb < ka
+  const p0 = flip ? b : a, p1 = flip ? a : b
+  const k0 = flip ? kb : ka, k1 = flip ? ka : kb
+  const dx = p1[0] - p0[0], dy = p1[1] - p0[1]
+  const nx = -dy / len, ny = dx / len
+  const h1 = hashPair(k0, k1), h2 = hashPair(k1, k0)
+  const phi1 = h1 * Math.PI * 2, phi2 = h2 * Math.PI * 2
+  const sign = h1 < 0.5 ? -1 : 1
+  const amp = Math.min(len * 0.048, 0.18)
+  const steps = Math.min(12, Math.max(3, Math.round(len / 0.34)))
+  const pts = [p0]
+  for (let j = 1; j < steps; j++) {
+    const t = j / steps
+    const env = Math.sin(Math.PI * t)
+    const wave = sign * (0.72 * Math.sin(Math.PI * t + phi1) + 0.28 * Math.sin(2 * Math.PI * t + phi2)) * env
+    const off = amp * wave
+    pts.push(rounded([p0[0] + dx * t + nx * off, p0[1] + dy * t + ny * off]))
+  }
+  pts.push(p1)
+  return flip ? pts.reverse() : pts
+}
+
+function smoothTerritoryArc(pts, loop) {
+  const n = pts.length
+  if (n < 2) return pts
+  // Pass 1: round coarse corners at their true segment scale before subdividing.
+  const roundedPts = []
+  function pushTo(arr, p) {
+    const prev = arr.at(-1)
+    if (!prev || p[0] !== prev[0] || p[1] !== prev[1]) arr.push(p)
+  }
+  if (n >= 3) {
+    for (let i = 0; i < n; i++) {
+      const b = pts[i]
+      if (!loop && (i === 0 || i === n - 1)) { pushTo(roundedPts, b); continue }
+      const a = pts[(i + n - 1) % n], c = pts[(i + 1) % n]
+      const ab = length(a, b), bc = length(b, c)
+      if (!ab || !bc || Math.max(ab, bc) < 0.22) { pushTo(roundedPts, b); continue }
+      const cos = ((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) / (ab * bc)
+      if (cos > 0.992 || cos < -0.95) { pushTo(roundedPts, b); continue }
+      const r = Math.min(ab * 0.36, bc * 0.36, 0.72)
+      const start = mix(b, a, r / ab), end = mix(b, c, r / bc)
+      const steps = cos > 0.7 ? 4 : 6
+      for (let j = 0; j <= steps; j++) {
+        const t = j / steps
+        pushTo(roundedPts, rounded(mix(mix(start, b, t), mix(b, end, t), t)))
+      }
+    }
+  } else {
+    for (const p of pts) pushTo(roundedPts, p)
+  }
+  const base = roundedPts.length >= (loop ? 3 : 2) ? roundedPts : pts
+  // Pass 2: gently curve any remaining long straight runs deterministically.
+  const out = []
+  const m = base.length, count = loop ? m : m - 1
+  for (let i = 0; i < count; i++) {
+    const seg = subdivideSegment(base[i], base[(i + 1) % m])
+    for (let j = 0; j < seg.length - 1; j++) pushTo(out, seg[j])
+  }
+  if (!loop) pushTo(out, base[m - 1])
+  return out.length >= (loop ? 3 : 2) ? out : base
+}
+
+function canonicalReversed(keys) {
+  for (let i = 0, j = keys.length - 1; i < j; i++, j--) {
+    if (keys[i] !== keys[j]) return keys[j] < keys[i]
+  }
+  return false
+}
+
+export function territoryPolygons(data) {
+  if (!data?.features?.length) return data
+  const coarse = f => f.properties?.BORDERPRECISION !== 3
+    && (f.geometry?.type === 'Polygon' || f.geometry?.type === 'MultiPolygon')
+  if (!data.features.some(coarse)) return data
+
+  const adj = new Map()
+  const link = (ka, kb) => {
+    if (ka === kb) return
+    let sa = adj.get(ka); if (!sa) adj.set(ka, sa = new Set())
+    let sb = adj.get(kb); if (!sb) adj.set(kb, sb = new Set())
+    sa.add(kb); sb.add(ka)
+  }
+  for (const f of data.features) {
+    if (!coarse(f)) continue
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates
+    for (const poly of polys) {
+      for (const ring of poly) {
+        for (let i = 1; i < ring.length; i++) link(vkey(ring[i - 1]), vkey(ring[i]))
+      }
+    }
+  }
+
+  const arcCache = new Map()
+  function smoothOpenArc(seg) {
+    const keys = seg.map(vkey)
+    const rev = canonicalReversed(keys)
+    const normKeys = rev ? [...keys].reverse() : keys
+    const cacheKey = normKeys.join(';')
+    let smoothed = arcCache.get(cacheKey)
+    if (!smoothed) {
+      const normPts = rev ? [...seg].reverse() : seg
+      smoothed = smoothTerritoryArc(normPts, false)
+      arcCache.set(cacheKey, smoothed)
+    }
+    return rev ? [...smoothed].reverse() : smoothed
+  }
+
+  function smoothRing(ring) {
+    if (ring.length < 4) return ring
+    const pts = ring.slice(0, -1), n = pts.length
+    const cuts = []
+    for (let i = 0; i < n; i++) {
+      if ((adj.get(vkey(pts[i]))?.size ?? 0) !== 2) cuts.push(i)
+    }
+    if (!cuts.length) {
+      const loop = smoothTerritoryArc(pts, true)
+      return loop.length >= 3 ? [...loop, loop[0]] : ring
+    }
+    const out = []
+    for (let c = 0; c < cuts.length; c++) {
+      const start = cuts[c], end = cuts[(c + 1) % cuts.length]
+      const seg = []
+      let i = start
+      while (true) {
+        seg.push(pts[i])
+        if (i === end && seg.length > 1) break
+        i = (i + 1) % n
+        if (seg.length > n + 1) break
+      }
+      const smoothed = smoothOpenArc(seg)
+      for (let j = c === 0 ? 0 : 1; j < smoothed.length; j++) out.push(smoothed[j])
+    }
+    if (out.length < 4) return ring
+    if (out[0][0] !== out.at(-1)[0] || out[0][1] !== out.at(-1)[1]) out.push(out[0])
+    return out
+  }
+
+  return {
+    ...data,
+    features: data.features.map(f => {
+      if (!coarse(f)) return f
+      const g = f.geometry
+      const coordinates = g.type === 'Polygon'
+        ? g.coordinates.map(smoothRing)
+        : g.coordinates.map(poly => poly.map(smoothRing))
+      return { ...f, geometry: { ...g, coordinates } }
+    }),
+  }
+}

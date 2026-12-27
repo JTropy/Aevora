@@ -1,0 +1,20 @@
+[
+{"id":"xuanyuan","name":"轩辕柏","place":"黄帝陵，桥山","at":[109.26635,35.5788],"from":-500,"habit":"cypress","tall":19,"spread":15,"girth":9,"note":"相传为黄帝手植。树龄说法不一，起始年份是示意。"},
+{"id":"jiangjun","name":"将军柏","place":"嵩阳书院，登封","at":[113.02731,34.48196],"from":-110,"habit":"cypress","tall":18,"spread":17,"girth":12.5,"note":"相传汉武帝游嵩山时封为将军。树比封号更老，年份是示意。"},
+{"id":"hanbai","name":"汉柏","place":"岱庙，泰山南麓","at":[117.125,36.195],"from":-110,"habit":"cypress","tall":12,"spread":10,"girth":5,"note":"相传汉武帝封禅时所植。"},
+{"id":"zhoubai","name":"周柏","place":"晋祠，太原","at":[112.43579,37.70832],"from":-900,"habit":"cypress","tall":18,"spread":13,"girth":5.6,"note":"相传西周所植，树身斜卧。欧阳修写过晋祠的古柏。"},
+{"id":"xitiangui","name":"先师手植桧","place":"孔庙，曲阜","at":[116.98443,35.59589],"from":-480,"to":1214,"habit":"cypress","tall":16,"spread":9,"girth":4,"note":"相传孔子手植。屡枯屡生，金末毁于兵火，今树为清代重生。"},
+{"id":"xiniu","name":"系牛柏","place":"楼观台，终南山下","at":[108.26468,34.04633],"from":-400,"habit":"cypress","tall":15,"spread":12,"girth":4.6,"note":"相传老子入关讲经时在此系牛。"},
+{"id":"hongtong","name":"大槐树","place":"洪洞，广济寺旁","at":[111.6765,36.2678],"from":700,"to":1650,"habit":"oak","tall":22,"spread":26,"girth":9,"deciduous":true,"note":"明初移民由此出发。原树毁于水，年份是示意。"},
+{"id":"bodhgaya","name":"菩提树","place":"菩提伽耶","at":[84.99146944,24.69591389],"from":-600,"habit":"oak","tall":24,"spread":28,"girth":8,"note":"相传释迦牟尼在此悟道。原树几度被毁，今树为十九世纪补种的后代。"},
+{"id":"anuradhapura","name":"圣菩提树","place":"阿努拉德普勒，斯里兰卡","at":[80.39666667,8.34472222],"from":-288,"habit":"oak","tall":13,"spread":17,"girth":5,"note":"相传由菩提伽耶的树枝栽成，是有栽种年代记载的古树。"},
+{"id":"jomon","name":"绳文杉","place":"屋久岛","at":[130.5319,30.361],"from":-3000,"habit":"fir","tall":25,"spread":15,"girth":16.4,"note":"日本柳杉。树龄估计从两千年到七千年不等。"},
+{"id":"cedars","name":"黎巴嫩雪松","place":"神杉林，黎巴嫩山","at":[36.04805556,34.245],"from":-1000,"habit":"pine","tall":28,"spread":30,"girth":12,"note":"古代造船和建庙的名材。这里以一棵代表整片老林。"},
+{"id":"gethsemane","name":"客西马尼橄榄","place":"耶路撒冷，橄榄山","at":[35.240197,31.779402],"from":1092,"habit":"olive","tall":7,"spread":11,"girth":7,"note":"园中最老几棵经测年约在十二世纪，根可能更老。"},
+{"id":"majoroak","name":"大橡树","place":"舍伍德森林，英格兰","at":[-1.07244444,53.20463889],"from":1000,"habit":"oak","tall":17,"spread":28,"girth":10.5,"deciduous":true,"note":"罗宾汉传说中的树。树龄约八百到一千年。"},
+{"id":"fortingall","name":"福廷格尔紫杉","place":"珀斯郡，苏格兰","at":[-4.05093,56.59823],"from":-1000,"habit":"cypress","tall":9,"spread":15,"girth":16,"note":"欧洲最老的树之一，估计两千年以上。"},
+{"id":"castagno","name":"百骑大栗树","place":"埃特纳火山东麓，西西里","at":[15.13038889,37.75019444],"from":-1000,"habit":"oak","tall":22,"spread":34,"girth":22,"deciduous":true,"note":"欧洲栗，已知最粗的栗树。传说曾为一位女王和百名骑士挡雨。"},
+{"id":"tenere","name":"泰内雷之树","place":"撒哈拉，尼日尔","at":[10.08277778,17.74416667],"from":1700,"to":1973,"habit":"acacia","tall":4,"spread":6,"girth":1.6,"note":"周围数百公里唯一的树，商队的路标。1973 年被卡车撞倒。"},
+{"id":"sherman","name":"谢尔曼将军树","place":"巨杉林，加利福尼亚","at":[-118.75152778,36.58166667],"from":-200,"habit":"fir","tall":84,"spread":32,"girth":31,"note":"巨杉，按体积是现存最大的单株树。名字是 1879 年起的。"},
+{"id":"tule","name":"图莱树","place":"瓦哈卡，墨西哥","at":[-96.63611111,17.0465],"from":600,"habit":"camphor","tall":35,"spread":44,"girth":42,"note":"墨西哥落羽杉，树干是已知最粗的。"}
+]

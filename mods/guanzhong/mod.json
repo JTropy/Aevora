@@ -1,0 +1,29 @@
+{
+  "id": "guanzhong",
+  "name": {
+    "zh": "关中粮道",
+    "en": "Roads of Guanzhong"
+  },
+  "about": {
+    "zh": "把凤翔府和大散关连成一局：粮队、援兵、村县、林木与游兵。",
+    "en": "Ties Fengxiang and the pass into one game: convoys, relief, villages, woods and raiders."
+  },
+  "version": "1.0.0",
+  "api": 1,
+  "authors": [
+    "JTropy"
+  ],
+  "ai": [
+    "未记录"
+  ],
+  "history": "mixed",
+  "years": [
+    1085,
+    1103
+  ],
+  "requires": [
+    "fengxiang",
+    "sanguan"
+  ],
+  "provides": []
+}

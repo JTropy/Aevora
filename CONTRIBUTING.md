@@ -40,8 +40,8 @@ npm run build
 1. Fork 仓库，从 `main` 开一个分支。
 2. 新玩法直接做成模组提上来，进实验区，同类可以并存。要改 `web/` 底座时先开 issue，并单独提 PR。
 3. 一个 PR 只做一件事，一个模组 PR 只动自己的文件夹。改规则或数据时补上测试。
-4. 提交前运行 `npm test`、`npm run mods` 和 `npm run build`。改了画面或操作，再跑 `npm run smoke`，它会用本机 Chrome 检查，截图存到 `.work/`。
-5. 画面有变化就附上前后截图。
+4. 提交前运行 `npm test`、`npm run mods` 和 `npm run build`。做模组再跑 `npm run try <id>`。改了底座的画面或操作，再跑 `npm run smoke`，它会用本机 Chrome 检查，截图存到 `.work/`。
+5. 改了画面附前后截图，新模组附效果截图。
 
 6. 按模板填写，**写明用了哪个 AI 模型和工具**，以及你自己看过或玩过什么。没用 AI 就写“无”。
 

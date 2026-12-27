@@ -38,7 +38,7 @@ The offline map pack `AtlasData/` is not in the repository. You can build, test 
 1. Fork the repository and branch from `main`.
 2. Send new gameplay straight in as a mod. It enters the experimental tier, where similar mods may coexist. To change the base in `web/`, open an issue first and send a separate PR.
 3. One PR does one thing. A mod PR touches only its own folder. Add tests when you change rules or data.
-4. Run `npm test`, `npm run mods` and `npm run build`. If you changed the picture or the controls, also run `npm run smoke`.
+4. Run `npm test`, `npm run mods` and `npm run build`. For a mod, also run `npm run try <id>`. If you changed the picture or the controls of the base, run `npm run smoke`.
 5. Add screenshots if the picture changes.
 6. Fill in the template. **Name the AI model and tool you used**, and say what you looked at or played yourself. Write "none" if you used no AI.
 

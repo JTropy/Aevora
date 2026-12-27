@@ -9,6 +9,7 @@
     "build": "node tools/build.mjs",
     "test": "node --test tests/*.mjs \"mods/**/*.test.mjs\"",
     "mods": "node tools/lint-mods.mjs",
+    "try": "node tools/try-mod.mjs",
     "smoke": "node tools/smoke.mjs"
   },
   "devDependencies": {

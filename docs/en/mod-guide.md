@@ -4,13 +4,14 @@
 
 New gameplay, scenarios and interface go into mods. A mod is one folder in `mods/`, and players can switch it on or off at any time.
 
-## Make one in five steps
+## Make one in six steps
 
 1. Copy `mods/_template/` to `mods/<id>/`. Use only lower-case letters, digits and hyphens.
 2. Edit `mod.json`. The `id` must match the folder name.
 3. Put rules in `sim.mjs` with tests in `sim.test.mjs`. Put drawing and interface in `index.mjs`.
 4. Run `npm test`, `npm run mods` and `npm run build`.
-5. Open `Aevora.html`. Choose 图层 (layers, top right) → 功能模组 (mods) → 开放实验区 (allow experiments), then tick your mod.
+5. Run `npm run try <id>`. It opens your mod in Chrome, switches it on and off repeatedly and saves pictures to `.work/`.
+6. Open `Aevora.html`. Choose 图层 (layers, top right) → 功能模组 (mods) → 开放实验区 (allow experiments), then tick your mod.
 
 **There is no shared list to edit.** The build finds new folders by itself.
 
@@ -67,6 +68,46 @@ The entry point is `export default function start(ctx)`. Whatever you register t
 | `ctx.events.on('mod/event', f)` `emit(name, value)` | Hear others, tell others |
 | `ctx.services.offer(value)` `get(id)` | Share or use abilities. Declare them in `requires` first |
 | `ctx.random(seed)` | Repeatable random numbers |
+
+## Pitfalls
+
+### Time
+
+- **The public clock moves other mods too.** When it runs, Fengxiang lives on and the siege of Dasanguan begins. The template calls `play` only as a demonstration.
+- To skip months, or to play in turns of your own, keep your own calendar in your state and move it with a button. Leave `ctx.clock` alone.
+- Use `daily` and the like only to live in step with the city and the pass.
+- **`ctx.clock.date()` has nothing to do with `ctx.map.year()`.** The first counts from January 1100, or from the save of Fengxiang while that mod is on. The second is the year chosen on the timeline. Never assume the clock starts at 0.
+
+### Map and cards
+
+- A `panel` without an `id` is called `main`, hence `open:'main'` in the template. One card shows at a time.
+- `years` in `mod.json` only feeds `ctx.map.shown()` and the description. **It hides nothing by itself.** Pass `years` to each marker.
+- A `marker` appears from zoom 5 unless you set `minZoom`. Its text cannot change.
+- To close a card outside its years: `ctx.map.changed(() => { if (!ctx.map.shown()) panel.hide() })`.
+- Each of a `tour`'s `items` is `{name, about}` plus fields of your own. `go` receives the item that was clicked.
+- `jump` goes to zoom 14 and tilts unless told otherwise, and keeps the year. It returns a promise.
+- Put buttons side by side in `<div class="acts">`, with small print in `<small>`. The global `i` tag is styled for icons, so use `span` for text.
+
+### Saves
+
+**Change the object from `save.open` in place.** A new object assigned to your variable is not saved. To start over, write `Object.assign(state, fresh())`.
+
+### Carts and boats
+
+The `travellers` function runs every frame from zoom 12.8. Return `{kind: list of numbers}`, eight numbers for each item:
+
+`x, y, ground height, heading, red, green, blue, size`
+
+`x` and `y` are metres east and north of the `frame` origin. The heading is in radians, 0 is east, counterclockwise. Colours run from 0 to 1. The kinds are `cart`, `banner`, `post` (a relay station), `deck` (a bridge deck) and `boat`. `fire` differs: four numbers each, `x, y, height, any number`.
+
+```js
+const at = ctx.land.world([107.551, 34.47])
+ctx.land.travellers((cam, frame) => {
+  const h = ctx.land.height(...at)
+  if (h === null) return null            // the ground is still loading
+  return {cart: [(at[0] - frame.x) * frame.metre, (frame.y - at[1]) * frame.metre, h, 0, .6, .45, .3, 1]}
+})
+```
 
 ## Rules
 

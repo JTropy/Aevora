@@ -1,0 +1,13 @@
+{
+  "id": "tide-ferry",
+  "name": {"zh": "浙江候潮渡", "en": "Tide Ferry"},
+  "about": {"zh": "在杭州浙江渡看潮候发船，十日内把人平安送过钱塘江。", "en": "Read the tide table at Hangzhou and get travellers across the Qiantang in ten days."},
+  "version": "0.1.0",
+  "api": 1,
+  "authors": ["JTropy"],
+  "ai": ["Claude Opus 5.6"],
+  "history": "mixed",
+  "years": [1056, 1127],
+  "requires": [],
+  "provides": []
+}

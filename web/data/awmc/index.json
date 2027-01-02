@@ -1,0 +1,68 @@
+[
+  {
+    "file": "roman-60bc",
+    "name": "罗马共和国",
+    "year": -60,
+    "kind": "area"
+  },
+  {
+    "file": "roman-117",
+    "name": "罗马帝国",
+    "year": 117,
+    "kind": "area"
+  },
+  {
+    "file": "roman-200",
+    "name": "罗马帝国",
+    "year": 200,
+    "kind": "area"
+  },
+  {
+    "file": "provinces-200",
+    "name": "罗马行省界",
+    "year": 200,
+    "kind": "line"
+  },
+  {
+    "file": "provinces-late",
+    "name": "戴克里先后行省界",
+    "year": null,
+    "kind": "line"
+  },
+  {
+    "file": "senatorial",
+    "name": "元老院行省",
+    "year": null,
+    "kind": "area"
+  },
+  {
+    "file": "alexander",
+    "name": "亚历山大帝国",
+    "year": null,
+    "kind": "area"
+  },
+  {
+    "file": "persia",
+    "name": "波斯帝国",
+    "year": null,
+    "kind": "area"
+  },
+  {
+    "file": "hasmonean",
+    "name": "哈斯蒙尼王国",
+    "year": null,
+    "kind": "area"
+  },
+  {
+    "file": "herod",
+    "name": "希律王国",
+    "year": null,
+    "kind": "area"
+  },
+  {
+    "file": "roads",
+    "name": "罗马道路",
+    "year": null,
+    "kind": "line"
+  }
+]

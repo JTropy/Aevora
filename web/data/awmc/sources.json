@@ -1,0 +1,131 @@
+{
+  "credit": "Ancient World Mapping Center，© OpenStreetMap contributors。",
+  "repository": "https://github.com/AWMC/geodata",
+  "revision": "7ecf8bccea2efe1e1e9df2daf6001942de73fb87",
+  "license": "ODbL-1.0",
+  "licenseBlob": "e4db5a61fc76dc2f5f0f18b1a881d7b6085e33a5",
+  "changes": "只取版图、行省界线和道路。坐标留五位小数，统一面的方向，字段精简，中文名依文件名翻译。",
+  "snapshots": [
+    {
+      "file": "roman-60bc",
+      "name": "罗马共和国",
+      "year": -60,
+      "kind": "area",
+      "path": "Cultural-Data/political_shading/roman_empire_bce_60/roman_empire_bce_60.geojson",
+      "blob": "a06ecdb5585bba1f90ee934fb82754b8f12093ff",
+      "original": 74,
+      "features": 74,
+      "geojsonSHA256": "4d1a6c29cbea5f4220fd2c674c7f78c1c820cf0e301a8ab5d0fab8d5fe142c7f"
+    },
+    {
+      "file": "roman-117",
+      "name": "罗马帝国",
+      "year": 117,
+      "kind": "area",
+      "path": "Cultural-Data/political_shading/roman_empire_ce_117_extent/roman_empire_ce_117_extent.geojson",
+      "blob": "d222cd315efbafacae8a5ed3aa17fa854acb6579",
+      "original": 112,
+      "features": 112,
+      "geojsonSHA256": "2b20141dbc9f31e182abd565048d2991060e6f314b9cd1f6789d77ef6ac83c5b"
+    },
+    {
+      "file": "roman-200",
+      "name": "罗马帝国",
+      "year": 200,
+      "kind": "area",
+      "path": "Cultural-Data/political_shading/roman_empire_ce_200_extent/roman_empire_ce_200_extent.geojson",
+      "blob": "11716b6fedd637e1cae77fd952b40af208ee6f93",
+      "original": 112,
+      "features": 112,
+      "geojsonSHA256": "2b710e44dbae544c605947d0ca172791d24a3323d3b92b8cc3c9a046e335fb27"
+    },
+    {
+      "file": "provinces-200",
+      "name": "罗马行省界",
+      "year": 200,
+      "kind": "line",
+      "path": "Cultural-Data/political_shading/roman_empire_ce_200_provinces/roman_empire_ce_200_provinces.geojson",
+      "blob": "c5c7762ef3f1e5cf1c6f030c95fe5b05bde8ef9b",
+      "original": 81,
+      "features": 80,
+      "geojsonSHA256": "f0c15a8b348d0c538bdbb2a2b804673796d8edcc282a56ace863b4bd85dedf29"
+    },
+    {
+      "file": "provinces-late",
+      "name": "戴克里先后行省界",
+      "year": null,
+      "kind": "line",
+      "path": "Cultural-Data/political_shading/roman_empire_provinces post_diocletian/roman_empire_provinces post_diocletian.geojson",
+      "blob": "b11655c21eebdb2596c9102f093713404dd50af6",
+      "original": 96,
+      "features": 96,
+      "geojsonSHA256": "2ba9a1356926a222281212f691145a1612a7681d7ed67b94652c7157950c76be"
+    },
+    {
+      "file": "senatorial",
+      "name": "元老院行省",
+      "year": null,
+      "kind": "area",
+      "path": "Cultural-Data/political_shading/senatorial_province/roman_senatorial_provinces.geojson",
+      "blob": "9c144b3d423a15689d0ee5ab4297bc39b917431d",
+      "original": 8,
+      "features": 8,
+      "geojsonSHA256": "accdf648f6c1d78c34b7fc3d20765ddafb0e5c3cdb3e818a4cd2ba8292d131ba"
+    },
+    {
+      "file": "alexander",
+      "name": "亚历山大帝国",
+      "year": null,
+      "kind": "area",
+      "path": "Cultural-Data/political_shading/alexanders_empire/alexanders_empire.geojson",
+      "blob": "b6c51bd74e69ad9c50af55d61467e6320c24eb3b",
+      "original": 41,
+      "features": 41,
+      "geojsonSHA256": "91af1e24d6ac1d088c054e141930f62703015539feeecc1db566f5c93c2b5fce"
+    },
+    {
+      "file": "persia",
+      "name": "波斯帝国",
+      "year": null,
+      "kind": "area",
+      "path": "Cultural-Data/political_shading/persian_extent/extent_of_the_persian_empire.geojson",
+      "blob": "6c3a5d410097de542c2ae545a45977a7ae5aabc6",
+      "original": 24,
+      "features": 24,
+      "geojsonSHA256": "f9371816801b792ca5fcdabecd0c993835fcd51b049f0c77cd1827de46f75ed1"
+    },
+    {
+      "file": "hasmonean",
+      "name": "哈斯蒙尼王国",
+      "year": null,
+      "kind": "area",
+      "path": "Cultural-Data/political_shading/hasmonean/hasmonean_kingdom.geojson",
+      "blob": "5719fe0230cddacb7eb723ae8cb857957fa96bb2",
+      "original": 1,
+      "features": 1,
+      "geojsonSHA256": "b2df7012173052a153024fa2f5f3dab74ff9ef1650c15fe947c22a8527421eca"
+    },
+    {
+      "file": "herod",
+      "name": "希律王国",
+      "year": null,
+      "kind": "area",
+      "path": "Cultural-Data/political_shading/herod/herods_kingdom.geojson",
+      "blob": "eb66fdc884384b268375f26c9dbfba0babff7dbb",
+      "original": 2,
+      "features": 2,
+      "geojsonSHA256": "df81daa39b5291c7f746b201c36cbdfb7aa69342d5a9f822de1c46ab7b7a95d4"
+    },
+    {
+      "file": "roads",
+      "name": "罗马道路",
+      "year": null,
+      "kind": "line",
+      "path": "Cultural-Data/roads/roads.geojson",
+      "blob": "e5b53dfb7aab621eb25d31d66457562240524ff2",
+      "original": 3166,
+      "features": 3165,
+      "geojsonSHA256": "995cbee2af63af8d33b6d57c1dabafabe5935ea4705c14ee0f179be2927f3da3"
+    }
+  ]
+}
